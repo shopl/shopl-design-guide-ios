@@ -24,10 +24,12 @@ bootstrap:
 setup:
 	@echo "🛠️  Setting up environment with mise..."
 	@mise install
-	@echo "📦 Installing Bundler..."
-	@mise exec ruby -- gem install bundler
-	@echo "📦 Installing Ruby dependencies..."
-	@mise exec ruby -- bundle install
+	@BUNDLER_VERSION="$$(sh scripts/bundler-version.sh)" && \
+		export BUNDLER_VERSION GEM_REQUIREMENT_BUNDLER="=$$BUNDLER_VERSION" && \
+		echo "📦 Installing Bundler $$BUNDLER_VERSION..." && \
+		mise exec ruby -- gem install bundler --version "$$BUNDLER_VERSION" && \
+		echo "📦 Installing Ruby dependencies..." && \
+		mise exec ruby -- bundle "_$${BUNDLER_VERSION}_" install
 	@echo "📦  Installing Tuist dependencies..."
 	@mise exec tuist -- tuist install
 	@echo "📦 Installing Node dependencies..."

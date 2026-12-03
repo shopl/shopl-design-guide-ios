@@ -196,10 +196,13 @@ jobs:
           trap cleanup_fastlane EXIT
           trap 'exit 143' INT TERM
           export SDG_FASTLANE_LOG="$RUNNER_TEMP/sdg-ios-fastlane.log"
+          BUNDLER_VERSION="$(sh scripts/bundler-version.sh)"
+          # 자식 Ruby에서도 RubyGems가 같은 버전의 Bundler gem 명세를 선택하도록 한다.
+          export BUNDLER_VERSION GEM_REQUIREMENT_BUNDLER="=$BUNDLER_VERSION"
           set -m
           # Setup mise가 준비한 기존 환경에서 동일한 distribute 레인을 실행한다.
           # shellcheck disable=SC2016 # 로그 경로는 자식 Bash에서 확장한다.
-          bash -c 'set -o pipefail; bundle exec fastlane distribute 2>&1 | tee "$SDG_FASTLANE_LOG"' &
+          bash -c 'set -o pipefail; mise exec ruby -- bundle "_${BUNDLER_VERSION}_" exec fastlane distribute 2>&1 | tee "$SDG_FASTLANE_LOG"' &
           FASTLANE_PID=$!
           set +m
           if wait "$FASTLANE_PID"; then
