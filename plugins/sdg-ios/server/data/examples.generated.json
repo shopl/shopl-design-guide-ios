@@ -1030,7 +1030,7 @@
     ],
     "SDGUnderlineInput" : [
       {
-        "code" : "SDGUnderlineInput(\n  placeHolder: \"placeHolder\",\n  text: .constant(\"\"),\n  option: .constant(\n    .init(\n      messages: [\"dd\", \"d\"],\n      validateMessages: [\n        .init(\n          status: .notSolved,\n          message: \"dd\"\n        )\n      ]\n    )\n  ),\n  isFocused: .constant(false),\n  isSecureTextEntry: false\n)",
+        "code" : "SDGUnderlineInput(\n  model: .init(state: .error, placeholder: \"비밀번호\", showRightIc: true),\n  text: .constant(\"password\"),\n  textMasking: .constant(true)\n)",
         "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
         "source" : "preview"
       }
