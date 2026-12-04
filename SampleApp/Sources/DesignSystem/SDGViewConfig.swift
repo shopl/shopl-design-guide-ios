@@ -31,6 +31,10 @@ struct SDGViewConfig {
     registry.register(id: "component_number_picker") { SDGNumberPickerDemoView() }
     registry.register(id: "component_radio") { SDGRadioDemoView() }
     registry.register(id: "component_scroll_tab") { SDGScrollTabDemoView() }
+    let underlineInputControls = SDGUnderlineInputDemoControls()
+    registry.register(id: "component_underline_input") {
+      SDGUnderlineInputDemoView(controls: underlineInputControls)
+    }
     registry.register(id: "component_toggle") { SDGToggleDemoView() }
     registry.register(id: "template_multi_time_picker") { SDGMultiTimePickerDemoView() }
     registry.register(id: "component_text_navigation") { SDGTextNaviDemoView() }
@@ -64,6 +68,8 @@ struct SDGViewConfig {
     bottomSheetControlRegistry.register(id: "component_scroll_tab") {
       SDGScrollTabBottomSheetControls()
     }
-
+    bottomSheetControlRegistry.register(id: "component_underline_input") {
+      SDGUnderlineInputBottomSheetControls(controls: underlineInputControls)
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "count" : 203,
+  "count" : 204,
   "examples" : {
     "Divider" : [
       {
@@ -1033,6 +1033,11 @@
         "code" : "SDGUnderlineInput(\n  model: .init(state: .error, placeholder: \"비밀번호\", showRightIc: true),\n  text: .constant(\"password\"),\n  textMasking: .constant(true)\n)",
         "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
         "source" : "preview"
+      },
+      {
+        "code" : "SDGUnderlineInput(\n  model: .init(state: state, placeholder: \"Placeholder\", showRightIc: controls.isMaskingEnabled),\n  text: $text,\n  textMasking: $controls.textMasking,\n  onFocusChange: focusChanged\n)",
+        "file" : "SampleApp/Sources/DemoViews/Component/UnderlineInput/SDGUnderlineInputDemoView.swift",
+        "source" : "sample-app"
       }
     ],
     "View.bottomPopup" : [
