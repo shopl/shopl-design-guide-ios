@@ -7,7 +7,12 @@
 
 import SwiftUI
 
+/// 설정을 켜고 끄는 토글 컴포넌트.
+///
+/// Track과 Thumb로 구성한다. Track과 Thumb의 크기는 `Size`에 따라 고정이며,
+/// 값이 바뀌면 Thumb가 반대쪽으로 슬라이딩한다.
 public struct SDGToggle: View {
+  /// 컴포넌트 디자인 버전.
   public static let version = "2.1.26"
 
   private enum Constants {
@@ -15,11 +20,11 @@ public struct SDGToggle: View {
     static let mediumWidth: CGFloat = 40
     static let mediumHeight: CGFloat = 22
     static let mediumThumbSize: CGFloat = 18
-    static let mediumThumbOffset: CGFloat = 9
+    static let mediumThumbInset: CGFloat = 2
     static let smallWidth: CGFloat = 28
     static let smallHeight: CGFloat = 16
-    static let smallThumbSize: CGFloat = 14
-    static let smallThumbOffset: CGFloat = 6.75
+    static let smallThumbSize: CGFloat = 13
+    static let smallThumbInset: CGFloat = 1.5
   }
   
   @available(*, deprecated, message: "Use init(size:isEnabled:onColorType:isOn:) instead.")
@@ -82,13 +87,18 @@ public struct SDGToggle: View {
       }
     }
     
-    fileprivate var thumbOffset: CGFloat {
+    fileprivate var thumbInset: CGFloat {
       switch self {
       case .m:
-        return Constants.mediumThumbOffset
+        return Constants.mediumThumbInset
       case .s:
-        return Constants.smallThumbOffset
+        return Constants.smallThumbInset
       }
+    }
+
+    // Track 너비나 Thumb 크기가 바뀌어도 가장자리 여백이 유지되도록 여백에서 이동 거리를 구한다.
+    fileprivate var thumbOffset: CGFloat {
+      (width - toggleSize) / 2 - thumbInset
     }
   }
   

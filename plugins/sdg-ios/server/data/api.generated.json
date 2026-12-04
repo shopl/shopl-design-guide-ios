@@ -15452,6 +15452,7 @@
 
       ],
       "declaration" : "public struct SDGToggle: View",
+      "doc" : "설정을 켜고 끄는 토글 컴포넌트.\n\nTrack과 Thumb로 구성한다. Track과 Thumb의 크기는 `Size`에 따라 고정이며,\n값이 바뀌면 Thumb가 반대쪽으로 슬라이딩한다.",
       "inherits" : [
         "View"
       ],
