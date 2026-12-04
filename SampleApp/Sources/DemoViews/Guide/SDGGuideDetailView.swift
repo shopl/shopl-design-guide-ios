@@ -10,7 +10,7 @@ import ShoplDesignGuide
 
 struct SDGGuideDetailView: View {
   @Environment(\.dismiss) private var dismiss
-  @State private var selectedBottomSheetDetent: SDGSampleBottomSheetDetent = .initial
+  @State private var selectedBottomSheetDetent: SDGSampleBottomSheetDetent?
   @State private var bottomSheetHeight: CGFloat = 0
   
   let itemID: String
@@ -62,8 +62,13 @@ struct SDGGuideDetailView: View {
       }
 
       if let bottomSheetContent {
+        let initialDetent: SDGSampleBottomSheetDetent = viewID == "component_underline_input" ? .height(256) : .initial
         SDGSampleBottomSheet(
-          selectedDetent: $selectedBottomSheetDetent,
+          selectedDetent: Binding(
+            get: { selectedBottomSheetDetent ?? initialDetent },
+            set: { selectedBottomSheetDetent = $0 }
+          ),
+          detents: [.min, initialDetent, .max],
           onHeightChange: { bottomSheetHeight = $0 }
         ) {
           bottomSheetContent
@@ -117,6 +122,8 @@ struct SDGGuideDetailView: View {
       return SDGRadio.version
     case "component_scroll_tab":
       return SDGScrollTab.version
+    case "component_underline_input":
+      return SDGUnderlineInput.version
     case "component_toggle":
       return SDGToggle.version
     case "component_thumbnails":
@@ -201,6 +208,13 @@ private struct SDGGuideHeaderView: View {
   SDGGuideDetailPreviewWrapper(
     itemID: "component_scroll_tab",
     viewID: "component_scroll_tab"
+  )
+}
+
+#Preview("Underline Input") {
+  SDGGuideDetailPreviewWrapper(
+    itemID: "component_underline_input",
+    viewID: "component_underline_input"
   )
 }
 

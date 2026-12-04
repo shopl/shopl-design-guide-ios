@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 169,
+    "types" : 171,
     "views" : 82
   },
   "excluded" : [
@@ -9551,12 +9551,144 @@
       "cases" : [
 
       ],
+      "declaration" : "public struct Model",
+      "doc" : "Underline Input 인스턴스의 상태, 안내 문구와 오른쪽 아이콘 설정입니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- state: 호출 화면이 지정하는 상태. 오류 해제만으로는 편집을 종료하지 않습니다.\n- placeholder: 값이 비었을 때 표시할 안내 문구.\n- showRightIc: 마스킹을 전환할 오른쪽 버튼의 표시 여부.\n- rightIc: Default 상태의 오른쪽 아이콘. 생략하면 가이드의 ic_view를 사용합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "label" : "placeholder",
+              "name" : "placeholder",
+              "type" : "String"
+            },
+            {
+              "label" : "showRightIc",
+              "name" : "showRightIc",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : ".icView",
+              "label" : "rightIc",
+              "name" : "rightIc",
+              "type" : "SDG.Image"
+            }
+          ],
+          "signature" : "init(state: State, placeholder: String, showRightIc: Bool, rightIc: SDG.Image = .icView)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+        "group" : "TextInput",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGUnderlineInput.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "doc" : "Figma의 State입니다. focused는 편집을 요청하고 disabled는 모든 터치를 차단합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+          "kind" : "property",
+          "name" : "state",
+          "signature" : "var state: State"
+        },
+        {
+          "doc" : "Figma의 Placeholder로, 값이 비었을 때 표시합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+          "kind" : "property",
+          "name" : "placeholder",
+          "signature" : "var placeholder: String"
+        },
+        {
+          "doc" : "Figma의 Show Right ic입니다. 아이콘을 숨겨도 Text Masking 설정은 유지됩니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+          "kind" : "property",
+          "name" : "showRightIc",
+          "signature" : "var showRightIc: Bool"
+        },
+        {
+          "doc" : "Figma의 Right ic로, Default에서 표시할 아이콘입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+          "kind" : "property",
+          "name" : "rightIc",
+          "signature" : "var rightIc: SDG.Image"
+        }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "name" : "`default`"
+        },
+        {
+          "name" : "focused"
+        },
+        {
+          "name" : "completed"
+        },
+        {
+          "name" : "disabled"
+        },
+        {
+          "name" : "error"
+        }
+      ],
+      "declaration" : "public enum State: CaseIterable",
+      "doc" : "Figma의 State입니다. error는 편집 중에도 호출 화면이 해제할 때까지 유지됩니다.",
+      "inherits" : [
+        "CaseIterable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+        "group" : "TextInput",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGUnderlineInput.State",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
       "declaration" : "public struct UnderlineInputOption: Equatable",
+      "doc" : "기존 호출 화면이 전달하는 안내·검증 결과와 평문 글자 수 제한입니다.",
       "inherits" : [
         "Equatable"
       ],
       "initializers" : [
         {
+          "doc" : "- Parameters:\n- messages: 검증 결과 아래에 순서대로 표시할 안내 문구.\n- validateMessages: 각 조건의 검증 결과. 빈 배열이면 검증 오류가 없습니다.\n- characterLimit: 평문으로 값을 변경할 때 적용하는 최대 문자 수. nil이면 제한이 없습니다.",
           "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -9604,11 +9736,13 @@
 
       ],
       "declaration" : "public struct ValidateMessage: Equatable",
+      "doc" : "호출 화면이 검증한 조건 하나의 해결 여부와 표시 문구입니다.",
       "inherits" : [
         "Equatable"
       ],
       "initializers" : [
         {
+          "doc" : "- Parameters:\n- status: notSolved인 조건이 하나라도 있으면 오류 밑줄을 표시합니다.\n- message: 해당 조건에 표시할 문구.",
           "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -15537,11 +15671,44 @@
 
       ],
       "declaration" : "public struct SDGUnderlineInput: View",
+      "doc" : "한 줄의 텍스트 또는 비밀번호를 입력하는 밑줄형 인풋입니다.\n실제 편집 포커스와 호출 화면의 검증 상태를 독립적으로 표시합니다.",
       "inherits" : [
         "View"
       ],
       "initializers" : [
         {
+          "doc" : "- Parameters:\n- model: Figma의 State, Placeholder, Show Right ic, Right ic 설정.\n- text: Figma의 Text에 대응하는 실제 입력값. 마스킹을 켜도 원문을 보존합니다.\n- textMasking: Figma의 Text Masking. 오른쪽 버튼으로 변경한 값도 이 바인딩에 반영합니다.\n- onFocusChange: 실제 편집을 시작하면 true, 종료하면 false를 전달합니다.\n생략하면 알리지 않습니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "label" : "text",
+              "name" : "text",
+              "type" : "Binding<String>"
+            },
+            {
+              "label" : "textMasking",
+              "name" : "textMasking",
+              "type" : "Binding<Bool>"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onFocusChange",
+              "name" : "onFocusChange",
+              "type" : "((Bool) -> Void)?"
+            }
+          ],
+          "signature" : "init(model: Model, text: Binding<String>, textMasking: Binding<Bool>, onFocusChange: ((Bool) -> Void)? = nil)"
+        },
+        {
+          "deprecated" : "init(model:text:textMasking:onFocusChange:)를 사용하세요.",
+          "doc" : "검증 메시지와 기존 포커스 바인딩을 사용하는 호출 화면을 위한 초기화 함수입니다.\n새 API로 전환할 때는 마스킹 상태를 `textMasking` 바인딩으로 전달하고\n포커스 변경을 `onFocusChange`에서 받습니다.\n기존 `option`을 사용했다면 호출 화면에서 안내·검증 메시지를 표시하고\n글자 수 제한을 적용합니다.\n- Parameters:\n- placeHolder: 빈 값의 안내 문구.\n- text: 입력값. 삭제와 편집 결과를 반영합니다.\n- option: 안내·검증 메시지와 평문 편집의 글자 수 제한. 생략하면 메시지와 제한이 없습니다.\n- isFocused: 실제 편집 시작·종료를 전달받는 바인딩.\n- isSecureTextEntry: true이면 마스킹으로 시작하며 오른쪽 버튼으로 표시를 전환합니다.\n- isDisabled: true이면 필드와 아이콘의 터치를 차단합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/TextInput/SDGUnderlineInput.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -15594,11 +15761,14 @@
       ],
       "name" : "SDGUnderlineInput",
       "nestedTypes" : [
+        "SDGUnderlineInput.State",
+        "SDGUnderlineInput.Model",
         "SDGUnderlineInput.UnderlineInputOption"
       ],
       "properties" : [
 
-      ]
+      ],
+      "version" : "2.3.36"
     }
   ]
 }
