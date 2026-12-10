@@ -165,6 +165,8 @@ public extension SDG.Image {
     static let icInside = SDG.Image(name: "ic_inside", bundle: dsBundle)
     static let icLoginCode = SDG.Image(name: "ic_login_code", bundle: dsBundle)
     static let icLoginCompany = SDG.Image(name: "ic_login_company", bundle: dsBundle)
+    static let icMenuAsset = SDG.Image(name: "ic_menu_asset", bundle: dsBundle)
+    static let icMenuAssign = SDG.Image(name: "ic_menu_assign", bundle: dsBundle)
     static let icMenuAttendance = SDG.Image(name: "ic_menu_attendance", bundle: dsBundle)
     static let icMenuDisplay = SDG.Image(name: "ic_menu_display", bundle: dsBundle)
     static let icMenuIncentive = SDG.Image(name: "ic_menu_incentive", bundle: dsBundle)
