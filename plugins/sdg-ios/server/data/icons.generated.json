@@ -1,7 +1,7 @@
 {
-  "count" : 161,
+  "count" : 166,
   "countsByKind" : {
-    "icon" : 148,
+    "icon" : 153,
     "image" : 13
   },
   "icons" : [
@@ -873,6 +873,21 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_staff.imageset"
     },
     {
+      "assetName" : "ic_common_staff_s",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "staff",
+        "s"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonStaffS",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_staff_s.imageset"
+    },
+    {
       "assetName" : "ic_common_time",
       "formats" : [
         "pdf"
@@ -1260,6 +1275,19 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_input_delete.imageset"
     },
     {
+      "assetName" : "ic_inside",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "inside"
+      ],
+      "kind" : "icon",
+      "name" : "icInside",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_inside.imageset"
+    },
+    {
       "assetName" : "ic_login_company",
       "formats" : [
         "svg"
@@ -1454,6 +1482,20 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_chat.imageset"
     },
     {
+      "assetName" : "ic_navi_check",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "check"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviCheck",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_check.imageset"
+    },
+    {
       "assetName" : "ic_navi_close",
       "formats" : [
         "pdf"
@@ -1508,6 +1550,21 @@
       "name" : "icNaviHelp",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_help.imageset"
+    },
+    {
+      "assetName" : "ic_navi_invite_resend",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "invite",
+        "resend"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviInviteResend",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_invite_resend.imageset"
     },
     {
       "assetName" : "ic_navi_linestar",
@@ -1578,6 +1635,20 @@
       "name" : "icNaviSearch",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_search.imageset"
+    },
+    {
+      "assetName" : "ic_navi_solidstar",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "solidstar"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviSolidstar",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_solidstar.imageset"
     },
     {
       "assetName" : "ic_navi_temporary",
