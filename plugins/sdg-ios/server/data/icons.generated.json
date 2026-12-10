@@ -1,7 +1,7 @@
 {
-  "count" : 166,
+  "count" : 169,
   "countsByKind" : {
-    "icon" : 153,
+    "icon" : 156,
     "image" : 13
   },
   "icons" : [
@@ -263,6 +263,20 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_+.imageset"
     },
     {
+      "assetName" : "ic_common_bullet",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "bullet"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonBullet",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_bullet.imageset"
+    },
+    {
       "assetName" : "ic_common_cancel",
       "formats" : [
         "svg"
@@ -275,6 +289,21 @@
       "name" : "icCommonCancel",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_cancel.imageset"
+    },
+    {
+      "assetName" : "ic_common_caution_s",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "caution",
+        "s"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonCautionS",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_caution_s.imageset"
     },
     {
       "assetName" : "ic_common_check_s",
@@ -1676,6 +1705,19 @@
       "name" : "icNetwork",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_network.imageset"
+    },
+    {
+      "assetName" : "ic_noti",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "noti"
+      ],
+      "kind" : "icon",
+      "name" : "icNoti",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_noti.imageset"
     },
     {
       "assetName" : "ic_organization",
