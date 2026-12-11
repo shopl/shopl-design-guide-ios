@@ -1,8 +1,8 @@
 {
-  "count" : 155,
+  "count" : 180,
   "countsByKind" : {
-    "icon" : 143,
-    "image" : 12
+    "icon" : 160,
+    "image" : 20
   },
   "icons" : [
     {
@@ -48,6 +48,48 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/avatar_empty_dot.imageset"
     },
     {
+      "assetName" : "empty_chat",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "chat"
+      ],
+      "kind" : "image",
+      "name" : "emptyChat",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_chat.imageset"
+    },
+    {
+      "assetName" : "empty_comment",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "comment"
+      ],
+      "kind" : "image",
+      "name" : "emptyComment",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_comment.imageset"
+    },
+    {
+      "assetName" : "empty_contents",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "contents"
+      ],
+      "kind" : "image",
+      "name" : "emptyContents",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_contents.imageset"
+    },
+    {
       "assetName" : "empty_data",
       "formats" : [
         "svg"
@@ -62,17 +104,33 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_data.imageset"
     },
     {
-      "assetName" : "empty_member",
+      "assetName" : "empty_illust_sad",
       "formats" : [
         "pdf"
       ],
       "keywords" : [
         "empty",
-        "member"
+        "illust",
+        "sad"
       ],
       "kind" : "image",
-      "name" : "emptyMember",
-      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_member.imageset"
+      "name" : "emptyIllustSad",
+      "renderingMode" : "original",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_illust_sad.imageset"
+    },
+    {
+      "assetName" : "empty_schedule",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "schedule"
+      ],
+      "kind" : "image",
+      "name" : "emptySchedule",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_schedule.imageset"
     },
     {
       "assetName" : "empty_search",
@@ -87,6 +145,48 @@
       "name" : "emptySearch",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_search.imageset"
+    },
+    {
+      "assetName" : "empty_select",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "select"
+      ],
+      "kind" : "image",
+      "name" : "emptySelect",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_select.imageset"
+    },
+    {
+      "assetName" : "empty_user",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "user"
+      ],
+      "kind" : "image",
+      "name" : "emptyUser",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_user.imageset"
+    },
+    {
+      "assetName" : "empty_workplace",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "workplace"
+      ],
+      "kind" : "image",
+      "name" : "emptyWorkplace",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_workplace.imageset"
     },
     {
       "assetName" : "ic_add_plus",
@@ -248,6 +348,20 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_+.imageset"
     },
     {
+      "assetName" : "ic_common_bullet",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "bullet"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonBullet",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_bullet.imageset"
+    },
+    {
       "assetName" : "ic_common_cancel",
       "formats" : [
         "svg"
@@ -260,6 +374,21 @@
       "name" : "icCommonCancel",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_cancel.imageset"
+    },
+    {
+      "assetName" : "ic_common_caution_s",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "caution",
+        "s"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonCautionS",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_caution_s.imageset"
     },
     {
       "assetName" : "ic_common_check_s",
@@ -544,6 +673,20 @@
       "name" : "icCommonMail",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_mail.imageset"
+    },
+    {
+      "assetName" : "ic_common_members",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "members"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonMembers",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_members.imageset"
     },
     {
       "assetName" : "ic_common_memo",
@@ -842,6 +985,21 @@
       "name" : "icCommonStaff",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_staff.imageset"
+    },
+    {
+      "assetName" : "ic_common_staff_s",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "staff",
+        "s"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonStaffS",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_staff_s.imageset"
     },
     {
       "assetName" : "ic_common_time",
@@ -1231,6 +1389,33 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_input_delete.imageset"
     },
     {
+      "assetName" : "ic_inside",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "inside"
+      ],
+      "kind" : "icon",
+      "name" : "icInside",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_inside.imageset"
+    },
+    {
+      "assetName" : "ic_login_code",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "login",
+        "code"
+      ],
+      "kind" : "icon",
+      "name" : "icLoginCode",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_login_code.imageset"
+    },
+    {
       "assetName" : "ic_login_company",
       "formats" : [
         "svg"
@@ -1243,6 +1428,34 @@
       "name" : "icLoginCompany",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_login_company.imageset"
+    },
+    {
+      "assetName" : "ic_menu_asset",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "menu",
+        "asset"
+      ],
+      "kind" : "icon",
+      "name" : "icMenuAsset",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_menu_asset.imageset"
+    },
+    {
+      "assetName" : "ic_menu_assign",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "menu",
+        "assign"
+      ],
+      "kind" : "icon",
+      "name" : "icMenuAssign",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_menu_assign.imageset"
     },
     {
       "assetName" : "ic_menu_attendance",
@@ -1313,6 +1526,20 @@
       "name" : "icMenuMember",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_menu_member.imageset"
+    },
+    {
+      "assetName" : "ic_menu_members",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "menu",
+        "members"
+      ],
+      "kind" : "icon",
+      "name" : "icMenuMembers",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_menu_members.imageset"
     },
     {
       "assetName" : "ic_menu_price",
@@ -1411,6 +1638,20 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_chat.imageset"
     },
     {
+      "assetName" : "ic_navi_check",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "check"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviCheck",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_check.imageset"
+    },
+    {
       "assetName" : "ic_navi_close",
       "formats" : [
         "pdf"
@@ -1467,6 +1708,35 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_help.imageset"
     },
     {
+      "assetName" : "ic_navi_invite_resend",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "invite",
+        "resend"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviInviteResend",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_invite_resend.imageset"
+    },
+    {
+      "assetName" : "ic_navi_linestar",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "linestar"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviLinestar",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_linestar.imageset"
+    },
+    {
       "assetName" : "ic_navi_link",
       "formats" : [
         "svg"
@@ -1479,6 +1749,20 @@
       "name" : "icNaviLink",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_link.imageset"
+    },
+    {
+      "assetName" : "ic_navi_members",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "members"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviMembers",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_members.imageset"
     },
     {
       "assetName" : "ic_navi_mode",
@@ -1509,6 +1793,20 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_search.imageset"
     },
     {
+      "assetName" : "ic_navi_solidstar",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "solidstar"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviSolidstar",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_solidstar.imageset"
+    },
+    {
       "assetName" : "ic_navi_temporary",
       "formats" : [
         "svg"
@@ -1534,6 +1832,19 @@
       "name" : "icNetwork",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_network.imageset"
+    },
+    {
+      "assetName" : "ic_noti",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "noti"
+      ],
+      "kind" : "icon",
+      "name" : "icNoti",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_noti.imageset"
     },
     {
       "assetName" : "ic_organization",
@@ -1612,6 +1923,32 @@
       "name" : "icSearchtext",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_searchtext.imageset"
+    },
+    {
+      "assetName" : "ic_shining",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "shining"
+      ],
+      "kind" : "icon",
+      "name" : "icShining",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_shining.imageset"
+    },
+    {
+      "assetName" : "ic_star",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "star"
+      ],
+      "kind" : "icon",
+      "name" : "icStar",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_star.imageset"
     },
     {
       "assetName" : "ic_star_solid",
@@ -2083,6 +2420,20 @@
       "kind" : "image",
       "name" : "icons",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/icons.imageset"
+    },
+    {
+      "assetName" : "img_asset",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "img",
+        "asset"
+      ],
+      "kind" : "image",
+      "name" : "imgAsset",
+      "renderingMode" : "original",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/img_asset.imageset"
     },
     {
       "assetName" : "leader_badge",
