@@ -1,6 +1,6 @@
 # sdg-ios 플러그인
 
-AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 SDG iOS(ShoplDesignGuide)로 SwiftUI 코드를 작성할 때, 토큰 이름·컴포넌트 init·아이콘 이름을 추측하지 않고 실제 라이브러리에서 조회하도록 돕는 플러그인입니다. MCP 서버 1개와 스킬 3개로 구성됩니다.
+AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 SDG iOS(ShoplDesignGuide)의 토큰·컴포넌트 API·아이콘을 조회하고, Figma 디자인 가이드에 맞춰 SDG와 SDG Kit 컴포넌트를 제작하도록 돕는 플러그인입니다. MCP 서버 1개와 스킬 4개로 구성됩니다.
 
 ```swift
 // 플러그인 없이 에이전트가 흔히 만드는 코드 (존재하지 않는 API)
@@ -168,7 +168,8 @@ mkdir -p ~/.agents/skills && cp -R ~/sdg/shopl-design-guide-ios/plugins/sdg-ios/
 | 스킬 | 다루는 내용 |
 | --- | --- |
 | `sdg-ios-setup` | 패키지 설치, 다국어 Provider 등록(미설정 시 fatalError), 폰트·한국어 줄바꿈 |
-| `sdg-ios-components` | 컴포넌트 조회 순서, Option/Model·Binding 패턴, 팝업 모디파이어, 미구현 컴포넌트 대응 |
+| `sdg-ios-components` | 기능 화면에서 기존 컴포넌트를 사용할 때의 조회 순서, Option/Model·Binding 패턴, 팝업 모디파이어, 미구현 컴포넌트 대응 |
+| `sdg-builder-rule` | Figma 가이드에 맞춰 SDG·SDG Kit 컴포넌트를 만들거나 수정할 때의 공개 API, Model 조합, 문서 주석과 디자인 버전 |
 | `sdg-ios-foundation` | 원시 값 대신 토큰 쓰기, 불투명도 변형(`_10`), 아이콘 렌더링 모드 |
 
 ## 잘 쓰는 질문 예시
@@ -176,6 +177,7 @@ mkdir -p ~/.agents/skills && cp -R ~/sdg/shopl-design-guide-ios/plugins/sdg-ios/
 | 하고 싶은 것 | 질문 |
 | --- | --- |
 | 화면 구현 | "SDG로 로그인 화면 만들어줘. 하단에 확인 버튼" |
+| 컴포넌트 제작 (Codex) | "`$sdg-ios:sdg-builder-rule` 이 Figma 가이드에 맞게 SDG Kit 프로필 컴포넌트를 수정해줘" |
 | 정확한 인자 | "SDGToggle init 인자 알려줘" |
 | 팝업 | "삭제 확인 팝업 띄우는 코드 SDG로 짜줘" |
 | 토큰 변환 | "이 뷰의 색·여백을 SDG 토큰으로 바꿔줘" |
