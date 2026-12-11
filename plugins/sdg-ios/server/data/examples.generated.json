@@ -1,5 +1,5 @@
 {
-  "count" : 204,
+  "count" : 205,
   "examples" : {
     "Divider" : [
       {
@@ -454,6 +454,13 @@
       {
         "code" : "SDGDropdownForm(\n  title: \"타이틀\",\n  icon: FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600),\n  type: .empha,\n  selectedText: \"누구누구\",\n  placeHolder: \"입력\",\n  isRequiered: true,\n  disabled: .constant(false),\n  onRefresh: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+        "source" : "preview"
+      }
+    ],
+    "SDGEmptyIcon" : [
+      {
+        "code" : "SDGEmptyIcon(model: .init(label: \"결과가 없습니다.\", iconType: .data))",
+        "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
         "source" : "preview"
       }
     ],
