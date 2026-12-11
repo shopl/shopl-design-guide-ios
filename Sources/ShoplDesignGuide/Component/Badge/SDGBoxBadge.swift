@@ -192,13 +192,13 @@ private extension SDGBoxBadge {
     SDGBoxBadge(
       text: "Solid / Icon Left",
       type: .solid(.init(backgroundColor: .primary300, textColor: .neutral0)),
-      imageDirection: .left(.init(sdg: .emptyMember))
+      imageDirection: .left(.init(sdg: .emptyUser))
     )
     
     SDGBoxBadge(
       text: "Solid / Icon Right",
       type: .solid(.init(backgroundColor: .primary300, textColor: .neutral0)),
-      imageDirection: .right(.init(sdg: .emptyMember))
+      imageDirection: .right(.init(sdg: .emptyUser))
     )
     
     SDGBoxBadge(
@@ -210,7 +210,7 @@ private extension SDGBoxBadge {
     SDGBoxBadge(
       text: "Solid / Long label long label",
       type: .solid(.init(backgroundColor: .primary300, textColor: .neutral0)),
-      imageDirection: .left(.init(sdg: .emptyMember))
+      imageDirection: .left(.init(sdg: .emptyUser))
     )
   }
   .padding()
@@ -227,13 +227,13 @@ private extension SDGBoxBadge {
     SDGBoxBadge(
       text: "Line / Icon Left",
       type: .line(.init(backgroundColor: .neutral0, textColor: .primary300, borderColor: .primary300)),
-      imageDirection: .left(.init(sdg: .emptyMember))
+      imageDirection: .left(.init(sdg: .emptyUser))
     )
     
     SDGBoxBadge(
       text: "Line / Icon Right",
       type: .line(.init(backgroundColor: .neutral0, textColor: .primary300, borderColor: .primary300)),
-      imageDirection: .right(.init(sdg: .emptyMember))
+      imageDirection: .right(.init(sdg: .emptyUser))
     )
     
     SDGBoxBadge(
