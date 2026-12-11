@@ -1,8 +1,8 @@
 {
-  "count" : 169,
+  "count" : 180,
   "countsByKind" : {
-    "icon" : 156,
-    "image" : 13
+    "icon" : 160,
+    "image" : 20
   },
   "icons" : [
     {
@@ -48,6 +48,48 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/avatar_empty_dot.imageset"
     },
     {
+      "assetName" : "empty_chat",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "chat"
+      ],
+      "kind" : "image",
+      "name" : "emptyChat",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_chat.imageset"
+    },
+    {
+      "assetName" : "empty_comment",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "comment"
+      ],
+      "kind" : "image",
+      "name" : "emptyComment",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_comment.imageset"
+    },
+    {
+      "assetName" : "empty_contents",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "contents"
+      ],
+      "kind" : "image",
+      "name" : "emptyContents",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_contents.imageset"
+    },
+    {
       "assetName" : "empty_data",
       "formats" : [
         "svg"
@@ -77,17 +119,18 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_illust_sad.imageset"
     },
     {
-      "assetName" : "empty_member",
+      "assetName" : "empty_schedule",
       "formats" : [
-        "pdf"
+        "svg"
       ],
       "keywords" : [
         "empty",
-        "member"
+        "schedule"
       ],
       "kind" : "image",
-      "name" : "emptyMember",
-      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_member.imageset"
+      "name" : "emptySchedule",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_schedule.imageset"
     },
     {
       "assetName" : "empty_search",
@@ -102,6 +145,48 @@
       "name" : "emptySearch",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_search.imageset"
+    },
+    {
+      "assetName" : "empty_select",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "select"
+      ],
+      "kind" : "image",
+      "name" : "emptySelect",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_select.imageset"
+    },
+    {
+      "assetName" : "empty_user",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "user"
+      ],
+      "kind" : "image",
+      "name" : "emptyUser",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_user.imageset"
+    },
+    {
+      "assetName" : "empty_workplace",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "empty",
+        "workplace"
+      ],
+      "kind" : "image",
+      "name" : "emptyWorkplace",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_workplace.imageset"
     },
     {
       "assetName" : "ic_add_plus",
@@ -1317,6 +1402,20 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_inside.imageset"
     },
     {
+      "assetName" : "ic_login_code",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "login",
+        "code"
+      ],
+      "kind" : "icon",
+      "name" : "icLoginCode",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_login_code.imageset"
+    },
+    {
       "assetName" : "ic_login_company",
       "formats" : [
         "svg"
@@ -1329,6 +1428,34 @@
       "name" : "icLoginCompany",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_login_company.imageset"
+    },
+    {
+      "assetName" : "ic_menu_asset",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "menu",
+        "asset"
+      ],
+      "kind" : "icon",
+      "name" : "icMenuAsset",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_menu_asset.imageset"
+    },
+    {
+      "assetName" : "ic_menu_assign",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "menu",
+        "assign"
+      ],
+      "kind" : "icon",
+      "name" : "icMenuAssign",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_menu_assign.imageset"
     },
     {
       "assetName" : "ic_menu_attendance",
@@ -1796,6 +1923,19 @@
       "name" : "icSearchtext",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_searchtext.imageset"
+    },
+    {
+      "assetName" : "ic_shining",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "shining"
+      ],
+      "kind" : "icon",
+      "name" : "icShining",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_shining.imageset"
     },
     {
       "assetName" : "ic_star",
@@ -2280,6 +2420,20 @@
       "kind" : "image",
       "name" : "icons",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/icons.imageset"
+    },
+    {
+      "assetName" : "img_asset",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "img",
+        "asset"
+      ],
+      "kind" : "image",
+      "name" : "imgAsset",
+      "renderingMode" : "original",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/img_asset.imageset"
     },
     {
       "assetName" : "leader_badge",
