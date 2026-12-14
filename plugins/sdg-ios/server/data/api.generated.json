@@ -2,8 +2,8 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 171,
-    "views" : 82
+    "types" : 173,
+    "views" : 83
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -7503,6 +7503,221 @@
       "cases" : [
 
       ],
+      "declaration" : "public class SDGRichTextEditorModel: ObservableObject",
+      "doc" : "한 문서의 편집 수명 동안 호출 화면이 보유하고 Input과 Toolbar에 함께 전달하는 모델입니다.",
+      "inherits" : [
+        "ObservableObject"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameter initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "defaultValue" : "\"\"",
+              "label" : "initialHTML",
+              "name" : "initialHTML",
+              "type" : "String"
+            }
+          ],
+          "signature" : "init(initialHTML: String = \"\")"
+        }
+      ],
+      "isView" : false,
+      "kind" : "class",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+        {
+          "doc" : "문서를 교체하고 이전 선택·링크 입력·실행 이력을 초기화합니다.\n- Parameter html: 새로 열 문서의 HTML입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "method",
+          "name" : "setHTML",
+          "parameters" : [
+            {
+              "name" : "html",
+              "type" : "String"
+            }
+          ],
+          "signature" : "func setHTML(_ html: String)"
+        },
+        {
+          "doc" : "저장 시점의 HTML을 조회합니다. 로드 전에는 초기 문서를, WebKit 조회 실패 시에는 오류를 전달합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "method",
+          "name" : "documentHTML",
+          "parameters" : [
+
+          ],
+          "returnType" : "String",
+          "signature" : "func documentHTML() async throws -> String"
+        },
+        {
+          "doc" : "링크 입력란을 열 때 선택 전체에 같은 링크가 있으면 그 URL을 채웁니다.\n본문에서 대상을 바꾸면 새 대상의 주소를 표시하고, 사용자가 작성 중인 URL이 있으면 그 값을 유지합니다.\n주소를 지운 상태는 같은 링크 안에서만 유지됩니다. 주소가 같아도 다른 링크로 옮기면 그 링크의 주소를 표시합니다.\n링크 안의 커서에서 문구를 고치면 추가한 글자까지 포함한 링크 전체에 주소 변경·해제를 적용합니다.\n본문에서 선택한 텍스트를 교체하거나 새 문단을 만들면 입력 직후의 커서를 새 대상으로 사용합니다.\n확인·취소 후 본문의 마지막 선택을 복원합니다. 그 커서에서 바꾼 입력 서식은 다음 입력에도 적용됩니다.\n링크 입력 중 본문 편집을 Undo·Redo하면 복원된 선택에 주소 변경·해제를 적용합니다.\nUndo로 대상을 지우면 확인 버튼이 비활성화됩니다. Redo로 원래 문서가 복원되면 선택과 입력 서식도 복원됩니다.\n- Parameter visible: Show Link Input의 표시 여부입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "method",
+          "name" : "setShowLinkInput",
+          "parameters" : [
+            {
+              "name" : "visible",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "func setShowLinkInput(_ visible: Bool)"
+        },
+        {
+          "doc" : "편집 화면을 닫을 때 링크 초안을 버리고 본문과 URL 입력란의 키보드를 닫습니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "method",
+          "name" : "endEditing",
+          "parameters" : [
+
+          ],
+          "signature" : "func endEditing()"
+        }
+      ],
+      "name" : "SDGRichTextEditorModel",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "doc" : "초기 HTML 또는 마지막 편집 결과입니다. 선택이나 포커스만 바뀌면 변경되지 않습니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "html",
+          "signature" : "var html: String"
+        },
+        {
+          "doc" : "HTML 태그와 문단 구분을 제외한 UTF-16 길이입니다. 본문 내 줄바꿈·이미지·구분선은 각각 1입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "count",
+          "signature" : "var count = 0"
+        },
+        {
+          "doc" : "Tiptap 문서가 비어 있는지 나타냅니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "isEmpty",
+          "signature" : "var isEmpty = true"
+        },
+        {
+          "doc" : "본문이 키보드 포커스를 가진 동안 참입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "isFocused",
+          "signature" : "var isFocused = false"
+        },
+        {
+          "doc" : "Figma의 Show Link Input입니다. 링크 입력란으로 포커스가 이동해도 유지합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "showLinkInput",
+          "signature" : "var showLinkInput = false"
+        },
+        {
+          "doc" : "키보드 위 Toolbar가 편집 중인지 판단할 때 사용합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "isEditing",
+          "signature" : "var isEditing: Bool"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model",
+      "doc" : "Text Area와 Counter의 설정입니다. 실제 내용과 글자 수는 편집 모델이 제공합니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- placeholder: 빈 본문에 표시할 Placeholder입니다.\n- maxCount: Max Count로 표시할 화면별 최대 글자 수입니다. 초과해도 입력을 유지합니다.\n- isDisabled: 편집을 잠그고 Disabled 스타일을 우선 적용합니다.\n- isError: 호출 화면의 추가 오류 조건입니다. 글자 수 초과와 함께 Error를 결정합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "defaultValue" : "\"입력\"",
+              "label" : "placeholder",
+              "name" : "placeholder",
+              "type" : "String"
+            },
+            {
+              "label" : "maxCount",
+              "name" : "maxCount",
+              "type" : "Int"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "isDisabled",
+              "name" : "isDisabled",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "isError",
+              "name" : "isError",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(placeholder: String = \"입력\", maxCount: Int, isDisabled: Bool = false, isError: Bool = false)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextInput.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+          "kind" : "property",
+          "name" : "placeholder",
+          "signature" : "var placeholder: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+          "kind" : "property",
+          "name" : "maxCount",
+          "signature" : "var maxCount: Int"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+          "kind" : "property",
+          "name" : "isDisabled",
+          "signature" : "var isDisabled: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+          "kind" : "property",
+          "name" : "isError",
+          "signature" : "var isError: Bool"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
       "declaration" : "public struct Item: Identifiable, Equatable, Hashable",
       "inherits" : [
         "Identifiable",
@@ -14221,6 +14436,55 @@
           "signature" : "var model: RadioLabelModel"
         }
       ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGRichTextInput: View",
+      "doc" : "Tiptap 문서의 고정 높이 편집 영역과 글자 수를 표시합니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- editor: 호출 화면에서 문서별로 보유하며 Toolbar와 공유하는 모델입니다.\n- model: 입력 영역의 표시 및 편집 설정입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "editor",
+              "name" : "editor",
+              "type" : "SDGRichTextEditorModel"
+            },
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            }
+          ],
+          "signature" : "init(editor: SDGRichTextEditorModel, model: Model)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextInput.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextInput",
+      "nestedTypes" : [
+        "SDGRichTextInput.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.4.61"
     },
     {
       "cases" : [
