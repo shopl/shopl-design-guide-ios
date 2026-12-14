@@ -802,6 +802,13 @@
         "source" : "sample-app"
       }
     ],
+    "SDGRichTextInput" : [
+      {
+        "code" : "SDGRichTextInput(editor: editor, model: .init(placeholder: placeholder, maxCount: maxCount,\n                                             isDisabled: disabled, isError: error))",
+        "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextInputDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
     "SDGScrollTab" : [
       {
         "code" : "SDGScrollTab(\n  style: style,\n  size: size,\n  items: (0..<itemCount).map { index in\n    .init(\n      id: String(index),\n      title: longTitle && index == 0\n        ? \"긴 라벨도 한 줄에 전체 표시하고 수평 스크롤로 탐색합니다\"\n        : \"Label\"\n    )\n  },\n  selectedIndex: selectedIndex,\n  horizontalPadding: 16,\n  showsBaselineDivider: showsBaselineDivider,\n  onItemTapped: { selectedIndex = $0 }\n)",
