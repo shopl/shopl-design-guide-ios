@@ -1,8 +1,8 @@
 {
-  "count" : 181,
+  "count" : 182,
   "countsByKind" : {
     "icon" : 161,
-    "image" : 20
+    "image" : 21
   },
   "icons" : [
     {
@@ -2448,6 +2448,19 @@
       "name" : "imgAsset",
       "renderingMode" : "original",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/img_asset.imageset"
+    },
+    {
+      "assetName" : "Italic",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "italic"
+      ],
+      "kind" : "image",
+      "name" : "italic",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Italic.imageset"
     },
     {
       "assetName" : "leader_badge",

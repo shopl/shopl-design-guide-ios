@@ -69,6 +69,7 @@ public extension SDG.Color {
 // MARK: - 🖼️ Image Extensions
 
 public extension SDG.Image {
+    static let italic = SDG.Image(name: "Italic", bundle: dsBundle)
     static let adminBadge = SDG.Image(name: "admin_badge", bundle: dsBundle)
     static let avatarEmpty = SDG.Image(name: "avatar_empty", bundle: dsBundle)
     static let avatarEmptyDot = SDG.Image(name: "avatar_empty_dot", bundle: dsBundle)
