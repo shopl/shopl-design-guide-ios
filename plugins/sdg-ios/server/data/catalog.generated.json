@@ -1,8 +1,8 @@
 {
   "counts" : {
     "described" : 18,
-    "implemented" : 61,
-    "items" : 69
+    "implemented" : 62,
+    "items" : 70
   },
   "sections" : [
     {
@@ -906,6 +906,17 @@
 
           ],
           "title" : "Foundation List"
+        },
+        {
+          "id" : "template_rich_text_view",
+          "implementationNames" : [
+            "SDGRichTextView"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGRichTextView"
+          ],
+          "title" : "Rich Text View"
         },
         {
           "id" : "template_history",

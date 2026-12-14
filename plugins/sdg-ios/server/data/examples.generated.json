@@ -1,5 +1,5 @@
 {
-  "count" : 209,
+  "count" : 210,
   "examples" : {
     "Divider" : [
       {
@@ -818,6 +818,13 @@
       {
         "code" : "SDGRichTextToolbar(editor: previewEditor, model: toolbarModel)",
         "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextToolbarDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
+    "SDGRichTextView" : [
+      {
+        "code" : "SDGRichTextView(model: .init(html: editor.html)) { link in\n  if let url = URL(string: link.relativeString, relativeTo: documentURL) { openURL(url.absoluteURL) }\n}",
+        "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextViewDemoView.swift",
         "source" : "sample-app"
       }
     ],

@@ -87,6 +87,7 @@ enum SDGImplementationManifest {
     "SDGNaviFilterChip",
     "SDGNumberIndicator",
     "SDGNumberPicker",
+    "SDGRichTextView",
     "SDGProgressView",
     "SDGRadio",
     "SDGRadioLabel",
