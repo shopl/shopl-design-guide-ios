@@ -1,8 +1,8 @@
 {
-  "count" : 182,
+  "count" : 199,
   "countsByKind" : {
     "icon" : 161,
-    "image" : 21
+    "image" : 38
   },
   "icons" : [
     {
@@ -46,6 +46,47 @@
       "kind" : "image",
       "name" : "avatarEmptyDot",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/avatar_empty_dot.imageset"
+    },
+    {
+      "assetName" : "Bold",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "bold"
+      ],
+      "kind" : "image",
+      "name" : "bold",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Bold.imageset"
+    },
+    {
+      "assetName" : "Bullet List",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "bullet",
+        "list"
+      ],
+      "kind" : "image",
+      "name" : "bulletList",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Bullet List.imageset"
+    },
+    {
+      "assetName" : "Center Align",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "center",
+        "align"
+      ],
+      "kind" : "image",
+      "name" : "centerAlign",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Center Align.imageset"
     },
     {
       "assetName" : "empty_chat",
@@ -187,6 +228,58 @@
       "name" : "emptyWorkplace",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/empty_workplace.imageset"
+    },
+    {
+      "assetName" : "H1",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "h1"
+      ],
+      "kind" : "image",
+      "name" : "h1",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/H1.imageset"
+    },
+    {
+      "assetName" : "H2",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "h2"
+      ],
+      "kind" : "image",
+      "name" : "h2",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/H2.imageset"
+    },
+    {
+      "assetName" : "H3",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "h3"
+      ],
+      "kind" : "image",
+      "name" : "h3",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/H3.imageset"
+    },
+    {
+      "assetName" : "Highlight",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "highlight"
+      ],
+      "kind" : "image",
+      "name" : "highlight",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Highlight.imageset"
     },
     {
       "assetName" : "ic_add_plus",
@@ -2450,6 +2543,19 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/img_asset.imageset"
     },
     {
+      "assetName" : "Indent",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "indent"
+      ],
+      "kind" : "image",
+      "name" : "indent",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Indent.imageset"
+    },
+    {
       "assetName" : "Italic",
       "formats" : [
         "svg"
@@ -2461,6 +2567,19 @@
       "name" : "italic",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Italic.imageset"
+    },
+    {
+      "assetName" : "Justify",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "justify"
+      ],
+      "kind" : "image",
+      "name" : "justify",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Justify.imageset"
     },
     {
       "assetName" : "leader_badge",
@@ -2475,6 +2594,33 @@
       "name" : "leaderBadge",
       "renderingMode" : "original",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/leader_badge.imageset"
+    },
+    {
+      "assetName" : "Left Align",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "left",
+        "align"
+      ],
+      "kind" : "image",
+      "name" : "leftAlign",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Left Align.imageset"
+    },
+    {
+      "assetName" : "Link",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "link"
+      ],
+      "kind" : "image",
+      "name" : "link",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Link.imageset"
     },
     {
       "assetName" : "map_mypin",
@@ -2505,6 +2651,20 @@
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/map_pin.imageset"
     },
     {
+      "assetName" : "Number List",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "number",
+        "list"
+      ],
+      "kind" : "image",
+      "name" : "numberList",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Number List.imageset"
+    },
+    {
       "assetName" : "popup_warning",
       "formats" : [
         "pdf"
@@ -2529,6 +2689,72 @@
       "kind" : "image",
       "name" : "profileSmall",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/profile_small.imageset"
+    },
+    {
+      "assetName" : "Redo",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "redo"
+      ],
+      "kind" : "image",
+      "name" : "redo",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Redo.imageset"
+    },
+    {
+      "assetName" : "Right Align",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "right",
+        "align"
+      ],
+      "kind" : "image",
+      "name" : "rightAlign",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Right Align.imageset"
+    },
+    {
+      "assetName" : "Strikethrough",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "strikethrough"
+      ],
+      "kind" : "image",
+      "name" : "strikethrough",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Strikethrough.imageset"
+    },
+    {
+      "assetName" : "Underline",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "underline"
+      ],
+      "kind" : "image",
+      "name" : "underline",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Underline.imageset"
+    },
+    {
+      "assetName" : "Undo",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "undo"
+      ],
+      "kind" : "image",
+      "name" : "undo",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/Undo.imageset"
     }
   ],
   "sources" : [
