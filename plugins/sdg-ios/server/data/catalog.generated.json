@@ -1,6 +1,6 @@
 {
   "counts" : {
-    "described" : 17,
+    "described" : 18,
     "implemented" : 59,
     "items" : 67
   },
@@ -735,6 +735,7 @@
               "implementedSymbols" : [
                 "SDGUnderlineInput"
               ],
+              "subDescription" : "로그인 화면에 사용되는 인풋 컴포넌트",
               "title" : "Underline Input"
             }
           ],

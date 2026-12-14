@@ -1,0 +1,90 @@
+name: Sync SDG icons
+
+on:
+  push:
+    branches: [update/icon]
+    paths:
+      - 'Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    if: ${{ !github.event.deleted }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: update/icon
+
+      - name: Select latest stable Xcode
+        run: |
+          latest="$(printf '%s\n' /Applications/Xcode_*.app | grep -viE 'beta|rc|release_candidate' | sort -V | tail -1)"
+          if [ -d "$latest" ]; then sudo xcode-select -s "$latest"; fi
+
+      - uses: jdx/mise-action@v2
+        with:
+          install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+
+      - name: Generate and commit icon accessors and MCP data
+        shell: bash
+        run: |
+          set -euo pipefail
+          target_ref=refs/heads/update/icon
+          accessor=TuistAssets+ShoplDesignGuide.swift
+          destination="Sources/ShoplDesignGuide/Generated/$accessor"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          while true; do
+            source_sha=$(git rev-parse HEAD)
+            echo '::group::Generate Tuist icon accessors'
+            tuist="tuist@$(cat .tuist-version)"
+            mise install "$tuist"
+            mise exec "$tuist" -- tuist install
+            mise exec "$tuist" -- tuist generate --no-open
+            cp "Derived/Sources/$accessor" "$destination"
+            echo '::endgroup::'
+
+            echo '::group::Generate MCP data'
+            npm --prefix mcp ci
+            npm --prefix mcp run build
+            echo '::endgroup::'
+
+            git add -- "$destination" plugins/sdg-ios/server/
+            if git diff --cached --quiet; then
+              echo 'Icon accessors and MCP data are up to date.'
+              exit 0
+            fi
+            git commit -m 'build: 아이콘 접근자와 MCP 데이터 갱신'
+            # 생성 기준 SHA를 명시해 동기화 중 삭제된 브랜치가 다시 생기는 것을 막는다.
+            if git push --force-with-lease="$target_ref:$source_sha" origin "HEAD:$target_ref"; then
+              exit 0
+            fi
+
+            remote_ref=$(git ls-remote --refs origin "$target_ref")
+            if [ -z "$remote_ref" ]; then
+              echo 'update/icon was deleted during sync. Skipping the push.'
+              exit 0
+            fi
+            if [ "${remote_ref%%$'\t'*}" = "$source_sha" ]; then
+              echo '::error::Failed to push generated files to update/icon.'
+              exit 1
+            fi
+
+            # 생성 도중 다른 커밋이 올라왔으면 새 원본에서 두 생성물을 다시 만든다.
+            git fetch --no-tags origin "$target_ref"
+            git checkout --force --detach FETCH_HEAD
+          done

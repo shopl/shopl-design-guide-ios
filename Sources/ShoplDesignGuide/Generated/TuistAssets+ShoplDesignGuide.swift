@@ -197,6 +197,7 @@ public extension SDG.Image {
     static let icNaviMembers = SDG.Image(name: "ic_navi_members", bundle: dsBundle)
     static let icNaviMode = SDG.Image(name: "ic_navi_mode", bundle: dsBundle)
     static let icNaviSearch = SDG.Image(name: "ic_navi_search", bundle: dsBundle)
+    static let icNaviShare = SDG.Image(name: "ic_navi_share", bundle: dsBundle)
     static let icNaviSolidstar = SDG.Image(name: "ic_navi_solidstar", bundle: dsBundle)
     static let icNaviTemporary = SDG.Image(name: "ic_navi_temporary", bundle: dsBundle)
     static let icNetwork = SDG.Image(name: "ic_network", bundle: dsBundle)

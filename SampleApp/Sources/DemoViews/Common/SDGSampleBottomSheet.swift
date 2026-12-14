@@ -12,6 +12,7 @@ import ShoplDesignGuide
 enum SDGSampleBottomSheetDetent: Hashable {
   case min
   case initial
+  case height(CGFloat)
   case max
 
   fileprivate func resolvedBodyHeight(
@@ -23,6 +24,8 @@ enum SDGSampleBottomSheetDetent: Hashable {
       return 54
     case .initial:
       return Swift.max(screenHeight * 0.2 - bottomSafeAreaInset, 0)
+    case .height(let height):
+      return Swift.max(Swift.min(height, screenHeight * 0.5) - bottomSafeAreaInset, 0)
     case .max:
       return Swift.max(screenHeight * 0.5 - bottomSafeAreaInset, 0)
     }

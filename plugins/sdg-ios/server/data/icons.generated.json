@@ -1,7 +1,7 @@
 {
-  "count" : 180,
+  "count" : 181,
   "countsByKind" : {
-    "icon" : 160,
+    "icon" : 161,
     "image" : 20
   },
   "icons" : [
@@ -1791,6 +1791,20 @@
       "name" : "icNaviSearch",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_search.imageset"
+    },
+    {
+      "assetName" : "ic_navi_share",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "navi",
+        "share"
+      ],
+      "kind" : "icon",
+      "name" : "icNaviShare",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_navi_share.imageset"
     },
     {
       "assetName" : "ic_navi_solidstar",

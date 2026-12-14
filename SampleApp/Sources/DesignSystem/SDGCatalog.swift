@@ -777,6 +777,10 @@ enum SDGTextInputCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .underline: return "Underline Input"
     }
   }
+
+  var catalogSubDescription: String? {
+    self == .underline ? "로그인 화면에 사용되는 인풋 컴포넌트" : nil
+  }
   
   var viewID: String? {
     id
