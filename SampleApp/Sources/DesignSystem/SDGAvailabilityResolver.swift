@@ -107,6 +107,7 @@ enum SDGImplementationManifest {
     "SDGTimeSelectInput",
     "SDGToggle",
     "SDGTooltipDirection",
+    "SDGRichTextToolbar",
     "SDGTooltipSpec",
     "SDGUnderlineInput",
     "View.systemProgress",

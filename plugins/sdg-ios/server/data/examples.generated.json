@@ -1,5 +1,5 @@
 {
-  "count" : 205,
+  "count" : 209,
   "examples" : {
     "Divider" : [
       {
@@ -807,6 +807,18 @@
         "code" : "SDGRichTextInput(editor: editor, model: .init(placeholder: placeholder, maxCount: maxCount,\n                                             isDisabled: disabled, isError: error))",
         "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextInputDemoView.swift",
         "source" : "sample-app"
+      },
+      {
+        "code" : "SDGRichTextInput(editor: editor, model: .init(maxCount: 500))",
+        "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextToolbarDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
+    "SDGRichTextToolbar" : [
+      {
+        "code" : "SDGRichTextToolbar(editor: previewEditor, model: toolbarModel)",
+        "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextToolbarDemoView.swift",
+        "source" : "sample-app"
       }
     ],
     "SDGScrollTab" : [
@@ -1139,6 +1151,13 @@
       {
         "code" : ".multiTimePicker(\n  isPresented: state.isPresented,\n  title: state.title,\n  type: state.pickerType,\n  cancelTitle: \"Cancel\",\n  confirmTitle: \"Confirm\",\n  cancelAction: {\n    state.cancel()\n  },\n  confirmAction: {\n    state.confirm($0)\n  },\n  tapOutsideAction: {\n    state.cancel()\n  }\n)",
         "file" : "SampleApp/Sources/DemoViews/Template/MultiTimePicker/SDGMultiTimePickerDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
+    "View.sdgRichTextToolbar" : [
+      {
+        "code" : ".sdgRichTextToolbar(editor: editor, model: toolbarModel)",
+        "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextToolbarDemoView.swift",
         "source" : "sample-app"
       }
     ],
