@@ -1,5 +1,5 @@
 {
-  "count" : 204,
+  "count" : 205,
   "examples" : {
     "Divider" : [
       {
@@ -792,6 +792,13 @@
       {
         "code" : "SDGRadioLabel(\n  model: RadioLabelModel(\n    id: status.id,\n    isSelected: state.selectedStatus == status,\n    isSelectedColorNeturel: true,\n    title: status.title\n  ),\n  onTap: { _ in\n    state.selectedStatus = status\n  }\n)",
         "file" : "SampleApp/Sources/DemoViews/Component/CheckBox/SDGCheckBoxDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
+    "SDGRichTextView" : [
+      {
+        "code" : "SDGRichTextView(model: .init(html: editor.html)) { link in\n  if let url = URL(string: link.relativeString, relativeTo: documentURL) { openURL(url.absoluteURL) }\n}",
+        "file" : "SampleApp/Sources/DemoViews/Template/RichText/SDGRichTextViewDemoView.swift",
         "source" : "sample-app"
       }
     ],

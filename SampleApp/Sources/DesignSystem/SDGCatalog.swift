@@ -803,6 +803,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
   case emptyImg
   case form
   case foundationList
+  case richTextView
   case history
   case listHeader
   case multiCalendar
@@ -819,6 +820,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .emptyImg: return "template_empty_img"
     case .form: return "template_form"
     case .foundationList: return "template_foundation_list"
+    case .richTextView: return "template_rich_text_view"
     case .history: return "template_history"
     case .listHeader: return "template_list_header"
     case .multiCalendar: return "template_multi_calendar"
@@ -837,6 +839,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .emptyImg: return "Empty Img"
     case .form: return "Form"
     case .foundationList: return "Foundation List"
+    case .richTextView: return "Rich Text View"
     case .history: return "History"
     case .listHeader: return "List Header"
     case .multiCalendar: return "MultiCalendar"
@@ -851,6 +854,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     switch self {
     case .history, .multiTimePicker:
       return id
+    case .richTextView: return id
     default:
       return nil
     }
@@ -864,6 +868,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .emptyImg: return ["SDGEmptyImg"]
     case .form: return ["SDGFixedTextForm", "SDGDropdownForm", "SDGSelectForm", "SDGSimpleTextForm", "SDGTimeSelectForm"]
     case .foundationList: return ["SDGFoundationList"]
+    case .richTextView: return ["SDGRichTextView"]
     case .history: return ["SDGHistoryHeader", "SDGCustomHistory"]
     case .listHeader: return ["SDGButtonHeader", "SDGIconHeader"]
     case .multiCalendar: return ["SDGMultiCalendar"]

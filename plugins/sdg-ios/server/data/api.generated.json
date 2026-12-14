@@ -2,8 +2,8 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 171,
-    "views" : 82
+    "types" : 172,
+    "views" : 83
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -7503,6 +7503,54 @@
       "cases" : [
 
       ],
+      "declaration" : "public struct Model",
+      "doc" : "표시에 사용할 Tiptap 호환 HTML 문서입니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameter html: 서식이 포함된 HTML입니다. 값이 바뀌면 높이를 다시 측정합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextView.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "html",
+              "name" : "html",
+              "type" : "String"
+            }
+          ],
+          "signature" : "init(html: String)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextView.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextView.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextView.swift",
+          "kind" : "property",
+          "name" : "html",
+          "signature" : "var html: String"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
       "declaration" : "public struct Item: Identifiable, Equatable, Hashable",
       "inherits" : [
         "Identifiable",
@@ -14221,6 +14269,56 @@
           "signature" : "var model: RadioLabelModel"
         }
       ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGRichTextView: View",
+      "doc" : "문서 너비에 맞춰 전체 높이로 펼쳐지는 읽기 전용 Rich Text입니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- model: 표시할 문서입니다.\n- onOpenURL: 본문 링크의 URL을 전달합니다. 상대 주소는 호출처가 해당 문서의 기준 URL로 해석합니다.\n생략하면 링크를 눌러도 이동하지 않습니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextView.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onOpenURL",
+              "name" : "onOpenURL",
+              "type" : "((URL) -> Void)?"
+            }
+          ],
+          "signature" : "init(model: Model, onOpenURL: ((URL) -> Void)? = nil)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextView.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextView",
+      "nestedTypes" : [
+        "SDGRichTextView.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.4.61"
     },
     {
       "cases" : [
