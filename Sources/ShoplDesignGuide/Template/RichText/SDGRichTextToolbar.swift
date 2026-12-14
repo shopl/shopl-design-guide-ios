@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// 공유된 편집 모델의 선택 영역에 서식과 링크를 적용하는 키보드 상단 툴바입니다.
+/// 편집 화면 하단에 배치할 때는 `sdgRichTextToolbar(editor:model:)`를 사용할 수 있습니다.
 /// URL 입력란은 사용자가 입력한 대소문자를 유지합니다.
 public struct SDGRichTextToolbar: View {
   /// 컴포넌트 디자인 버전입니다.
@@ -169,5 +170,29 @@ public struct SDGRichTextToolbar: View {
     }
     .buttonStyle(.plain)
     .disabled(!enabled)
+  }
+}
+
+public extension View {
+  /// 스크롤 중에도 툴바가 키보드 위에 머물도록 입력란을 감싸는 화면의 ScrollView 또는 컨테이너에 적용합니다.
+  /// 본문을 편집하거나 링크 URL을 입력하는 동안 툴바 높이만큼 공간을 확보합니다.
+  /// - Parameters:
+  ///   - editor: 이 화면의 SDGRichTextInput에 전달한 편집 모델입니다.
+  ///   - model: 툴바 표시 설정입니다. 생략하면 기본 설정으로 모든 서식 버튼을 표시합니다.
+  func sdgRichTextToolbar(editor: SDGRichTextEditorModel, model: SDGRichTextToolbar.Model = .init()) -> some View {
+    modifier(RichTextToolbarModifier(editor: editor, model: model))
+  }
+}
+
+private struct RichTextToolbarModifier: ViewModifier {
+  @ObservedObject var editor: SDGRichTextEditorModel
+  let model: SDGRichTextToolbar.Model
+
+  func body(content: Content) -> some View {
+    content.safeAreaInset(edge: .bottom, spacing: 0) {
+      if editor.isEditing {
+        SDGRichTextToolbar(editor: editor, model: model)
+      }
+    }
   }
 }
