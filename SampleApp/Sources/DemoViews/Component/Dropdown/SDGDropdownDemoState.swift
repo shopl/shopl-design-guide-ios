@@ -11,35 +11,29 @@ import ShoplDesignGuide
 final class SDGDropdownDemoState: ObservableObject {
   static let shared = SDGDropdownDemoState()
 
-  let statuses = SDGDropdownDemoStatus.allCases
-  let backgroundOptions = SDGDropdownDemoBackground.allCases
+  let inputFields: [(title: String, value: SDGDropdown.InputField)] = [
+    ("Neutral 0", .white),
+    ("Neutral 50", .lightGray)
+  ]
   let options = SDGDropdownDemoOption.samples
 
-  @Published var selectedStatusIndex = 0
-  @Published var selectedBackgroundIndex = 0
-  @Published var selectedOptionID = SDGDropdownDemoOption.samples[0].id
+  @Published var selectedState: SDGDropdown.State = .default
+  @Published var selectedInputFieldIndex = 0
+  @Published var placeholder = "Placeholder"
+  @Published var text = "Selected Text"
   @Published var isListPopupPresented = false
+
+  // 표시 문구를 편집해도 팝업에서 마지막으로 선택한 옵션은 유지합니다.
+  @Published private var selectedOptionID: String?
 
   private init() { }
 
-  var selectedStatus: SDGDropdownDemoStatus {
-    statuses[safe: selectedStatusIndex] ?? .default
-  }
-
-  var selectedBackground: SDGDropdownDemoBackground {
-    backgroundOptions[safe: selectedBackgroundIndex] ?? .neutral0
-  }
-
-  var selectedOption: SDGDropdownDemoOption {
-    options.first { $0.id == selectedOptionID } ?? options[0]
-  }
-
   var dropdownModel: SDGDropdown.Model {
     SDGDropdown.Model(
-      placeHolder: "placeholder",
-      text: selectedStatus.shouldShowText ? selectedOption.title : "",
-      status: selectedStatus.dropdownStatus,
-      backgroundColor: selectedBackground.dropdownBackgroundColor
+      placeholder: placeholder,
+      text: text,
+      state: selectedState,
+      inputField: inputFields[selectedInputFieldIndex].value
     )
   }
 
@@ -53,13 +47,8 @@ final class SDGDropdownDemoState: ObservableObject {
     }
   }
 
-  func selectStatus(_ status: SDGDropdownDemoStatus) {
-    guard let index = statuses.firstIndex(of: status) else { return }
-    selectedStatusIndex = index
-  }
-
   func showListPopup() {
-    guard selectedStatus != .disabled else { return }
+    guard selectedState != .disabled else { return }
     isListPopupPresented = true
   }
 
@@ -68,11 +57,13 @@ final class SDGDropdownDemoState: ObservableObject {
   }
 
   func selectOption(id: String) {
-    selectedOptionID = id
+    guard let option = options.first(where: { $0.id == id }) else { return }
+    selectedOptionID = option.id
+    text = option.title
     isListPopupPresented = false
 
-    if selectedStatus == .default {
-      selectStatus(.selected)
+    if selectedState == .default {
+      selectedState = .selected
     }
   }
 }
@@ -86,73 +77,8 @@ struct SDGDropdownDemoOption: Identifiable, Equatable {
       id: "poem",
       title: "가슴속에 못 시인의 나의 별이 봅니다. 어머님, 멀리 별 이런 나는 추억과 남은 걱정도 쓸쓸함과 있습니다."
     ),
-    SDGDropdownDemoOption(id: "default-1", title: "Default Text"),
-    SDGDropdownDemoOption(id: "default-2", title: "Default Text 2"),
-    SDGDropdownDemoOption(id: "default-3", title: "Default Text 3")
+    SDGDropdownDemoOption(id: "verse", title: "가슴속에 못 시인의 나의 별이 봅니다."),
+    SDGDropdownDemoOption(id: "mother", title: "어머님"),
+    SDGDropdownDemoOption(id: "closing", title: "걱정도 쓸쓸함과 있습니다.")
   ]
-}
-
-enum SDGDropdownDemoStatus: String, CaseIterable, Identifiable {
-  case `default` = "Default"
-  case selected = "Selected"
-  case disabled = "Disabled"
-  case error = "Error"
-
-  var id: String {
-    rawValue
-  }
-
-  var title: String {
-    rawValue
-  }
-
-  var dropdownStatus: SDGDropdown.Status {
-    switch self {
-    case .default:
-      return .default
-    case .selected:
-      return .selected
-    case .disabled:
-      return .disabled
-    case .error:
-      return .error
-    }
-  }
-
-  var shouldShowText: Bool {
-    switch self {
-    case .selected, .error:
-      return true
-    case .default, .disabled:
-      return false
-    }
-  }
-}
-
-enum SDGDropdownDemoBackground: String, CaseIterable, Identifiable {
-  case neutral0 = "Neutral 0"
-  case neutral50 = "Neutral 50"
-
-  var id: String {
-    rawValue
-  }
-
-  var title: String {
-    rawValue
-  }
-
-  var dropdownBackgroundColor: SDGDropdown.BackgroundColor {
-    switch self {
-    case .neutral0:
-      return .neutral0
-    case .neutral50:
-      return .neutral50
-    }
-  }
-}
-
-private extension Array {
-  subscript(safe index: Index) -> Element? {
-    indices.contains(index) ? self[index] : nil
-  }
 }

@@ -31,7 +31,7 @@ struct SDGDropdownDemoView: View {
 
   private var previewCard: some View {
     VStack(spacing: 0) {
-      statusSelector
+      stateSelector
       dropdownPreview
     }
     .frame(maxWidth: .infinity)
@@ -43,23 +43,17 @@ struct SDGDropdownDemoView: View {
     }
   }
 
-  private var statusSelector: some View {
+  private var stateSelector: some View {
     VStack(spacing: 16) {
       VStack(alignment: .leading, spacing: 16) {
         HStack(spacing: 8) {
-          statusOption(.default)
-            .frame(width: 144)
-
-          statusOption(.selected)
-            .frame(width: 144)
+          stateOption(.default, title: "Default")
+          stateOption(.selected, title: "Selected")
         }
 
         HStack(spacing: 8) {
-          statusOption(.disabled)
-            .frame(width: 144)
-
-          statusOption(.error)
-            .frame(width: 144)
+          stateOption(.disabled, title: "Disabled")
+          stateOption(.error, title: "Error")
         }
       }
       .padding(.horizontal, 16)
@@ -86,18 +80,19 @@ struct SDGDropdownDemoView: View {
     .background(Color.neutral150)
   }
 
-  private func statusOption(_ status: SDGDropdownDemoStatus) -> some View {
+  private func stateOption(_ option: SDGDropdown.State, title: String) -> some View {
     SDGRadioLabel(
       model: RadioLabelModel(
-        id: status.id,
-        isSelected: state.selectedStatus == status,
+        id: title,
+        isSelected: state.selectedState == option,
         isSelectedColorNeturel: true,
-        title: status.title
+        title: title
       ),
       onTap: { _ in
-        state.selectStatus(status)
+        state.selectedState = option
       }
     )
+    .frame(maxWidth: .infinity, alignment: .leading)
   }
 }
 
