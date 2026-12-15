@@ -46,9 +46,8 @@ clean-gen:
 	@echo "📦 Re-installing dependencies..."
 	@mise exec tuist -- tuist install
 	@$(MAKE) generate
-	tuist generate
 
-	# 로컬 테스트용
+# 로컬 테스트용
 distribute:
 	@if [ ! -f .env ]; then \
 		echo "❌ 에러: .env 파일이 없습니다!"; \

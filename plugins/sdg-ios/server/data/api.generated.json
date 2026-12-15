@@ -2,8 +2,8 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 171,
-    "views" : 82
+    "types" : 173,
+    "views" : 83
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -5308,6 +5308,133 @@
       ],
       "properties" : [
 
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "name" : "data",
+          "rawValue" : "\"empty_data\""
+        },
+        {
+          "name" : "search",
+          "rawValue" : "\"empty_search\""
+        },
+        {
+          "name" : "comment",
+          "rawValue" : "\"empty_comment\""
+        },
+        {
+          "name" : "contents",
+          "rawValue" : "\"empty_contents\""
+        },
+        {
+          "name" : "select",
+          "rawValue" : "\"empty_select\""
+        },
+        {
+          "name" : "schedule",
+          "rawValue" : "\"empty_schedule\""
+        },
+        {
+          "name" : "user",
+          "rawValue" : "\"empty_user\""
+        },
+        {
+          "name" : "chat",
+          "rawValue" : "\"empty_chat\""
+        },
+        {
+          "name" : "workplace",
+          "rawValue" : "\"empty_workplace\""
+        }
+      ],
+      "declaration" : "public enum IconType: String, CaseIterable",
+      "doc" : "Figma의 `Empty ic`에서 선택하는 `Icon Type`입니다.",
+      "inherits" : [
+        "String",
+        "CaseIterable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
+        "group" : "EmptyIcon",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGEmptyIcon.IconType",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model",
+      "doc" : "빈 상태에 표시할 문구와 아이콘을 묶은 모델입니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- label: 아이콘 아래에 중앙 정렬하며, 주어진 너비에서 줄바꿈해 전부 표시할 문구입니다.\n- iconType: 호출 화면이 빈 상태에 맞게 선택한 아이콘 종류입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "label",
+              "name" : "label",
+              "type" : "String"
+            },
+            {
+              "label" : "iconType",
+              "name" : "iconType",
+              "type" : "IconType"
+            }
+          ],
+          "signature" : "init(label: String, iconType: IconType)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
+        "group" : "EmptyIcon",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGEmptyIcon.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "doc" : "Figma의 `Label`에 대응하는 안내 문구입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
+          "kind" : "property",
+          "name" : "label",
+          "signature" : "let label: String"
+        },
+        {
+          "doc" : "Figma의 `Icon Type`에 대응하는 아이콘 종류입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
+          "kind" : "property",
+          "name" : "iconType",
+          "signature" : "let iconType: IconType"
+        }
       ]
     },
     {
@@ -12230,6 +12357,51 @@
       "properties" : [
 
       ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGEmptyIcon: View",
+      "doc" : "빈 상태의 아이콘과 안내 문구를 세로로 표시합니다.\n가이드의 상단 60pt와 좌우 28pt 여백은 호출 화면에서 적용합니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- model: 표시할 안내 문구와 아이콘 종류입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            }
+          ],
+          "signature" : "init(model: Model)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
+        "group" : "EmptyIcon",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGEmptyIcon",
+      "nestedTypes" : [
+        "SDGEmptyIcon.IconType",
+        "SDGEmptyIcon.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.3.35"
     },
     {
       "cases" : [

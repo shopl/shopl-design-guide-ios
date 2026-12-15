@@ -1,5 +1,5 @@
 {
-  "count" : 204,
+  "count" : 205,
   "examples" : {
     "Divider" : [
       {
@@ -135,12 +135,12 @@
         "source" : "preview"
       },
       {
-        "code" : "SDGBoxBadge(\n  text: \"Solid / Icon Left\",\n  type: .solid(.init(backgroundColor: .primary300, textColor: .neutral0)),\n  imageDirection: .left(.init(sdg: .emptyMember))\n)",
+        "code" : "SDGBoxBadge(\n  text: \"Solid / Icon Left\",\n  type: .solid(.init(backgroundColor: .primary300, textColor: .neutral0)),\n  imageDirection: .left(.init(sdg: .emptyUser))\n)",
         "file" : "Sources/ShoplDesignGuide/Component/Badge/SDGBoxBadge.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGBoxBadge(\n  text: \"Solid / Icon Right\",\n  type: .solid(.init(backgroundColor: .primary300, textColor: .neutral0)),\n  imageDirection: .right(.init(sdg: .emptyMember))\n)",
+        "code" : "SDGBoxBadge(\n  text: \"Solid / Icon Right\",\n  type: .solid(.init(backgroundColor: .primary300, textColor: .neutral0)),\n  imageDirection: .right(.init(sdg: .emptyUser))\n)",
         "file" : "Sources/ShoplDesignGuide/Component/Badge/SDGBoxBadge.swift",
         "source" : "preview"
       },
@@ -454,6 +454,13 @@
       {
         "code" : "SDGDropdownForm(\n  title: \"타이틀\",\n  icon: FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600),\n  type: .empha,\n  selectedText: \"누구누구\",\n  placeHolder: \"입력\",\n  isRequiered: true,\n  disabled: .constant(false),\n  onRefresh: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+        "source" : "preview"
+      }
+    ],
+    "SDGEmptyIcon" : [
+      {
+        "code" : "SDGEmptyIcon(model: .init(label: \"결과가 없습니다.\", iconType: .data))",
+        "file" : "Sources/ShoplDesignGuide/Component/EmptyIcon/SDGEmptyIcon.swift",
         "source" : "preview"
       }
     ],
