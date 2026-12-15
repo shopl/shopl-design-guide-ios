@@ -50,10 +50,6 @@ class SDGIndex {
 
     const visit = (item: CatalogItem, path: string[]) => {
       const nextPath = [...path, item.title];
-      if (item.children?.length) {
-        item.children.forEach((child) => visit(child, nextPath));
-        return;
-      }
       for (const symbol of item.implementedSymbols) {
         this.designGuide.set(key(symbol), {
           title: item.title,
@@ -63,6 +59,8 @@ class SDGIndex {
           implemented: item.implemented,
         });
       }
+      // 같은 심볼이 하위 항목에도 있으면 더 구체적인 가이드 경로를 사용한다.
+      item.children?.forEach((child) => visit(child, nextPath));
     };
     for (const section of data.catalog.sections) section.items.forEach((item) => visit(item, [section.title]));
   }
@@ -847,27 +845,41 @@ function setupGuide(index: SDGIndex, product: string) {
 function designGuide(index: SDGIndex, query: string | undefined) {
   const { catalog } = index.data;
   if (!query) {
-    const tree = (item: CatalogItem): unknown =>
-      compact({
+    const collectSymbols = (item: CatalogItem): string[] => [
+      ...item.implementedSymbols,
+      ...(item.children?.flatMap(collectSymbols) ?? []),
+    ];
+    const tree = (item: CatalogItem): unknown => {
+      const children = item.children ?? [];
+      let symbols = item.implementedSymbols;
+      // Form은 상세 화면 연결 여부와 관계없이 전체 템플릿 심볼을 보여준다.
+      if (children.length > 0 && item.id !== 'template_form') {
+        const descendantSymbols = new Set(children.flatMap(collectSymbols));
+        symbols = symbols.filter((symbol) => !descendantSymbols.has(symbol));
+      }
+      return compact({
         title: item.title,
         description: item.subDescription ?? item.description,
         implemented: item.implemented,
-        symbols: item.children?.length ? undefined : item.implementedSymbols,
+        symbols: children.length === 0 || symbols.length > 0 ? symbols : undefined,
         children: item.children?.map(tree),
       });
+    };
     return { counts: catalog.counts, sections: catalog.sections.map((section) => ({ title: section.title, description: section.description, items: section.items.map(tree) })) };
   }
 
   const terms = parseQuery(query);
+  const preferredPath = index.designGuide.get(key(query))?.path.join(' > ');
   const matches: Array<{ score: number; entry: Record<string, unknown> }> = [];
   const visit = (item: CatalogItem, path: string[]) => {
     const text = [item.title, item.description, item.subDescription, ...path, ...item.implementationNames].join(' ').toLowerCase();
     const score = scoreTerms(terms, (term) => (item.title.toLowerCase() === term ? 100 : text.includes(term) ? 50 : 0));
     if (score > 0) {
+      const itemPath = [...path, item.title].join(' > ');
       matches.push({
-        score,
+        score: score + Number(itemPath === preferredPath),
         entry: compact({
-          path: [...path, item.title].join(' > '),
+          path: itemPath,
           description: item.description,
           subDescription: item.subDescription,
           implemented: item.implemented,

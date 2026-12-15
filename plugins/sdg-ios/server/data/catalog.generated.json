@@ -1,6 +1,6 @@
 {
   "counts" : {
-    "described" : 18,
+    "described" : 19,
     "implemented" : 59,
     "items" : 67
   },
@@ -867,6 +867,20 @@
           "title" : "Empty Img"
         },
         {
+          "children" : [
+            {
+              "id" : "template_dropdown_form",
+              "implementationNames" : [
+                "SDGDropdownForm"
+              ],
+              "implemented" : true,
+              "implementedSymbols" : [
+                "SDGDropdownForm"
+              ],
+              "subDescription" : "Label과 함께 Dropdown 컴포넌트를 조합하여 단순 리스트 항목을 선택하는 템플릿",
+              "title" : "Dropdown Form"
+            }
+          ],
           "id" : "template_form",
           "implementationNames" : [
             "SDGFixedTextForm",

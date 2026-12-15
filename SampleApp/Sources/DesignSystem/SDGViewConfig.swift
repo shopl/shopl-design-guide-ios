@@ -36,6 +36,7 @@ struct SDGViewConfig {
       SDGUnderlineInputDemoView(controls: underlineInputControls)
     }
     registry.register(id: "component_toggle") { SDGToggleDemoView() }
+    registry.register(id: "template_dropdown_form") { SDGDropdownFormDemoView() }
     registry.register(id: "template_multi_time_picker") { SDGMultiTimePickerDemoView() }
     registry.register(id: "component_text_navigation") { SDGTextNaviDemoView() }
     registry.register(id: "template_history") { SDGCustomHistoryDemoView() }
