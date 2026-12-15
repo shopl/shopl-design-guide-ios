@@ -62,13 +62,12 @@ struct SDGGuideDetailView: View {
       }
 
       if let bottomSheetContent {
-        let initialDetent: SDGSampleBottomSheetDetent = viewID == "component_underline_input" ? .height(256) : .initial
         SDGSampleBottomSheet(
           selectedDetent: Binding(
-            get: { selectedBottomSheetDetent ?? initialDetent },
+            get: { selectedBottomSheetDetent ?? initialBottomSheetDetent },
             set: { selectedBottomSheetDetent = $0 }
           ),
-          detents: [.min, initialDetent, .max],
+          detents: [.min, initialBottomSheetDetent, .max],
           onHeightChange: { bottomSheetHeight = $0 }
         ) {
           bottomSheetContent
@@ -78,6 +77,14 @@ struct SDGGuideDetailView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(Color.neutral0)
     .toolbar(.hidden, for: .navigationBar)
+  }
+
+  private var initialBottomSheetDetent: SDGSampleBottomSheetDetent {
+    switch viewID {
+    case "component_dropdown": return .height(200)
+    case "component_underline_input": return .height(256)
+    default: return .initial
+    }
   }
   
   private var bottomSheetContent: AnyView? {
@@ -215,6 +222,13 @@ private struct SDGGuideHeaderView: View {
   SDGGuideDetailPreviewWrapper(
     itemID: "component_underline_input",
     viewID: "component_underline_input"
+  )
+}
+
+#Preview("Dropdown") {
+  SDGGuideDetailPreviewWrapper(
+    itemID: "component_dropdown",
+    viewID: "component_dropdown"
   )
 }
 

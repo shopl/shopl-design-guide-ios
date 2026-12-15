@@ -9,6 +9,17 @@ import SwiftUI
 import UIKit
 import ShoplDesignGuide
 
+private struct SDGSampleBottomSheetLargestDetentKey: EnvironmentKey {
+  static let defaultValue = false
+}
+
+extension EnvironmentValues {
+  var isSampleBottomSheetAtLargestDetent: Bool {
+    get { self[SDGSampleBottomSheetLargestDetentKey.self] }
+    set { self[SDGSampleBottomSheetLargestDetentKey.self] = newValue }
+  }
+}
+
 enum SDGSampleBottomSheetDetent: Hashable {
   case min
   case initial
@@ -121,6 +132,7 @@ struct SDGSampleBottomSheet<Content: View>: View {
             }
           ) {
             content
+              .environment(\.isSampleBottomSheetAtLargestDetent, isAtLargestDetent)
               .padding(.top, SDGSampleBottomSheetConstants.contentTopPadding)
               .padding(.bottom, SDGSampleBottomSheetConstants.contentBottomPadding)
           }
