@@ -115,6 +115,7 @@ public struct SDGSelectForm: View {
       title: "타이틀",
       type: .empha,
       inputModel: .init(
+        selection: nil,
         placeholder: "입력",
         inputField: .gray,
         state: .default
@@ -129,6 +130,7 @@ public struct SDGSelectForm: View {
       type: .empha,
       isRequiered: true,
       inputModel: .init(
+        selection: nil,
         placeholder: "입력",
         inputField: .gray,
         state: .default
@@ -143,7 +145,7 @@ public struct SDGSelectForm: View {
       type: .empha,
       isRequiered: true,
       inputModel: .init(
-        selectedElements: [.init(text: "입력했음")],
+        selection: .text("입력했음"),
         placeholder: "입력",
         inputField: .gray,
         state: .selected
@@ -157,7 +159,7 @@ public struct SDGSelectForm: View {
       type: .empha,
       isRequiered: true,
       inputModel: .init(
-        selectedElements: [.init(text: "입력했음")],
+        selection: .text("입력했음"),
         placeholder: "입력",
         inputField: .gray,
         state: .selected
@@ -174,7 +176,7 @@ public struct SDGSelectForm: View {
       ],
       type: .empha,
       inputModel: .init(
-        selectedElements: [.init(text: "입력했음")],
+        selection: .text("입력했음"),
         placeholder: "입력",
         inputField: .gray,
         state: .selected
@@ -187,10 +189,11 @@ public struct SDGSelectForm: View {
       title: "imageArea 있는 케이스",
       type: .empha,
       inputModel: .init(
-        selectedElements: [.init(text: "입력했음") {
-          SDG.Image.icBarcode.image
-            .templateIcon(size: 20, color: SDG.Color.neutral700.color)
-        }],
+        selection: .singleImage(.init(
+          text: "입력했음",
+          image: SDG.Image.icBarcode.image,
+          imageType: .withCircular
+        )),
         placeholder: "입력",
         inputField: .gray,
         state: .selected

@@ -134,7 +134,7 @@ public struct SDGAvatar: View {
 
   private let model: Model
   private let onRetry: (() -> Void)?
-  private let action: (String) -> Void
+  private let action: ((String) -> Void)?
   /// 기존 배포 API는 다운로드 실패를 placeholder로 표시하던 동작을 유지하려고 `false`로 둡니다.
   private let showsRetryOnImageLoadFailure: Bool
 
@@ -210,11 +210,16 @@ public struct SDGAvatar: View {
     )
   }
 
+  /// 정상 상태의 탭은 상위 뷰에 맡기고, 이미지 로드 실패 시 표시되는 Retry만 처리합니다.
+  init(model: Model) {
+    self.init(model: model, onRetry: nil, showsRetryOnImageLoadFailure: true, action: nil)
+  }
+
   private init(
     model: Model,
     onRetry: (() -> Void)?,
     showsRetryOnImageLoadFailure: Bool,
-    action: @escaping (String) -> Void
+    action: ((String) -> Void)?
   ) {
     self.model = model
     self.onRetry = onRetry
@@ -270,6 +275,8 @@ public struct SDGAvatar: View {
       if model.showRetry, onRetry == nil {
         content
       } else {
+        // 상위 필드가 평소의 탭을 처리할 때는 Retry 버튼만 터치를 받아야 합니다.
+        let handlesTap = action != nil || showsRetry
         Button {
           if model.showRetry {
             onRetry?()
@@ -277,7 +284,7 @@ public struct SDGAvatar: View {
             // 실패 기록을 지우면 이미지 뷰가 다시 만들어져 같은 URL을 다시 받습니다.
             failedImageURL = nil
           } else {
-            action(model.userId)
+            action?(model.userId)
           }
         } label: {
           content
@@ -285,6 +292,8 @@ public struct SDGAvatar: View {
             .compositingGroup()
         }
         .buttonStyle(.plain)
+        .allowsHitTesting(handlesTap)
+        .accessibilityHidden(!handlesTap)
       }
     }
     // 표시할 URL이나 호출 화면의 Retry가 바뀌면 실패 기록을 지워 이미지를 다시 받습니다.

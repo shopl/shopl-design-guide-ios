@@ -119,6 +119,7 @@ public struct SDGGuideContainer<Body: View>: View {
         title: "Select Form",
         type: .normal,
         inputModel: .init(
+          selection: nil,
           placeholder: "입력",
           inputField: .white,
           state: .default
@@ -139,6 +140,7 @@ public struct SDGGuideContainer<Body: View>: View {
         title: "Select Form",
         type: .normal,
         inputModel: .init(
+          selection: nil,
           placeholder: "입력",
           inputField: .white,
           state: .default

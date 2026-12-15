@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 25,
-    "types" : 184,
+    "types" : 186,
     "views" : 86
   },
   "excluded" : [
@@ -8883,12 +8883,55 @@
 
       ],
       "declaration" : "public struct SelectInputModel",
+      "doc" : "Select Input의 선택값, 배경, 상태와 표시 옵션을 묶습니다. 값의 변경은 호출 화면이 담당합니다.",
       "inherits" : [
 
       ],
       "initializers" : [
         {
-          "doc" : "기존 초기화 함수 참조와 호출 방식을 유지합니다.",
+          "doc" : "- Parameters:\n- selection: 필드 전체의 선택값입니다. nil이거나 상태가 Default이면 placeholder를 표시합니다.\n- placeholder: 선택값 대신 표시할 안내 문구입니다.\n- inputField: 기본 배경입니다. Error 상태에서는 오류 배경이 우선합니다.\n- state: 필드의 표시 및 터치 상태입니다. Disabled에서는 모든 터치를 차단합니다.\n- showClearIcon: Clear 아이콘을 표시합니다. 기본값은 false이며 화살표와 독립적입니다.\n- isMultipleSelection: true이면 선택 문구의 중간을, 기본값 false이면 끝을 말줄임합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "selection",
+              "name" : "selection",
+              "type" : "Selection?"
+            },
+            {
+              "label" : "placeholder",
+              "name" : "placeholder",
+              "type" : "String"
+            },
+            {
+              "label" : "inputField",
+              "name" : "inputField",
+              "type" : "InputField"
+            },
+            {
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "showClearIcon",
+              "name" : "showClearIcon",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "isMultipleSelection",
+              "name" : "isMultipleSelection",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(selection: Selection?, placeholder: String, inputField: InputField, state: State, showClearIcon: Bool = false, isMultipleSelection: Bool = false)"
+        },
+        {
+          "deprecated" : "selection:에 .text, .avatar, .singleImage 또는 .twoImages를 전달하세요.",
+          "doc" : "최대 두 행의 기존 배열과 초기화 함수 참조를 지원합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -8918,6 +8961,8 @@
           "signature" : "init(selectedElements: [SelectedElement] = [], placeholder: String, inputField: InputField, state: State)"
         },
         {
+          "deprecated" : "selection:과 isMultipleSelection:으로 선택 유형과 말줄임을 지정하세요.",
+          "doc" : "기존 배열의 행 순서와 커스텀 콘텐츠를 보존합니다.\nisMultipleSelection을 생략하면 두 행일 때 중간 말줄임을 사용합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -8971,17 +9016,27 @@
       ],
       "name" : "SDGSelectInput.SelectInputModel",
       "nestedTypes" : [
+        "SDGSelectInput.SelectInputModel.Selection",
+        "SDGSelectInput.SelectInputModel.ImageRow",
         "SDGSelectInput.SelectInputModel.InputField",
         "SDGSelectInput.SelectInputModel.State",
         "SDGSelectInput.SelectInputModel.SelectedElement"
       ],
       "properties" : [
         {
-          "doc" : "선택된 데이터를 표현하는 요소입니다. Input Field는 최대 두 요소(높이 80pt)까지 지원합니다.",
+          "doc" : "새 초기화 함수로 전달한 선택값입니다. 배열 기반 초기화 함수로 생성한 모델은 기존 selectedElements로 읽습니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "property",
+          "name" : "selection",
+          "signature" : "var selection: Selection?"
+        },
+        {
+          "deprecated" : "새 모델은 selection으로 선택값을 읽으세요.",
+          "doc" : "표시할 행을 기존 배열 형식으로 제공합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "property",
           "name" : "selectedElements",
-          "signature" : "let selectedElements: [SelectedElement]"
+          "signature" : "var selectedElements: [SelectedElement]"
         },
         {
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
@@ -9002,18 +9057,88 @@
           "signature" : "let state: State"
         },
         {
-          "doc" : "상태, 선택값, 콜백 유무와 무관하게 호출부에서 Clear 아이콘 노출을 결정합니다.",
+          "doc" : "Figma의 Show Clear ic입니다. 화살표는 Disabled에서 항상 숨기며 나머지 상태에서 표시합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "property",
           "name" : "showClearIcon",
           "signature" : "let showClearIcon: Bool"
         },
         {
-          "doc" : "다중 선택 텍스트(Selected Text+N)는 호출부에서 구성합니다.",
+          "doc" : "선택 문구의 중간 말줄임 여부입니다. 이미지 행 수와 독립적으로 지정합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "property",
           "name" : "isMultipleSelection",
           "signature" : "let isMultipleSelection: Bool"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct ImageRow",
+      "doc" : "1 Image와 2 Image에서 공통으로 사용하는 한 행의 텍스트와 이미지입니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- text: 이 행의 선택 문구입니다. 다중 선택의 +N 표기는 호출부에서 구성합니다.\n- image: 지정한 규격에 맞춰 비율을 유지하며 표시할 이미지입니다.\n- imageType: 이 행에 적용할 With circular, Square 또는 Rectangle 규격입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "text",
+              "name" : "text",
+              "type" : "String"
+            },
+            {
+              "label" : "image",
+              "name" : "image",
+              "type" : "Image"
+            },
+            {
+              "label" : "imageType",
+              "name" : "imageType",
+              "type" : "SelectedElementImage.ImageType"
+            }
+          ],
+          "signature" : "init(text: String, image: Image, imageType: SelectedElementImage.ImageType)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+        "group" : "SelelctInput",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGSelectInput.SelectInputModel.ImageRow",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "property",
+          "name" : "text",
+          "signature" : "let text: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "property",
+          "name" : "image",
+          "signature" : "let image: Image"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "property",
+          "name" : "imageType",
+          "signature" : "let imageType: SelectedElementImage.ImageType"
         }
       ]
     },
@@ -9056,11 +9181,13 @@
 
       ],
       "declaration" : "public struct SelectedElement",
+      "doc" : "배열 기반 호출에서 사용하던 한 행입니다. 새 호출에서는 필드 단위 Selection을 사용합니다.",
       "inherits" : [
 
       ],
       "initializers" : [
         {
+          "deprecated" : "Selection.text(_:)를 사용하세요.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -9074,7 +9201,7 @@
           "signature" : "init(text: String)"
         },
         {
-          "doc" : "가이드에 정의된 이미지 규격을 적용합니다. 아바타 등 커스텀 콘텐츠는 content 초기화 구문을 사용합니다.",
+          "deprecated" : "ImageRow를 .singleImage 또는 .twoImages에 전달하세요.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -9098,6 +9225,8 @@
           "signature" : "init(text: String, image: Image, imageType: SelectedElementImage.ImageType)"
         },
         {
+          "deprecated" : "콘텐츠에 해당하는 Selection의 타입을 사용하세요.",
+          "doc" : "호출부가 구성한 기존 View를 그대로 표시합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -9137,6 +9266,55 @@
           "name" : "text",
           "signature" : "let text: String"
         }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "associatedValues" : "(String)",
+          "doc" : "한 줄의 선택 문구입니다.",
+          "name" : "text"
+        },
+        {
+          "associatedValues" : "(text: String, userId: String, imageURL: URL?)",
+          "doc" : "Small(30pt) 아바타와 선택 문구입니다. URL이 없으면 아바타의 기본 이미지를 표시합니다.",
+          "name" : "avatar"
+        },
+        {
+          "associatedValues" : "(ImageRow)",
+          "doc" : "이미지와 텍스트 한 행을 40pt 필드에 표시합니다.",
+          "name" : "singleImage"
+        },
+        {
+          "associatedValues" : "(ImageRow, ImageRow)",
+          "doc" : "이미지와 텍스트 두 행을 전달한 순서대로 80pt 필드에 표시합니다.",
+          "name" : "twoImages"
+        }
+      ],
+      "declaration" : "public enum Selection",
+      "doc" : "Figma Selected Element의 Type입니다. 2 Image는 각 행의 텍스트와 이미지 규격을 독립적으로 받습니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+        "group" : "SelelctInput",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGSelectInput.SelectInputModel.Selection",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
       ]
     },
     {
@@ -15851,12 +16029,13 @@
 
       ],
       "declaration" : "public struct SDGSelectInput: View",
+      "doc" : "텍스트·아바타·이미지로 선택값을 표시하고 필드 탭을 호출 화면에 전달합니다.\n아바타에 이미지 재시도 아이콘이 보이면 해당 영역을 눌러 같은 이미지를 다시 받습니다.",
       "inherits" : [
         "View"
       ],
       "initializers" : [
         {
-          "doc" : "기존 초기화 함수 참조와 호출 방식을 유지합니다.",
+          "doc" : "- Parameters:\n- model: 호출부가 소유하는 선택값과 표시 설정입니다.\n- onTapped: 활성 필드를 누르면 호출합니다. 아바타의 재시도 영역은 이미지 재요청을 처리합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInput.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -15875,7 +16054,7 @@
           "signature" : "init(model: SelectInputModel, onTapped: @escaping () -> Void)"
         },
         {
-          "doc" : "onClearTapped에서 호출부의 선택값을 비우고 state를 .default로 갱신합니다.\nClear 노출은 model.showClearIcon으로 제어하며, 초기화 액션은 Selected 상태에서만 실행합니다.",
+          "doc" : "- Parameters:\n- model: 호출부가 소유하는 선택값과 표시 설정입니다.\n- onClearTapped: Selected에서 표시된 Clear를 누르면 단독으로 호출합니다.\n호출부가 선택값과 상태를 갱신합니다. nil이면 Clear 영역도 필드의 탭 동작을 따릅니다.\n- onTapped: 필드의 선택 동작입니다. 아바타 재시도 탭은 이 콜백을 호출하지 않습니다.\nDisabled에서는 필드, Clear, 아바타 재시도 탭을 모두 차단합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInput.swift",
           "kind" : "initializer",
           "name" : "init",

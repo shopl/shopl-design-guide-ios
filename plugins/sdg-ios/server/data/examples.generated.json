@@ -1,5 +1,5 @@
 {
-  "count" : 211,
+  "count" : 212,
   "examples" : {
     "Divider" : [
       {
@@ -546,12 +546,12 @@
     ],
     "SDGGuideContainer" : [
       {
-        "code" : "SDGGuideContainer(\n  model: .init(\n    text: \"text area\",\n    textColor: .red300,\n    textAlignment: .left\n  )\n) {\n  SDGSelectForm(\n    title: \"Select Form\",\n    type: .normal,\n    inputModel: .init(\n      placeholder: \"입력\",\n      inputField: .white,\n      state: .default\n    ),\n    onRefresh: {},\n    onSelect: {}\n  )\n}",
+        "code" : "SDGGuideContainer(\n  model: .init(\n    text: \"text area\",\n    textColor: .red300,\n    textAlignment: .left\n  )\n) {\n  SDGSelectForm(\n    title: \"Select Form\",\n    type: .normal,\n    inputModel: .init(\n      selection: nil,\n      placeholder: \"입력\",\n      inputField: .white,\n      state: .default\n    ),\n    onRefresh: {},\n    onSelect: {}\n  )\n}",
         "file" : "Sources/ShoplDesignGuide/Template/GuideContainer/SDGGuideContainer.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGGuideContainer(\n  model: .init(\n    text: \"right aligned text area\",\n    textColor: .neutral700,\n    textAlignment: .right\n  )\n) {\n  SDGSelectForm(\n    title: \"Select Form\",\n    type: .normal,\n    inputModel: .init(\n      placeholder: \"입력\",\n      inputField: .white,\n      state: .default\n    ),\n    onRefresh: {},\n    onSelect: {}\n  )\n}",
+        "code" : "SDGGuideContainer(\n  model: .init(\n    text: \"right aligned text area\",\n    textColor: .neutral700,\n    textAlignment: .right\n  )\n) {\n  SDGSelectForm(\n    title: \"Select Form\",\n    type: .normal,\n    inputModel: .init(\n      selection: nil,\n      placeholder: \"입력\",\n      inputField: .white,\n      state: .default\n    ),\n    onRefresh: {},\n    onSelect: {}\n  )\n}",
         "file" : "Sources/ShoplDesignGuide/Template/GuideContainer/SDGGuideContainer.swift",
         "source" : "preview"
       }
@@ -901,29 +901,34 @@
     ],
     "SDGSelectForm" : [
       {
-        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  type: .empha,\n  inputModel: .init(\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .default\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
+        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  type: .empha,\n  inputModel: .init(\n    selection: nil,\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .default\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGSelectForm.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  iconList: [FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral400)],\n  type: .empha,\n  isRequiered: true,\n  inputModel: .init(\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .default\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
+        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  iconList: [FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral400)],\n  type: .empha,\n  isRequiered: true,\n  inputModel: .init(\n    selection: nil,\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .default\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGSelectForm.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  iconList: [FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600)],\n  type: .empha,\n  isRequiered: true,\n  inputModel: .init(\n    selectedElements: [.init(text: \"입력했음\")],\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .selected\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
+        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  iconList: [FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600)],\n  type: .empha,\n  isRequiered: true,\n  inputModel: .init(\n    selection: .text(\"입력했음\"),\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .selected\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGSelectForm.swift",
         "source" : "preview"
       }
     ],
     "SDGSelectInput" : [
       {
-        "code" : "SDGSelectInput(model: model, onClearTapped: connectsClearAction ? {} : nil) { }",
+        "code" : "SDGSelectInput(\n  model: .init(\n    selection: .avatar(text: \"Selected Text\", userId: \"preview\", imageURL: nil),\n    placeholder: \"Placeholder\",\n    inputField: .gray,\n    state: .selected\n  )\n) { }",
         "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputPreview.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGSelectInput(\n  model: SelectInputPreviewSamples.model(\n    state: state.value,\n    elements: hasSelection ? [.init(text: \"Selected Text\")] : [],\n    showClearIcon: showClearIcon\n  ),\n  onClearTapped: {\n    hasSelection = false\n    state = .default\n    clearTapCount += 1\n  }\n) {\n  hasSelection = true\n  state = .selected\n  selectionTapCount += 1\n}",
+        "code" : "SDGSelectInput(\n  model: .init(\n    selection: .singleImage(.init(\n      text: \"그룹\",\n      image: SDG.Image.icCommonGroup.image,\n      imageType: .withCircular\n    )),\n    placeholder: \"Placeholder\",\n    inputField: .gray,\n    state: .selected\n  )\n) { }",
+        "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputPreview.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGSelectInput(\n  model: .init(\n    selection: .twoImages(\n      .init(text: \"그룹\", image: SDG.Image.icCommonGroup.image, imageType: .withCircular),\n      .init(text: \"브랜드\", image: SDG.Image.icCommonDistributor.image, imageType: .rectangle)\n    ),\n    placeholder: \"Placeholder\",\n    inputField: .gray,\n    state: .selected\n  )\n) { }",
         "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputPreview.swift",
         "source" : "preview"
       }
