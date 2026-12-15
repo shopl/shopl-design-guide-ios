@@ -137,6 +137,8 @@ struct SDGGuideDetailView: View {
       return SDGThumbnails.version
     case "component_text_navigation":
       return SDGTextNavi.version
+    case "template_dropdown_form":
+      return SDGDropdownForm.version
     case "template_multi_time_picker":
       return SDGMultiTimePicker.version
     default:

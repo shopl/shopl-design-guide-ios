@@ -873,4 +873,17 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .radioLabel: return ["SDGRadioLabel"]
     }
   }
+
+  var children: [SDGCatalogItem] {
+    guard self == .form else { return [] }
+    return [
+      SDGCatalogItem(
+        id: "template_dropdown_form",
+        title: "Dropdown Form",
+        subDescription: "Label과 함께 Dropdown 컴포넌트를 조합하여 단순 리스트 항목을 선택하는 템플릿",
+        viewID: "template_dropdown_form",
+        implementationNames: ["SDGDropdownForm"]
+      )
+    ]
+  }
 }
