@@ -38,17 +38,37 @@ public struct SDGListHeaderLabel: View {
   }
 
   private let model: Model
+  private let onDropdownTap: (() -> Void)?
 
   /// 표시 전용 리스트 헤더를 구성합니다.
   /// - Parameter model: 제목, 건수 및 드롭다운 아이콘의 표시 설정입니다.
   public init(model: Model) {
+    self.init(model: model, onDropdownTap: nil)
+  }
+
+  /// 드롭다운 탭을 호출 화면에 전달하는 리스트 헤더를 구성합니다.
+  /// - Parameters:
+  ///   - model: 제목, 건수 및 드롭다운 아이콘의 표시 설정입니다.
+  ///   - onDropdownTap: `showDropdown`이 `true`일 때 제목, 건수 또는 아이콘을 탭하면 한 번 호출합니다.
+  ///     `nil`이면 표시 전용으로 동작합니다. 팝업 종류와 표시 상태는 호출 화면에서 관리합니다.
+  public init(model: Model, onDropdownTap: (() -> Void)?) {
     self.model = model
+    self.onDropdownTap = onDropdownTap
   }
 
   public var body: some View {
     HStack(spacing: 0) {
-      labelContent
+      if model.showDropdown, let onDropdownTap {
+        Button(action: onDropdownTap) {
+          labelContent
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+      } else {
+        labelContent
+      }
 
+      // 헤더는 남은 너비를 채우되 탭 영역은 실제 콘텐츠까지만 포함합니다.
       Spacer(minLength: 0)
     }
   }
