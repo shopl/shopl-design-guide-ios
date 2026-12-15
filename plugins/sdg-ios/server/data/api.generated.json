@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 173,
+    "types" : 175,
     "views" : 83
   },
   "excluded" : [
@@ -5164,6 +5164,8 @@
         }
       ],
       "declaration" : "public enum BackgroundColor: Equatable",
+      "deprecated" : "InputField의 .lightGray 또는 .white를 사용하세요.",
+      "doc" : "기존 배경색 선택지입니다. Neutral/50은 LightGray, Neutral/0은 White에 대응합니다.",
       "inherits" : [
         "Equatable"
       ],
@@ -5190,14 +5192,83 @@
     },
     {
       "cases" : [
+        {
+          "name" : "lightGray"
+        },
+        {
+          "name" : "white"
+        }
+      ],
+      "declaration" : "public enum InputField: Equatable",
+      "doc" : "Figma의 `Input Field`에 대응하는 기본 배경입니다. Error 상태에서는 오류 배경을 사용합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
+        "group" : "Dropdown",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGDropdown.InputField",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
 
       ],
       "declaration" : "public struct Model: Equatable",
+      "doc" : "드롭다운 인스턴스의 문구와 디자인 설정입니다. 선택값과 상태는 호출 화면이 갱신합니다.",
       "inherits" : [
         "Equatable"
       ],
       "initializers" : [
         {
+          "doc" : "상태에 따라 Figma 인스턴스에서 노출하는 문구를 표시합니다.\n- Parameters:\n- placeholder: Default 상태에서 표시할 `Placeholder`입니다.\n- text: Selected, Disabled, Error 상태에서 표시할 `Text`입니다. 생략하면 빈 문자열을 표시합니다.\n- state: 호출 화면이 지정한 `State`입니다. 문구의 내용으로 상태를 추론하지 않습니다.\n- inputField: `Input Field`의 기본 배경입니다. 생략하면 LightGray를 사용합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "placeholder",
+              "name" : "placeholder",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "\"\"",
+              "label" : "text",
+              "name" : "text",
+              "type" : "String"
+            },
+            {
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "defaultValue" : ".lightGray",
+              "label" : "inputField",
+              "name" : "inputField",
+              "type" : "InputField"
+            }
+          ],
+          "signature" : "init(placeholder: String, text: String = \"\", state: State, inputField: InputField = .lightGray)"
+        },
+        {
+          "deprecated" : "init(placeholder:text:state:inputField:)에서 상태별 문구를 지정하세요.",
+          "doc" : "기존 호출의 문구 표시 규칙을 유지합니다.\n- Parameters:\n- placeHolder: `text`가 비어 있거나 공백으로만 이루어졌을 때 표시할 문구입니다.\n- text: 상태에 관계없이 우선 표시할 문구입니다. 기본값은 빈 문자열입니다.\n- status: 필드의 상태입니다. 생략하면 Default입니다.\n- backgroundColor: 기본 배경색입니다. 생략하면 Neutral/50을 사용합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -5247,8 +5318,8 @@
         {
           "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
           "kind" : "property",
-          "name" : "placeHolder",
-          "signature" : "let placeHolder: String"
+          "name" : "placeholder",
+          "signature" : "let placeholder: String"
         },
         {
           "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
@@ -5259,14 +5330,35 @@
         {
           "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
           "kind" : "property",
-          "name" : "status",
-          "signature" : "let status: Status"
+          "name" : "state",
+          "signature" : "let state: State"
         },
         {
           "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
           "kind" : "property",
+          "name" : "inputField",
+          "signature" : "let inputField: InputField"
+        },
+        {
+          "deprecated" : "renamed: placeholder",
+          "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
+          "kind" : "property",
+          "name" : "placeHolder",
+          "signature" : "var placeHolder: String"
+        },
+        {
+          "deprecated" : "renamed: state",
+          "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
+          "kind" : "property",
+          "name" : "status",
+          "signature" : "var status: Status"
+        },
+        {
+          "deprecated" : "inputField를 사용하세요.",
+          "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
+          "kind" : "property",
           "name" : "backgroundColor",
-          "signature" : "let backgroundColor: BackgroundColor"
+          "signature" : "var backgroundColor: BackgroundColor"
         }
       ]
     },
@@ -5285,7 +5377,8 @@
           "name" : "error"
         }
       ],
-      "declaration" : "public enum Status: Equatable",
+      "declaration" : "public enum State: Equatable",
+      "doc" : "Figma의 `State`로, 표시할 문구와 색상, 탭 가능 여부를 결정합니다.",
       "inherits" : [
         "Equatable"
       ],
@@ -5294,6 +5387,38 @@
       ],
       "isView" : false,
       "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
+        "group" : "Dropdown",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGDropdown.State",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "aliasOf" : "State",
+      "cases" : [
+
+      ],
+      "declaration" : "public typealias Status = State",
+      "deprecated" : "renamed: State",
+      "doc" : "기존 호출에서 사용하던 드롭다운 상태입니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "typealias",
       "location" : {
         "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
         "group" : "Dropdown",
@@ -12230,11 +12355,13 @@
 
       ],
       "declaration" : "public struct SDGDropdown: View",
+      "doc" : "선택한 값이나 안내 문구를 표시하고, 필드 전체를 탭하면 옵션 목록을 요청하는 드롭다운입니다.",
       "inherits" : [
         "View"
       ],
       "initializers" : [
         {
+          "doc" : "선택 목록을 여는 동작을 호출 화면에 연결합니다.\n- Parameters:\n- model: 표시할 문구, 상태, 배경 설정입니다.\n- onTap: 활성 필드를 탭할 때 호출합니다. 호출 화면에서 List Popup을 표시하고 선택 결과를 반영합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -12265,6 +12392,8 @@
       ],
       "name" : "SDGDropdown",
       "nestedTypes" : [
+        "SDGDropdown.State",
+        "SDGDropdown.InputField",
         "SDGDropdown.Status",
         "SDGDropdown.BackgroundColor",
         "SDGDropdown.Model"
@@ -12272,7 +12401,7 @@
       "properties" : [
 
       ],
-      "version" : "2.0.8"
+      "version" : "2.3.40"
     },
     {
       "cases" : [
