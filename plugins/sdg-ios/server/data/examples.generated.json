@@ -1,5 +1,5 @@
 {
-  "count" : 205,
+  "count" : 204,
   "examples" : {
     "Divider" : [
       {
@@ -442,17 +442,12 @@
     ],
     "SDGDropdownForm" : [
       {
-        "code" : "SDGDropdownForm(\n  title: \"타이틀\",\n  type: .empha,\n  selectedText: nil,\n  placeHolder: \"입력\",\n  disabled: .constant(true),\n  onRefresh: { },\n  onSelect: { }\n)",
+        "code" : "SDGDropdownForm(\n  model: .init(\n    label: \"선택 항목\",\n    labelFontWeight: .bold,\n    showRefreshButton: true,\n    state: .completed,\n    placeholder: \"선택하세요\",\n    text: \"선택한 항목\"\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGDropdownForm(\n  title: \"타이틀\",\n  icon: FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600),\n  type: .empha,\n  selectedText: nil,\n  placeHolder: \"입력\",\n  isRequiered: true,\n  disabled: .constant(false),\n  onRefresh: { },\n  onSelect: { }\n)",
-        "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
-        "source" : "preview"
-      },
-      {
-        "code" : "SDGDropdownForm(\n  title: \"타이틀\",\n  icon: FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600),\n  type: .empha,\n  selectedText: \"누구누구\",\n  placeHolder: \"입력\",\n  isRequiered: true,\n  disabled: .constant(false),\n  onRefresh: { },\n  onSelect: { }\n)",
+        "code" : "SDGDropdownForm(\n  model: .init(\n    label: \"필수 항목의 라벨이 길어지면 여러 줄로 표시합니다\",\n    labelFontWeight: .normal,\n    isRequired: true,\n    state: .default,\n    placeholder: \"선택하세요\"\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
         "source" : "preview"
       }

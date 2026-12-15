@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 175,
+    "types" : 178,
     "views" : 83
   },
   "excluded" : [
@@ -5428,6 +5428,220 @@
 
       ],
       "name" : "SDGDropdown.Status",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "name" : "bold"
+        },
+        {
+          "name" : "normal"
+        }
+      ],
+      "declaration" : "public enum LabelFontWeight: Equatable",
+      "doc" : "Figma의 `Label Font Weight`입니다. Bold는 Empha, Normal은 Normal에 대응합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+        "group" : "Form",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGDropdownForm.LabelFontWeight",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model",
+      "doc" : "라벨, 표시 문구, 상태와 디자인 설정을 전달합니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+        {
+          "doc" : "폼에 표시할 문구와 디자인 설정을 지정합니다.\n- Parameters:\n- label: Figma의 `Label`입니다.\n- labelFontWeight: Figma의 `Label Font Weight`입니다.\n- showLabelIc: Figma의 `Show Label Ic`입니다. 기본값은 숨김이며, 켜면 전달한 아이콘을 표시합니다.\n- labelIcon: 라벨 아이콘과 탭 동작입니다. 생략하면 아이콘을 표시하지 않습니다.\n- showRefreshButton: Figma의 `Show Refresh Button`입니다. 기본값은 숨김이며, Completed 상태의 선택 사항에 적용합니다.\n- isRequired: 필수 항목이면 라벨 끝에 별표를 표시합니다. 기본값은 선택 사항입니다.\n- state: 호출 화면이 지정한 폼 상태입니다.\n- placeholder: Default 상태에 표시할 안내 문구입니다.\n- text: Completed와 Disabled 상태에 표시할 문구입니다. 생략하면 빈 문자열을 표시합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "label",
+              "name" : "label",
+              "type" : "String"
+            },
+            {
+              "label" : "labelFontWeight",
+              "name" : "labelFontWeight",
+              "type" : "LabelFontWeight"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "showLabelIc",
+              "name" : "showLabelIc",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "labelIcon",
+              "name" : "labelIcon",
+              "type" : "FormIconModel?"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "showRefreshButton",
+              "name" : "showRefreshButton",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "isRequired",
+              "name" : "isRequired",
+              "type" : "Bool"
+            },
+            {
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "label" : "placeholder",
+              "name" : "placeholder",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "\"\"",
+              "label" : "text",
+              "name" : "text",
+              "type" : "String"
+            }
+          ],
+          "signature" : "init(label: String, labelFontWeight: LabelFontWeight, showLabelIc: Bool = false, labelIcon: FormIconModel? = nil, showRefreshButton: Bool = false, isRequired: Bool = false, state: State, placeholder: String, text: String = \"\")"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+        "group" : "Form",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGDropdownForm.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "label",
+          "signature" : "let label: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "labelFontWeight",
+          "signature" : "let labelFontWeight: LabelFontWeight"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "showLabelIc",
+          "signature" : "let showLabelIc: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "labelIcon",
+          "signature" : "let labelIcon: FormIconModel?"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "showRefreshButton",
+          "signature" : "let showRefreshButton: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "isRequired",
+          "signature" : "let isRequired: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "state",
+          "signature" : "let state: State"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "placeholder",
+          "signature" : "let placeholder: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "property",
+          "name" : "text",
+          "signature" : "let text: String"
+        }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "name" : "`default`"
+        },
+        {
+          "name" : "completed"
+        },
+        {
+          "name" : "disabled"
+        }
+      ],
+      "declaration" : "public enum State: Equatable",
+      "doc" : "드롭다운 폼 가이드의 상태입니다. 호출 화면이 선택 결과에 따라 상태를 갱신합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+        "group" : "Form",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGDropdownForm.State",
       "nestedTypes" : [
 
       ],
@@ -12408,11 +12622,38 @@
 
       ],
       "declaration" : "public struct SDGDropdownForm: View",
+      "doc" : "라벨과 드롭다운으로 하나의 항목을 선택하고, 선택 사항이면 값을 초기화할 수 있는 폼입니다.",
       "inherits" : [
         "View"
       ],
       "initializers" : [
         {
+          "doc" : "선택 목록과 초기화 동작을 호출 화면에 연결합니다.\n- Parameters:\n- model: 폼에 표시할 문구, 상태와 디자인 설정입니다.\n- onRefresh: 표시된 초기화 버튼을 탭할 때 호출합니다. 선택값과 상태는 호출 화면이 갱신합니다.\n- onSelect: 활성 필드를 탭할 때 호출합니다. 호출 화면에서 선택 목록을 표시하고 결과를 반영합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "label" : "onRefresh",
+              "name" : "onRefresh",
+              "type" : "@escaping () -> Void"
+            },
+            {
+              "label" : "onSelect",
+              "name" : "onSelect",
+              "type" : "@escaping () -> Void"
+            }
+          ],
+          "signature" : "init(model: Model, onRefresh: @escaping () -> Void, onSelect: @escaping () -> Void)"
+        },
+        {
+          "deprecated" : "init(model:onRefresh:onSelect:)에서 폼 상태와 문구를 지정하세요.",
+          "doc" : "기존의 선택값과 비활성 바인딩을 사용하는 호출을 지원합니다.\n- Parameters:\n- title: 폼 라벨입니다.\n- icon: 선택적으로 표시할 라벨 아이콘입니다.\n- type: 라벨의 강조형 또는 일반형입니다.\n- selectedText: 비어 있거나 공백이면 안내 문구를 표시합니다.\n- placeHolder: 선택값이 없을 때 표시할 안내 문구입니다.\n- isRequiered: 필수 항목에 별표를 표시하고 초기화 버튼을 숨깁니다.\n- disabled: 필드를 비활성화하고 초기화 버튼을 숨기는 바인딩입니다.\n- onRefresh: 초기화 버튼을 탭할 때 호출합니다.\n- onSelect: 활성 필드를 탭할 때 호출합니다.",
           "file" : "Sources/ShoplDesignGuide/Template/Form/SDGDropdownForm.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -12481,11 +12722,14 @@
       ],
       "name" : "SDGDropdownForm",
       "nestedTypes" : [
-
+        "SDGDropdownForm.LabelFontWeight",
+        "SDGDropdownForm.State",
+        "SDGDropdownForm.Model"
       ],
       "properties" : [
 
-      ]
+      ],
+      "version" : "2.0.0"
     },
     {
       "cases" : [
