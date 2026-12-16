@@ -1,5 +1,5 @@
 {
-  "count" : 205,
+  "count" : 206,
   "examples" : {
     "Divider" : [
       {
@@ -60,6 +60,18 @@
         "code" : "SDGAvatar(\n  model: state.avatarModel,\n  // 샘플 호출부의 상태 갱신 예시입니다. 실제 프로필 API를 요청하지 않습니다.\n  onRetry: { state.isRetryEnabled = false },\n  action: { _ in }\n)",
         "file" : "SampleApp/Sources/DemoViews/Component/Avatar/SDGAvatarDemoView.swift",
         "source" : "sample-app"
+      }
+    ],
+    "SDGBasicHistory" : [
+      {
+        "code" : "SDGBasicHistory(\n  model: .init(\n    position: .top,\n    header: .init(text: \"2026.12.17 09:00\", fontWeight: .normal),\n    mainText: \"보고서 제출\",\n    status: \"검토 대기\",\n    userInfo: .init(\n      type: .basic, background: true, userName: \"김민지\", subData: \"영업팀\",\n      userId: \"user1\", imageURL: nil\n    ),\n    bodyDetailLabel: \"제출 내용\"\n  )\n) {\n  Text(\"매장 점검을 마쳤습니다.\").typo(.body2_R, .neutral700)\n}",
+        "file" : "Sources/ShoplDesignGuide/Template/History/SDGBasicHistory.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGBasicHistory(\n  model: .init(\n    position: .bottom,\n    header: .init(text: \"2026.12.17 10:30\", fontWeight: .bold),\n    mainText: \"검토 완료\",\n    userInfo: .init(\n      type: .simple, background: false, userName: \"박준수\",\n      userId: \"user2\", imageURL: nil\n    )\n  )\n)",
+        "file" : "Sources/ShoplDesignGuide/Template/History/SDGBasicHistory.swift",
+        "source" : "preview"
       }
     ],
     "SDGBasicNavi" : [
@@ -558,17 +570,12 @@
     ],
     "SDGHistoryHeader" : [
       {
-        "code" : "SDGHistoryHeader(\n  foregroundColor: .neutral700,\n  profileForegroundColor: .neutral50,\n  historyModel: .init(\n    id: UUID(),\n    date: \"2023.02.10(금) 11:00\",\n    title: \"재작업 요청\",\n    positionType: .first,\n    profileModel: ProfileModel(\n      avatarModel: .init(userId: \"\", imageURL: nil, roleType: .leader),\n      name: \"직원명\",\n      groupName: \"그룹명\",\n      activeStatus: .active\n    )\n  ),\n  avatarAction: { _ in\n    \n  }\n)",
+        "code" : "SDGHistoryHeader(model: .init(text: \"2026.12.17 09:00\", fontWeight: .normal))",
         "file" : "Sources/ShoplDesignGuide/Template/History/SDGHistoryHeader.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGHistoryHeader(\n  foregroundColor: .neutral700,\n  profileForegroundColor: .neutral50,\n  historyModel: .init(\n    id: UUID(),\n    date: \"2023.02.10(금) 11:00\",\n    title: \"재작업 요청\",\n    positionType: .middle,\n    profileModel: nil\n  ),\n  avatarAction: { _ in\n    \n  }\n)",
-        "file" : "Sources/ShoplDesignGuide/Template/History/SDGHistoryHeader.swift",
-        "source" : "preview"
-      },
-      {
-        "code" : "SDGHistoryHeader(\n  foregroundColor: .primary300,\n  profileForegroundColor: .primary300.opacity(0.1),\n  historyModel: .init(\n    id: UUID(),\n    date: \"2023.02.10(금) 11:00\",\n    title: \"검수 성공\",\n    positionType: .middle,\n    profileModel: ProfileModel(\n      avatarModel: .init(userId: \"\", imageURL: nil, roleType: .leader),\n      name: \"직원명\",\n      groupName: \"그룹명\",\n      activeStatus: .active\n    )\n  ),\n  avatarAction: { _ in\n    \n  }\n)",
+        "code" : "SDGHistoryHeader(model: .init(text: \"2026.12.17 10:30\", fontWeight: .bold))",
         "file" : "Sources/ShoplDesignGuide/Template/History/SDGHistoryHeader.swift",
         "source" : "preview"
       }
