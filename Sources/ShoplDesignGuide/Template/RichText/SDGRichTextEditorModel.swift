@@ -71,6 +71,8 @@ public final class SDGRichTextEditorModel: ObservableObject {
   }
 
   /// 저장 시점의 HTML을 조회합니다. 로드 전에는 초기 문서를, WebKit 조회 실패 시에는 오류를 전달합니다.
+  /// 로드 후에는 Tiptap이 문서를 HTML로 다시 변환합니다.
+  /// 본문을 수정하지 않아도 임의의 글자 색상이나 표처럼 지원하지 않는 서식은 반환값에서 빠질 수 있습니다.
   public func documentHTML() async throws -> String {
     guard ready, let surface else { return html }
     let current = revision
