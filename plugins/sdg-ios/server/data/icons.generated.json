@@ -1,7 +1,7 @@
 {
-  "count" : 199,
+  "count" : 200,
   "countsByKind" : {
-    "icon" : 161,
+    "icon" : 162,
     "image" : 38
   },
   "icons" : [
@@ -1274,6 +1274,19 @@
       "name" : "icDashPerson",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_dash_person.imageset"
+    },
+    {
+      "assetName" : "ic_depth",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "depth"
+      ],
+      "kind" : "icon",
+      "name" : "icDepth",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_depth.imageset"
     },
     {
       "assetName" : "ic_detail_empty_info",
