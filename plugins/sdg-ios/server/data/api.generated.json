@@ -11961,6 +11961,7 @@
 
       ],
       "declaration" : "public struct SDGCustomHistory<Header: View, Content: View>: View",
+      "doc" : "이력 행의 타임라인 옆에 호출부가 구성한 헤더와 선택적 본문을 표시합니다.",
       "inherits" : [
         "View"
       ],

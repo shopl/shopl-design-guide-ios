@@ -8,7 +8,9 @@
 
 import SwiftUI
 
+/// 이력 행의 타임라인 옆에 호출부가 구성한 헤더와 선택적 본문을 표시합니다.
 public struct SDGCustomHistory<Header: View, Content: View>: View {
+  /// 이 템플릿에 적용된 디자인 가이드 버전입니다.
   public static var version: String { "2.3.46" }
 
   private let positionType: HistoryPositionType
@@ -94,32 +96,7 @@ public struct SDGCustomHistory<Header: View, Content: View>: View {
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(.leading, .spacing32)
     .overlay(alignment: .topLeading) {
-      SDGCustomHistoryTimeline(positionType: positionType, dotColor: dotColor)
-        .frame(width: 16)
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
-    }
-  }
-}
-
-private struct SDGCustomHistoryTimeline: View {
-  let positionType: HistoryPositionType
-  let dotColor: SDG.Color
-
-  var body: some View {
-    VStack(spacing: .spacing4) {
-      Rectangle()
-        .fill(positionType.firstFooterColor)
-        .frame(width: 1, height: 20)
-
-      Circle()
-        .fill(dotColor.color)
-        .frame(width: 8, height: 8)
-
-      Rectangle()
-        .fill(positionType.secondFooterColor)
-        .frame(width: 1)
-        .frame(maxHeight: .infinity)
+      SDGHistoryTimeline(positionType: positionType, dotColor: dotColor)
     }
   }
 }
