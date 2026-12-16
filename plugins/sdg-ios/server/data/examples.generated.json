@@ -1,5 +1,5 @@
 {
-  "count" : 206,
+  "count" : 207,
   "examples" : {
     "Divider" : [
       {
@@ -72,6 +72,11 @@
         "code" : "SDGBasicHistory(\n  model: .init(\n    position: .bottom,\n    header: .init(text: \"2026.12.17 10:30\", fontWeight: .bold),\n    mainText: \"검토 완료\",\n    userInfo: .init(\n      type: .simple, background: false, userName: \"박준수\",\n      userId: \"user2\", imageURL: nil\n    )\n  )\n)",
         "file" : "Sources/ShoplDesignGuide/Template/History/SDGBasicHistory.swift",
         "source" : "preview"
+      },
+      {
+        "code" : "SDGBasicHistory(model: controls.model) {\n  Text(sdg: \"Body Detail\")\n    .typo(.body3_R, .sdgPurple)\n    .frame(maxWidth: .infinity, minHeight: 100)\n    .background(Color.sdgPurple.opacity(0.05))\n}",
+        "file" : "SampleApp/Sources/DemoViews/Template/History/SDGBasicHistoryDemoView.swift",
+        "source" : "sample-app"
       }
     ],
     "SDGBasicNavi" : [
