@@ -420,17 +420,17 @@
     ],
     "SDGDropdown" : [
       {
-        "code" : "SDGDropdown(\n  model: .init(\n    placeHolder: \"Hint\",\n    text: \"2023.08.04(금)\",\n    status: .selected,\n    backgroundColor: .neutral50\n  ),\n  onTap: { }\n)",
+        "code" : "SDGDropdown(model: .init(placeholder: \"선택하세요\", text: \"서울\", state: .default), onTap: { })",
         "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGDropdown(\n  model: .init(\n    placeHolder: \"Hint\",\n    text: \"16:00\",\n    status: .selected,\n    backgroundColor: .neutral50\n  ),\n  onTap: { }\n)",
+        "code" : "SDGDropdown(model: .init(placeholder: \"선택하세요\", text: \"서울\", state: .selected, inputField: .white), onTap: { })",
         "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGDropdown(\n  model: .init(\n    placeHolder: \"Hint\",\n    text: \"Selected\",\n    status: .selected,\n    backgroundColor: .neutral0\n  ),\n  onTap: { }\n)",
+        "code" : "SDGDropdown(model: .init(placeholder: \"선택하세요\", text: \"서울\", state: .disabled), onTap: { })",
         "file" : "Sources/ShoplDesignGuide/Component/Dropdown/SDGDropdown.swift",
         "source" : "preview"
       },
