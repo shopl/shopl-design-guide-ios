@@ -1,7 +1,7 @@
 {
-  "count" : 200,
+  "count" : 201,
   "countsByKind" : {
-    "icon" : 162,
+    "icon" : 163,
     "image" : 38
   },
   "icons" : [
@@ -1050,6 +1050,20 @@
       "name" : "icCommonSearch",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_search.imageset"
+    },
+    {
+      "assetName" : "ic_common_settings",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "common",
+        "settings"
+      ],
+      "kind" : "icon",
+      "name" : "icCommonSettings",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_common_settings.imageset"
     },
     {
       "assetName" : "ic_common_signal",

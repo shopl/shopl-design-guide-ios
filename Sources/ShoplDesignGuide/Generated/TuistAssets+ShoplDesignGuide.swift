@@ -155,6 +155,7 @@ public extension SDG.Image {
     static let icCommonRest = SDG.Image(name: "ic_common_rest", bundle: dsBundle)
     static let icCommonSchedule = SDG.Image(name: "ic_common_schedule", bundle: dsBundle)
     static let icCommonSearch = SDG.Image(name: "ic_common_search", bundle: dsBundle)
+    static let icCommonSettings = SDG.Image(name: "ic_common_settings", bundle: dsBundle)
     static let icCommonSignal = SDG.Image(name: "ic_common_signal", bundle: dsBundle)
     static let icCommonStaff = SDG.Image(name: "ic_common_staff", bundle: dsBundle)
     static let icCommonStaffS = SDG.Image(name: "ic_common_staff_s", bundle: dsBundle)
