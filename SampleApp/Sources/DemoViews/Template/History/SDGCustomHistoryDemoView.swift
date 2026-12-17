@@ -28,10 +28,7 @@ struct SDGCustomHistoryDemoView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 24) {
-      Text("Custom History")
-        .typo(.point2_SB, .neutral700)
-
-      Text("연결된 이력 · Top / Middle / Last")
+      Text("연결된 이력 · Top / Middle / Bottom")
         .typo(.body1_SB, .neutral700)
 
       Stepper("이력 \(itemCount)개", value: $itemCount, in: 0...5)

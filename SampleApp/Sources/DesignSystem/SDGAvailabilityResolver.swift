@@ -40,6 +40,7 @@ enum SDGImplementationManifest {
     "SDG.Typography",
     "SDGAttachmentElement",
     "SDGAvatar",
+    "SDGBasicHistory",
     "SDGBasicNavi",
     "SDGBottomButton",
     "SDGBottomPopup",
