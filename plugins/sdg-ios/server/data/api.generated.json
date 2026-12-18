@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 25,
-    "types" : 186,
+    "types" : 187,
     "views" : 86
   },
   "excluded" : [
@@ -8011,6 +8011,26 @@
             }
           ],
           "signature" : "init(initialHTML: String = \"\")"
+        },
+        {
+          "doc" : "- Parameters:\n- initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.\n- allowsImages: false이면 이미지를 불러오거나 삽입하지 않습니다. 이미지 단독 입력은 문서와 선택을 유지합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "defaultValue" : "\"\"",
+              "label" : "initialHTML",
+              "name" : "initialHTML",
+              "type" : "String"
+            },
+            {
+              "label" : "allowsImages",
+              "name" : "allowsImages",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(initialHTML: String = \"\", allowsImages: Bool)"
         }
       ],
       "isView" : false,
@@ -8035,7 +8055,7 @@
           "signature" : "func setHTML(_ html: String)"
         },
         {
-          "doc" : "저장 시점의 HTML을 조회합니다. 로드 전에는 초기 문서를, WebKit 조회 실패 시에는 오류를 전달합니다.",
+          "doc" : "저장 시점의 HTML을 조회합니다. 로드 전에는 초기 문서를, WebKit 조회 실패 시에는 오류를 전달합니다.\n로드 후에는 Tiptap이 문서를 HTML로 다시 변환합니다.\n본문을 수정하지 않아도 임의의 글자 색상이나 표처럼 지원하지 않는 서식은 반환값에서 빠질 수 있습니다.",
           "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
           "kind" : "method",
           "name" : "documentHTML",
@@ -8071,9 +8091,16 @@
       ],
       "name" : "SDGRichTextEditorModel",
       "nestedTypes" : [
-
+        "SDGRichTextEditorModel.Document"
       ],
       "properties" : [
+        {
+          "doc" : "첫 문서를 읽은 뒤 제공되며 문서가 바뀔 때 한 번에 갱신됩니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "document",
+          "signature" : "var document: Document?"
+        },
         {
           "doc" : "초기 HTML 또는 마지막 편집 결과입니다. 선택이나 포커스만 바뀌면 변경되지 않습니다.",
           "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
@@ -8115,6 +8142,57 @@
           "kind" : "property",
           "name" : "isEditing",
           "signature" : "var isEditing: Bool"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Document: Equatable, Sendable",
+      "doc" : "편집 엔진이 같은 문서 상태에서 계산한 저장용 값입니다.",
+      "inherits" : [
+        "Equatable",
+        "Sendable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextEditorModel.Document",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "doc" : "지원 서식을 포함해 편집 엔진이 직렬화한 HTML입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "html",
+          "signature" : "let html: String"
+        },
+        {
+          "doc" : "HTML 태그와 문단 구분을 제외한 UTF-16 길이입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "count",
+          "signature" : "let count: Int"
+        },
+        {
+          "doc" : "공백과 줄바꿈만 있고 구분선·이미지 등의 본문이 없는 경우 참입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "isBlank",
+          "signature" : "let isBlank: Bool"
         }
       ]
     },
@@ -15592,6 +15670,26 @@
             }
           ],
           "signature" : "init(model: Model, onOpenURL: ((URL) -> Void)? = nil)"
+        },
+        {
+          "doc" : "- Parameters:\n- document: 호출 화면이 보유하는 문서입니다. 지정된 이미지 정책을 읽기 전용 화면에도 적용합니다.\n- onOpenURL: 읽기 전용 본문의 링크를 눌렀을 때 해당 URL을 전달합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextView.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "document",
+              "name" : "document",
+              "type" : "SDGRichTextEditorModel"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onOpenURL",
+              "name" : "onOpenURL",
+              "type" : "((URL) -> Void)?"
+            }
+          ],
+          "signature" : "init(document: SDGRichTextEditorModel, onOpenURL: ((URL) -> Void)? = nil)"
         }
       ],
       "isView" : true,

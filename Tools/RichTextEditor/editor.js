@@ -1,6 +1,7 @@
 import 'core-js/es/array/find-last'
 import { Editor, combineTransactionSteps, getChangedRanges, getMarkRange } from '@tiptap/core'
 import { isHistoryTransaction, undoDepth } from '@tiptap/pm/history'
+import { DOMParser as ProseMirrorDOMParser } from '@tiptap/pm/model'
 import { TextSelection } from '@tiptap/pm/state'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Highlight } from '@tiptap/extension-highlight'
@@ -56,11 +57,107 @@ function publish() {
 
 function content(changed) {
   const doc = editor.state.doc
+  const html = editor.getHTML()
+  let hasNonTextContent = false
+  doc.descendants(node => {
+    if (node.type.name === 'horizontalRule' || node.type.name === 'image') hasNonTextContent = true
+    return !hasNonTextContent
+  })
   post('content', {
     count: doc.textBetween(0, doc.content.size, '', ' ').length,
     empty: editor.isEmpty,
-    ...(changed && { html: editor.getHTML() }),
+    blank: !hasNonTextContent && !doc.textContent.trim(),
+    documentHTML: html,
+    ...(changed && { html }),
   })
+}
+
+function inspectImageHTML(html) {
+  const template = document.createElement('template')
+  template.innerHTML = html
+  const images = template.content.querySelectorAll('img, picture, svg')
+  for (const image of images) image.remove()
+  return { hasImages: images.length > 0, template }
+}
+
+function hasOnlyImageFileData(data) {
+  const files = Array.from(data.files)
+  if (!files.length || files.some(file => !file.type.startsWith('image/'))) return false
+
+  const text = data.getData('text/plain').trim()
+  const fileNames = new Set(files.map(file => file.name))
+  return !text || text === data.getData('text/uri-list').trim() ||
+    text.split(/\r?\n/).every(line => fileNames.has(line))
+}
+
+function readImageTransfer(view, data) {
+  if (!data) return null
+  const { hasImages, template } = inspectImageHTML(data.getData('text/html'))
+  if (!hasImages && !hasOnlyImageFileData(data)) return null
+
+  // Clipboard metadata such as <style> is not part of the editable document.
+  const { content } = ProseMirrorDOMParser.fromSchema(view.state.schema).parseSlice(template.content)
+  let hasRule = false
+  content.descendants(node => {
+    if (node.type.name === 'horizontalRule') hasRule = true
+  })
+  // Use visible HTML text to preserve authored URLs and omit image URLs from clipboard fallbacks.
+  const text = content.textBetween(0, content.size, '\n',
+    node => node.type.name === 'hardBreak' ? '\n' : '')
+  const hasText = !!text.trim()
+  return { text, hasText, hasContent: hasRule || hasText }
+}
+
+function imageFreeEditorProps() {
+  let pendingTransfer = null
+
+  function handleTransfer(view, event, data) {
+    pendingTransfer = null
+    if (!view.editable) return false
+    const input = readImageTransfer(view, data)
+    if (!input) return false
+
+    const pasteIntoCode = event.type === 'paste' && view.state.selection.$from.parent.type.spec.code
+    if (input.hasContent && !pasteIntoCode) {
+      const transfer = { ...input, usedPlainText: false }
+      pendingTransfer = transfer
+      // ProseMirror reads the clipboard synchronously in the same paste or drop event.
+      queueMicrotask(() => {
+        if (pendingTransfer === transfer) pendingTransfer = null
+      })
+      return false
+    }
+
+    event.preventDefault()
+    // Pasting HTML into a code block can otherwise turn paragraphs into separate document nodes.
+    if (pasteIntoCode && input.hasText) {
+      view.dispatch(view.state.tr.insertText(input.text)
+        .setMeta('paste', true).setMeta('uiEvent', 'paste').scrollIntoView())
+    }
+    return true
+  }
+
+  function finishTransfer() {
+    const skip = pendingTransfer?.usedPlainText === true && !pendingTransfer.hasText
+    pendingTransfer = null
+    return skip
+  }
+
+  return {
+    handleDOMEvents: {
+      paste: (view, event) => handleTransfer(view, event, event.clipboardData),
+      drop: (view, event) => handleTransfer(view, event, event.dataTransfer),
+    },
+    transformPastedHTML: html => inspectImageHTML(html).template.innerHTML,
+    transformPastedText: text => {
+      if (!pendingTransfer) return text
+      pendingTransfer.usedPlainText = true
+      // A rule has no plain-text form. Let ProseMirror parse before discarding the operation.
+      return pendingTransfer.hasText ? pendingTransfer.text : text
+    },
+    handlePaste: finishTransfer,
+    handleDrop: finishTransfer,
+  }
 }
 
 function configure(value) {
@@ -86,13 +183,18 @@ function open(value) {
   linkSession = null
   previousState = null
   configure(value)
+  const allowsImages = value.allowsImages !== false
   editor = new Editor({
-    element: root, content: value.html, editable: value.enabled,
+    element: root,
+    content: allowsImages ? value.html : inspectImageHTML(value.html).template.innerHTML,
+    editable: value.enabled,
     parseOptions: { preserveWhitespace: true },
+    ...(!allowsImages && { editorProps: imageFreeEditorProps() }),
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] }, trailingNode: false,
         link: { openOnClick: false, autolink: value.input, linkOnPaste: value.input } }),
-      TextAlign.configure({ types: ['paragraph', 'heading'] }), Highlight, Image, TaskList,
+      TextAlign.configure({ types: ['paragraph', 'heading'] }), Highlight,
+      ...(allowsImages ? [Image] : []), TaskList,
       TaskItem.configure({ nested: true }),
       Placeholder.configure({ placeholder: () => options.placeholder, showOnlyWhenEditable: false }),
     ],
