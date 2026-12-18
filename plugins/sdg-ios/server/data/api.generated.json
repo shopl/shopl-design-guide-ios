@@ -8031,6 +8031,32 @@
             }
           ],
           "signature" : "init(initialHTML: String = \"\", allowsImages: Bool)"
+        },
+        {
+          "doc" : "- Parameters:\n- initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.\n- allowsImages: false이면 이미지를 불러오거나 삽입하지 않습니다.\n- showsKeyboardNavigationBar: iOS 키보드 위의 이전·다음·완료 입력 보조 바를 표시합니다.\nfalse는 다른 키보드 닫기 동작을 제공하는 화면에서 사용합니다.\n서식 툴바와 URL 입력에는 영향을 주지 않습니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "defaultValue" : "\"\"",
+              "label" : "initialHTML",
+              "name" : "initialHTML",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "allowsImages",
+              "name" : "allowsImages",
+              "type" : "Bool"
+            },
+            {
+              "label" : "showsKeyboardNavigationBar",
+              "name" : "showsKeyboardNavigationBar",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(initialHTML: String = \"\", allowsImages: Bool = true, showsKeyboardNavigationBar: Bool)"
         }
       ],
       "isView" : false,
