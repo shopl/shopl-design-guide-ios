@@ -2,8 +2,8 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 173,
-    "views" : 83
+    "types" : 177,
+    "views" : 84
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -9051,6 +9051,264 @@
       "cases" : [
 
       ],
+      "declaration" : "public struct LeftIc: Equatable",
+      "doc" : "Figma의 Thumbnail Left ic Bg에 설정할 아이콘과 색상입니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- icon: Icon 속성으로 교체할 14×14pt SDG 아이콘입니다.\n- iconColor: 아이콘에 적용할 색상입니다.\n- backgroundColor: 아이콘 뒤의 16×16pt 원형 배경색입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "icon",
+              "name" : "icon",
+              "type" : "SDG.Image"
+            },
+            {
+              "label" : "iconColor",
+              "name" : "iconColor",
+              "type" : "Color"
+            },
+            {
+              "label" : "backgroundColor",
+              "name" : "backgroundColor",
+              "type" : "Color"
+            }
+          ],
+          "signature" : "init(icon: SDG.Image, iconColor: Color, backgroundColor: Color)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.LeftIc",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "icon",
+          "signature" : "let icon: SDG.Image"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "iconColor",
+          "signature" : "let iconColor: Color"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "backgroundColor",
+          "signature" : "let backgroundColor: Color"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model: Equatable",
+      "doc" : "썸네일 한 건의 상태와 독립적인 아이콘 표시 설정입니다.\nRetry와 Empty에서는 설정을 유지하고 Default로 돌아오면 현재 설정을 적용합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- state: 이미지 원본을 포함한 Default 또는 이미지가 필요 없는 Retry, Empty입니다.\n- showClearIc: Show Clear ic에 대응하며 우측 상단 삭제 아이콘의 표시 여부입니다.\n- showLeftIc: Show Left ic에 대응하며 `true`이고 `leftIc`가 있으면 좌측 상단에 표시합니다.\n- showPlayIc: Show Play ic에 대응하며 동영상의 중앙 재생 표시 여부입니다.\n- leftIc: 좌측 아이콘과 색상입니다. 생략하면 아이콘과 터치 영역을 표시하지 않습니다.\n- playIcColor: 재생 아이콘의 색상입니다. 기본값은 `neutral0`입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "label" : "showClearIc",
+              "name" : "showClearIc",
+              "type" : "Bool"
+            },
+            {
+              "label" : "showLeftIc",
+              "name" : "showLeftIc",
+              "type" : "Bool"
+            },
+            {
+              "label" : "showPlayIc",
+              "name" : "showPlayIc",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "leftIc",
+              "name" : "leftIc",
+              "type" : "LeftIc?"
+            },
+            {
+              "defaultValue" : ".neutral0",
+              "label" : "playIcColor",
+              "name" : "playIcColor",
+              "type" : "Color"
+            }
+          ],
+          "signature" : "init(state: State, showClearIc: Bool, showLeftIc: Bool, showPlayIc: Bool, leftIc: LeftIc? = nil, playIcColor: Color = .neutral0)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "state",
+          "signature" : "var state: State"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "showClearIc",
+          "signature" : "var showClearIc: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "showLeftIc",
+          "signature" : "var showLeftIc: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "showPlayIc",
+          "signature" : "var showPlayIc: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "leftIc",
+          "signature" : "var leftIc: LeftIc?"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "playIcColor",
+          "signature" : "var playIcColor: Color"
+        }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "associatedValues" : "(URL)",
+          "name" : "url"
+        },
+        {
+          "associatedValues" : "(Image)",
+          "name" : "image"
+        },
+        {
+          "associatedValues" : "(Data)",
+          "name" : "data"
+        }
+      ],
+      "declaration" : "public enum Source: Equatable",
+      "doc" : "사진이나 동영상의 미리보기 이미지입니다. 동영상은 호출부가 준비한 정지 이미지를 사용합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.Source",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "associatedValues" : "(Source)",
+          "doc" : "이미지를 채워 표시합니다. 다운로드나 디코딩에 실패해도 이 상태에서 플레이스홀더를 표시합니다.",
+          "name" : "`default`"
+        },
+        {
+          "doc" : "재시도 아이콘만 표시합니다.",
+          "name" : "retry"
+        },
+        {
+          "doc" : "표시할 이미지가 없을 때 사진 아이콘만 표시합니다.",
+          "name" : "empty"
+        }
+      ],
+      "declaration" : "public enum State: Equatable",
+      "doc" : "Figma의 State입니다. 호출부가 표시 상태와 재시도 결과를 관리합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.State",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
       "declaration" : "public struct Thumbnail: Identifiable, Equatable",
       "inherits" : [
         "Identifiable",
@@ -15350,7 +15608,80 @@
       "cases" : [
 
       ],
+      "declaration" : "public struct SDGThumbnail: View",
+      "doc" : "첨부 영역의 사진이나 동영상 한 건을 가용 너비에 맞는 정사각형으로 표시합니다.\n호출부가 이미지 선택, 삭제, 좌측 아이콘 동작과 재시도 후 상태 변경을 담당합니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "콜백을 생략해도 모델에 지정한 아이콘은 표시합니다. Empty에는 탭 동작이 없습니다.\n- Parameters:\n- model: 호출부가 관리하는 표시 상태와 아이콘 설정입니다.\n- onThumbnailTapped: Default의 본문이나 재생 표시를 탭하면 호출합니다.\n호출부에서 사진은 이미지 뷰어, 동영상은 시스템 플레이어로 연결합니다.\n- onClear: 우측 상단 24×24pt 영역을 탭하면 본문 선택과 별개로 삭제를 요청합니다.\n- onLeftIcTapped: 좌측 상단 24×24pt 영역을 탭하면 본문 선택과 별개로 호출합니다.\n- onRetry: Retry에서 탭할 때만 호출합니다. 내부 다운로드 실패는 플레이스홀더로 표시합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnail.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onThumbnailTapped",
+              "name" : "onThumbnailTapped",
+              "type" : "(() -> Void)?"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onClear",
+              "name" : "onClear",
+              "type" : "(() -> Void)?"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onLeftIcTapped",
+              "name" : "onLeftIcTapped",
+              "type" : "(() -> Void)?"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onRetry",
+              "name" : "onRetry",
+              "type" : "(() -> Void)?"
+            }
+          ],
+          "signature" : "init(model: Model, onThumbnailTapped: (() -> Void)? = nil, onClear: (() -> Void)? = nil, onLeftIcTapped: (() -> Void)? = nil, onRetry: (() -> Void)? = nil)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnail.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail",
+      "nestedTypes" : [
+        "SDGThumbnail.LeftIc",
+        "SDGThumbnail.Model",
+        "SDGThumbnail.Source",
+        "SDGThumbnail.State"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.5.67"
+    },
+    {
+      "cases" : [
+
+      ],
       "declaration" : "public struct SDGThumbnailElement: View",
+      "deprecated" : "개별 첨부 썸네일은 SDGThumbnail을 사용하세요.",
+      "doc" : "기존 Thumbnails 그리드에서 사진이나 동영상 한 건을 표시하는 셀입니다.",
       "inherits" : [
         "View"
       ],
@@ -15403,7 +15734,14 @@
         "SDGThumbnailElement.Thumbnail"
       ],
       "properties" : [
-
+        {
+          "doc" : "이 셀이 속한 Thumbnails 컴포넌트의 디자인 버전입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnails/SDGThumbnails.swift",
+          "isStatic" : true,
+          "kind" : "property",
+          "name" : "version",
+          "signature" : "static let version = SDGThumbnails.version"
+        }
       ]
     },
     {
@@ -15411,6 +15749,8 @@
 
       ],
       "declaration" : "public struct SDGThumbnails: View",
+      "deprecated" : "기존 썸네일 그리드는 사용이 중단되었습니다. 조회용은 Single Thumbnails, 첨부·편집용은 Multi Thumbnails 가이드를 참고하세요.",
+      "doc" : "사진이나 동영상을 4열로 배치하고 행 제한과 남은 개수를 표시하는 기존 그리드입니다.",
       "inherits" : [
         "View"
       ],
