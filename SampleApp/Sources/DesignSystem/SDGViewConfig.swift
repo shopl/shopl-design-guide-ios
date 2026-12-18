@@ -17,6 +17,7 @@ struct SDGViewConfig {
     registry.register(id: "foundation_spacing") { SDGSpacingDemoView() }
     registry.register(id: "foundation_typo") { SDGTypographyDemoView() }
     registry.register(id: "component_attachment_element") { SDGAttachmentElementDemoView() }
+    registry.register(id: "template_rich_text_input") { SDGRichTextInputDemoView() }
     registry.register(id: "component_avatar") { SDGAvatarDemoView() }
     registry.register(id: "component_bottom_button") { SDGBottomButtonDemoView() }
     registry.register(id: "component_box_button") { SDGBoxButtonDemoView() }
@@ -35,6 +36,7 @@ struct SDGViewConfig {
     registry.register(id: "component_underline_input") {
       SDGUnderlineInputDemoView(controls: underlineInputControls)
     }
+    registry.register(id: "template_rich_text_view") { SDGRichTextViewDemoView() }
     registry.register(id: "component_toggle") { SDGToggleDemoView() }
     registry.register(id: "template_multi_time_picker") { SDGMultiTimePickerDemoView() }
     registry.register(id: "component_text_navigation") { SDGTextNaviDemoView() }

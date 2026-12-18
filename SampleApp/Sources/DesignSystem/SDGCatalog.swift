@@ -801,8 +801,10 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
   case checkboxLabel
   case checkOptionLabel
   case emptyImg
+  case richTextInput
   case form
   case foundationList
+  case richTextView
   case history
   case listHeader
   case multiCalendar
@@ -817,8 +819,10 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .checkboxLabel: return "template_checkbox_label"
     case .checkOptionLabel: return "template_check_option_label"
     case .emptyImg: return "template_empty_img"
+    case .richTextInput: return "template_rich_text_input"
     case .form: return "template_form"
     case .foundationList: return "template_foundation_list"
+    case .richTextView: return "template_rich_text_view"
     case .history: return "template_history"
     case .listHeader: return "template_list_header"
     case .multiCalendar: return "template_multi_calendar"
@@ -835,8 +839,10 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .checkboxLabel: return "Checkbox Label"
     case .checkOptionLabel: return "Check Option Label"
     case .emptyImg: return "Empty Img"
+    case .richTextInput: return "Rich Text Input"
     case .form: return "Form"
     case .foundationList: return "Foundation List"
+    case .richTextView: return "Rich Text View"
     case .history: return "History"
     case .listHeader: return "List Header"
     case .multiCalendar: return "MultiCalendar"
@@ -849,7 +855,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
 
   var viewID: String? {
     switch self {
-    case .history, .multiTimePicker:
+    case .history, .multiTimePicker, .richTextInput, .richTextView:
       return id
     default:
       return nil
@@ -862,8 +868,10 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .checkboxLabel: return ["SDGCheckBoxLabel"]
     case .checkOptionLabel: return ["CheckOptionLabel"]
     case .emptyImg: return ["SDGEmptyImg"]
+    case .richTextInput: return ["SDGRichTextInput"]
     case .form: return ["SDGFixedTextForm", "SDGDropdownForm", "SDGSelectForm", "SDGSimpleTextForm", "SDGTimeSelectForm"]
     case .foundationList: return ["SDGFoundationList"]
+    case .richTextView: return ["SDGRichTextView"]
     case .history: return ["SDGHistoryHeader", "SDGCustomHistory"]
     case .listHeader: return ["SDGButtonHeader", "SDGIconHeader"]
     case .multiCalendar: return ["SDGMultiCalendar"]
