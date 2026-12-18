@@ -58,23 +58,42 @@ public final class SDGRichTextEditorModel: ObservableObject {
   private var placeholder = ""
   private var fontFamily = SDG.Font.asset(weight: .regular).family
   private let allowsImages: Bool
+  private let showsKeyboardNavigationBar: Bool
   private var surface: WKWebView?
   private var loaded = false
   private var revision = 0
   private lazy var delegate = RichTextWebDelegate(editor: self)
 
   /// - Parameter initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.
-  public init(initialHTML: String = "") {
-    html = initialHTML
-    allowsImages = true
+  public convenience init(initialHTML: String = "") {
+    self.init(initialHTML: initialHTML, showsKeyboardNavigationBar: true)
   }
 
   /// - Parameters:
   ///   - initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.
   ///   - allowsImages: false이면 이미지를 불러오거나 삽입하지 않습니다. 이미지 단독 입력은 문서와 선택을 유지합니다.
-  public init(initialHTML: String = "", allowsImages: Bool) {
+  public convenience init(initialHTML: String = "", allowsImages: Bool) {
+    self.init(
+      initialHTML: initialHTML,
+      allowsImages: allowsImages,
+      showsKeyboardNavigationBar: true
+    )
+  }
+
+  /// - Parameters:
+  ///   - initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.
+  ///   - allowsImages: false이면 이미지를 불러오거나 삽입하지 않습니다.
+  ///   - showsKeyboardNavigationBar: iOS 키보드 위의 이전·다음·완료 입력 보조 바를 표시합니다.
+  ///     false는 다른 키보드 닫기 동작을 제공하는 화면에서 사용합니다.
+  ///     서식 툴바와 URL 입력에는 영향을 주지 않습니다.
+  public init(
+    initialHTML: String = "",
+    allowsImages: Bool = true,
+    showsKeyboardNavigationBar: Bool
+  ) {
     html = initialHTML
     self.allowsImages = allowsImages
+    self.showsKeyboardNavigationBar = showsKeyboardNavigationBar
   }
 
   /// 문서를 교체하고 이전 선택·링크 입력·실행 이력을 초기화합니다.
@@ -212,7 +231,11 @@ public final class SDGRichTextEditorModel: ObservableObject {
     let config = WKWebViewConfiguration()
     config.websiteDataStore = .nonPersistent()
     config.userContentController.add(delegate, name: "richText")
-    let view = WKWebView(frame: .zero, configuration: config)
+    let view: WKWebView = if showsKeyboardNavigationBar {
+      WKWebView(frame: .zero, configuration: config)
+    } else {
+      RichTextWebViewWithoutNavigationBar(frame: .zero, configuration: config)
+    }
     view.navigationDelegate = delegate
     view.isOpaque = false
     view.backgroundColor = .clear
@@ -310,6 +333,10 @@ enum RichTextResources {
     Bundle(for: SDGRichTextEditorModel.self)
     #endif
   }
+}
+
+private final class RichTextWebViewWithoutNavigationBar: WKWebView {
+  override var inputAccessoryView: UIView? { nil }
 }
 
 @MainActor
