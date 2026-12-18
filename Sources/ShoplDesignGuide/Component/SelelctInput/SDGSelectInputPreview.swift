@@ -53,8 +53,18 @@ import SwiftUI
       SDGSelectInput(
         model: .init(
           selection: .twoImages(
-            .init(text: "그룹", image: SDG.Image.icCommonGroup.image, imageType: .withCircular),
-            .init(text: "브랜드", image: SDG.Image.icCommonDistributor.image, imageType: .rectangle)
+            .init(
+              text: "그룹",
+              image: SDG.Image.icCommonGroup.image,
+              imageType: .withCircular,
+              isMultipleSelection: false
+            ),
+            .init(
+              text: "브랜드+2",
+              image: SDG.Image.icCommonDistributor.image,
+              imageType: .rectangle,
+              isMultipleSelection: true
+            )
           ),
           placeholder: "Placeholder",
           inputField: .gray,
@@ -154,14 +164,17 @@ import SwiftUI
       )
     }
     SelectInputPreviewRow(
-      "좁은 필드 · 220pt / 2 Image / 다중 선택",
+      "좁은 필드 · 220pt / 2 Image / 단일·다중 선택",
       model: SelectInputPreviewSamples.model(
         selection: .twoImages(
-          SelectInputPreviewSamples.image(.square, text: SelectInputPreviewSamples.longText + "+3"),
-          SelectInputPreviewSamples.image(.rectangle, text: SelectInputPreviewSamples.longText + "+2")
+          SelectInputPreviewSamples.image(
+            .square, text: SelectInputPreviewSamples.longText, isMultipleSelection: false
+          ),
+          SelectInputPreviewSamples.image(
+            .rectangle, text: SelectInputPreviewSamples.longText + "+2", isMultipleSelection: true
+          )
         ),
-        showClearIcon: true,
-        isMultipleSelection: true
+        showClearIcon: true
       ),
       width: 220
     )
@@ -216,9 +229,10 @@ private enum SelectInputPreviewSamples {
 
   static func image(
     _ type: SDGSelectInput.SelectedElementImage.ImageType = .withCircular,
-    text: String = "Selected Text"
+    text: String = "Selected Text",
+    isMultipleSelection: Bool? = nil
   ) -> Model.ImageRow {
-    .init(text: text, image: SDG.Image.icBarcode.image, imageType: type)
+    .init(text: text, image: SDG.Image.icBarcode.image, imageType: type, isMultipleSelection: isMultipleSelection)
   }
 }
 

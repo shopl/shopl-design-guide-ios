@@ -9,6 +9,7 @@ import SwiftUI
 
 /// 텍스트·아바타·이미지로 선택값을 표시하고 필드 탭을 호출 화면에 전달합니다.
 /// 아바타에 이미지 재시도 아이콘이 보이면 해당 영역을 눌러 같은 이미지를 다시 받습니다.
+/// 이미지 행마다 단일 선택의 끝 말줄임과 다중 선택의 중간 말줄임을 지정할 수 있습니다.
 public struct SDGSelectInput: View {
   /// 이 컴포넌트에 적용한 디자인 가이드 버전입니다.
   public static let version: String = "2.3.51"
@@ -110,7 +111,7 @@ private extension SDGSelectInput {
       element: element,
       placeholder: model.placeholder,
       state: model.state,
-      isMultipleSelection: element != nil && model.isMultipleSelection
+      isMultipleSelection: element.map { $0.isMultipleSelection ?? model.isMultipleSelection } ?? false
     )
   }
 

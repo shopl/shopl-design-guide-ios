@@ -8033,7 +8033,7 @@
       ],
       "initializers" : [
         {
-          "doc" : "- Parameters:\n- selection: 필드 전체의 선택값입니다. nil이거나 상태가 Default이면 placeholder를 표시합니다.\n- placeholder: 선택값 대신 표시할 안내 문구입니다.\n- inputField: 기본 배경입니다. Error 상태에서는 오류 배경이 우선합니다.\n- state: 필드의 표시 및 터치 상태입니다. Disabled에서는 모든 터치를 차단합니다.\n- showClearIcon: Clear 아이콘을 표시합니다. 기본값은 false이며 화살표와 독립적입니다.\n- isMultipleSelection: true이면 선택 문구의 중간을, 기본값 false이면 끝을 말줄임합니다.",
+          "doc" : "- Parameters:\n- selection: 필드 전체의 선택값입니다. nil이거나 상태가 Default이면 placeholder를 표시합니다.\n- placeholder: 선택값 대신 표시할 안내 문구입니다.\n- inputField: 기본 배경입니다. Error 상태에서는 오류 배경이 우선합니다.\n- state: 필드의 표시 및 터치 상태입니다. Disabled에서는 모든 터치를 차단합니다.\n- showClearIcon: Clear 아이콘을 표시합니다. 기본값은 false이며 화살표와 독립적입니다.\n- isMultipleSelection: true이면 선택 문구의 중간을, 기본값 false이면 끝을 말줄임합니다.\n이미지 행에 별도 설정이 있으면 그 행의 값을 따릅니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -8208,7 +8208,7 @@
           "signature" : "let showClearIcon: Bool"
         },
         {
-          "doc" : "선택 문구의 중간 말줄임 여부입니다. 이미지 행 수와 독립적으로 지정합니다.",
+          "doc" : "선택 문구의 기본 말줄임 설정입니다. 이미지 행에서 단일·다중 선택 여부를 지정하면 그 값을 우선합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "property",
           "name" : "isMultipleSelection",
@@ -8227,7 +8227,7 @@
       ],
       "initializers" : [
         {
-          "doc" : "- Parameters:\n- text: 이 행의 선택 문구입니다. 다중 선택의 +N 표기는 호출부에서 구성합니다.\n- image: 지정한 규격에 맞춰 비율을 유지하며 표시할 이미지입니다.\n- imageType: 이 행에 적용할 With circular, Square 또는 Rectangle 규격입니다.",
+          "doc" : "필드의 단일·다중 선택 설정을 따르는 이미지 행을 만듭니다.\n- Parameters:\n- text: 이 행의 선택 문구입니다. 다중 선택의 +N 표기는 호출부에서 구성합니다.\n- image: 지정한 규격에 맞춰 비율을 유지하며 표시할 이미지입니다.\n- imageType: 이 행에 적용할 With circular, Square 또는 Rectangle 규격입니다.",
           "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -8249,6 +8249,35 @@
             }
           ],
           "signature" : "init(text: String, image: Image, imageType: SelectedElementImage.ImageType)"
+        },
+        {
+          "doc" : "- Parameters:\n- text: 이 행의 선택 문구입니다. 다중 선택의 +N 표기는 호출부에서 구성합니다.\n- image: 지정한 규격에 맞춰 비율을 유지하며 표시할 이미지입니다.\n- imageType: 이 행에 적용할 With circular, Square 또는 Rectangle 규격입니다.\n- isMultipleSelection: true이면 중간 말줄임, false이면 끝 말줄임을 적용합니다.\nnil이면 필드의 설정을 따릅니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "text",
+              "name" : "text",
+              "type" : "String"
+            },
+            {
+              "label" : "image",
+              "name" : "image",
+              "type" : "Image"
+            },
+            {
+              "label" : "imageType",
+              "name" : "imageType",
+              "type" : "SelectedElementImage.ImageType"
+            },
+            {
+              "label" : "isMultipleSelection",
+              "name" : "isMultipleSelection",
+              "type" : "Bool?"
+            }
+          ],
+          "signature" : "init(text: String, image: Image, imageType: SelectedElementImage.ImageType, isMultipleSelection: Bool?)"
         }
       ],
       "isView" : false,
@@ -8283,6 +8312,13 @@
           "kind" : "property",
           "name" : "imageType",
           "signature" : "let imageType: SelectedElementImage.ImageType"
+        },
+        {
+          "doc" : "이 행의 단일·다중 선택 여부입니다. nil이면 필드의 설정을 따릅니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputModel.swift",
+          "kind" : "property",
+          "name" : "isMultipleSelection",
+          "signature" : "let isMultipleSelection: Bool?"
         }
       ]
     },
@@ -8436,7 +8472,7 @@
         }
       ],
       "declaration" : "public enum Selection",
-      "doc" : "Figma Selected Element의 Type입니다. 2 Image는 각 행의 텍스트와 이미지 규격을 독립적으로 받습니다.",
+      "doc" : "Figma Selected Element의 Type입니다. 2 Image는 텍스트, 이미지 규격, 단일·다중 선택 여부를 행별로 지정합니다.",
       "inherits" : [
 
       ],
@@ -14988,7 +15024,7 @@
 
       ],
       "declaration" : "public struct SDGSelectInput: View",
-      "doc" : "텍스트·아바타·이미지로 선택값을 표시하고 필드 탭을 호출 화면에 전달합니다.\n아바타에 이미지 재시도 아이콘이 보이면 해당 영역을 눌러 같은 이미지를 다시 받습니다.",
+      "doc" : "텍스트·아바타·이미지로 선택값을 표시하고 필드 탭을 호출 화면에 전달합니다.\n아바타에 이미지 재시도 아이콘이 보이면 해당 영역을 눌러 같은 이미지를 다시 받습니다.\n이미지 행마다 단일 선택의 끝 말줄임과 다중 선택의 중간 말줄임을 지정할 수 있습니다.",
       "inherits" : [
         "View"
       ],

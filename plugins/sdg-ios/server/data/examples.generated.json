@@ -902,7 +902,7 @@
         "source" : "preview"
       },
       {
-        "code" : "SDGSelectInput(\n  model: .init(\n    selection: .twoImages(\n      .init(text: \"그룹\", image: SDG.Image.icCommonGroup.image, imageType: .withCircular),\n      .init(text: \"브랜드\", image: SDG.Image.icCommonDistributor.image, imageType: .rectangle)\n    ),\n    placeholder: \"Placeholder\",\n    inputField: .gray,\n    state: .selected\n  )\n) { }",
+        "code" : "SDGSelectInput(\n  model: .init(\n    selection: .twoImages(\n      .init(\n        text: \"그룹\",\n        image: SDG.Image.icCommonGroup.image,\n        imageType: .withCircular,\n        isMultipleSelection: false\n      ),\n      .init(\n        text: \"브랜드+2\",\n        image: SDG.Image.icCommonDistributor.image,\n        imageType: .rectangle,\n        isMultipleSelection: true\n      )\n    ),\n    placeholder: \"Placeholder\",\n    inputField: .gray,\n    state: .selected\n  )\n) { }",
         "file" : "Sources/ShoplDesignGuide/Component/SelelctInput/SDGSelectInputPreview.swift",
         "source" : "preview"
       }
