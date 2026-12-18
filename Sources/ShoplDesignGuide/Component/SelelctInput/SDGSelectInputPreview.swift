@@ -24,30 +24,54 @@ import SwiftUI
 #Preview("02 · 선택 요소") {
   SelectInputPreviewGallery {
     SelectInputPreviewRow("Text · 40pt", model: SelectInputPreviewSamples.model())
-    SelectInputPreviewRow(
-      "Avatar · 30pt / 필드 40pt",
-      model: SelectInputPreviewSamples.model(elements: [
-        .init(text: "Selected Text") {
-          SDGAvatar(
-            type: .round,
-            model: .init(userId: "preview", imageURL: nil, roleType: .worker),
-            size: .s,
-            action: { _ in }
-          )
-        }
-      ])
-    )
-    SelectInputPreviewRow(
-      "1 Image · 40pt",
-      model: SelectInputPreviewSamples.model(elements: [SelectInputPreviewSamples.image()])
-    )
-    SelectInputPreviewRow(
-      "2 Image · 80pt",
-      model: SelectInputPreviewSamples.model(
-        elements: [SelectInputPreviewSamples.image(), SelectInputPreviewSamples.image()],
-        isMultipleSelection: false
-      )
-    )
+    // MCP 예제가 Preview의 상태 없이도 쓰이도록 호출 안에서 모델을 구성합니다.
+    SelectInputPreviewRow("Avatar · 30pt / 필드 40pt") {
+      SDGSelectInput(
+        model: .init(
+          selection: .avatar(text: "Selected Text", userId: "preview", imageURL: nil),
+          placeholder: "Placeholder",
+          inputField: .gray,
+          state: .selected
+        )
+      ) { }
+    }
+    SelectInputPreviewRow("1 Image · 40pt") {
+      SDGSelectInput(
+        model: .init(
+          selection: .singleImage(.init(
+            text: "그룹",
+            image: SDG.Image.icCommonGroup.image,
+            imageType: .withCircular
+          )),
+          placeholder: "Placeholder",
+          inputField: .gray,
+          state: .selected
+        )
+      ) { }
+    }
+    SelectInputPreviewRow("2 Image · 80pt") {
+      SDGSelectInput(
+        model: .init(
+          selection: .twoImages(
+            .init(
+              text: "그룹",
+              image: SDG.Image.icCommonGroup.image,
+              imageType: .withCircular,
+              isMultipleSelection: false
+            ),
+            .init(
+              text: "브랜드+2",
+              image: SDG.Image.icCommonDistributor.image,
+              imageType: .rectangle,
+              isMultipleSelection: true
+            )
+          ),
+          placeholder: "Placeholder",
+          inputField: .gray,
+          state: .selected
+        )
+      ) { }
+    }
   }
 }
 
@@ -55,15 +79,15 @@ import SwiftUI
   SelectInputPreviewGallery {
     SelectInputPreviewRow(
       "With Circular · 배경 30×30 / 아이콘 14×14",
-      model: SelectInputPreviewSamples.model(elements: [SelectInputPreviewSamples.image(.withCircular)])
+      model: SelectInputPreviewSamples.model(selection: .singleImage(SelectInputPreviewSamples.image(.withCircular)))
     )
     SelectInputPreviewRow(
       "Square · 24×24",
-      model: SelectInputPreviewSamples.model(elements: [SelectInputPreviewSamples.image(.square)])
+      model: SelectInputPreviewSamples.model(selection: .singleImage(SelectInputPreviewSamples.image(.square)))
     )
     SelectInputPreviewRow(
       "Rectangle · 52×20 영역 / 이미지 비율 유지",
-      model: SelectInputPreviewSamples.model(elements: [SelectInputPreviewSamples.image(.rectangle)])
+      model: SelectInputPreviewSamples.model(selection: .singleImage(SelectInputPreviewSamples.image(.rectangle)))
     )
   }
 }
@@ -103,7 +127,7 @@ import SwiftUI
     )
     SelectInputPreviewRow(
       "Selected · 선택값이 없어도 외부 설정대로 노출",
-      model: SelectInputPreviewSamples.model(elements: [], showClearIcon: true)
+      model: SelectInputPreviewSamples.model(selection: nil, showClearIcon: true)
     )
   }
 }
@@ -113,6 +137,7 @@ import SwiftUI
     SelectInputPreviewRow(
       "Default · 긴 Placeholder",
       model: .init(
+        selection: nil,
         placeholder: SelectInputPreviewSamples.longText,
         inputField: .gray,
         state: .default
@@ -123,7 +148,7 @@ import SwiftUI
         "\(state.rawValue) · 단일 선택 / 끝 말줄임",
         model: SelectInputPreviewSamples.model(
           state: state.value,
-          elements: [.init(text: SelectInputPreviewSamples.longText)],
+          selection: .text(SelectInputPreviewSamples.longText),
           showClearIcon: true,
           isMultipleSelection: false
         )
@@ -132,21 +157,24 @@ import SwiftUI
         "\(state.rawValue) · 다중 선택 / 중간 말줄임",
         model: SelectInputPreviewSamples.model(
           state: state.value,
-          elements: [.init(text: SelectInputPreviewSamples.longText + "+3")],
+          selection: .text(SelectInputPreviewSamples.longText + "+3"),
           showClearIcon: true,
           isMultipleSelection: true
         )
       )
     }
     SelectInputPreviewRow(
-      "좁은 필드 · 220pt / 2 Image / 다중 선택",
+      "좁은 필드 · 220pt / 2 Image / 단일·다중 선택",
       model: SelectInputPreviewSamples.model(
-        elements: [
-          SelectInputPreviewSamples.image(text: SelectInputPreviewSamples.longText + "+3"),
-          SelectInputPreviewSamples.image(text: SelectInputPreviewSamples.longText + "+2")
-        ],
-        showClearIcon: true,
-        isMultipleSelection: true
+        selection: .twoImages(
+          SelectInputPreviewSamples.image(
+            .square, text: SelectInputPreviewSamples.longText, isMultipleSelection: false
+          ),
+          SelectInputPreviewSamples.image(
+            .rectangle, text: SelectInputPreviewSamples.longText + "+2", isMultipleSelection: true
+          )
+        ),
+        showClearIcon: true
       ),
       width: 220
     )
@@ -184,13 +212,13 @@ private enum SelectInputPreviewSamples {
 
   static func model(
     state: Model.State = .selected,
-    elements: [Model.SelectedElement]? = nil,
+    selection: Model.Selection? = .text("Selected Text"),
     inputField: Model.InputField = .gray,
     showClearIcon: Bool = false,
     isMultipleSelection: Bool = false
   ) -> Model {
     .init(
-      selectedElements: elements ?? (state == .default ? [] : [.init(text: "Selected Text")]),
+      selection: selection,
       placeholder: "Placeholder",
       inputField: inputField,
       state: state,
@@ -201,9 +229,10 @@ private enum SelectInputPreviewSamples {
 
   static func image(
     _ type: SDGSelectInput.SelectedElementImage.ImageType = .withCircular,
-    text: String = "Selected Text"
-  ) -> Model.SelectedElement {
-    .init(text: text, image: SDG.Image.icBarcode.image, imageType: type)
+    text: String = "Selected Text",
+    isMultipleSelection: Bool? = nil
+  ) -> Model.ImageRow {
+    .init(text: text, image: SDG.Image.icBarcode.image, imageType: type, isMultipleSelection: isMultipleSelection)
   }
 }
 
@@ -222,22 +251,19 @@ private struct SelectInputPreviewGallery<Content: View>: View {
   }
 }
 
-private struct SelectInputPreviewRow: View {
+private struct SelectInputPreviewRow<Content: View>: View {
   let title: String
-  let model: SDGSelectInput.SelectInputModel
-  let connectsClearAction: Bool
-  let width: CGFloat?
+  private let width: CGFloat?
+  private let content: Content
 
   init(
     _ title: String,
-    model: SDGSelectInput.SelectInputModel,
-    connectsClearAction: Bool = true,
-    width: CGFloat? = nil
+    width: CGFloat? = nil,
+    @ViewBuilder content: () -> Content
   ) {
     self.title = title
-    self.model = model
-    self.connectsClearAction = connectsClearAction
     self.width = width
+    self.content = content()
   }
 
   var body: some View {
@@ -245,8 +271,20 @@ private struct SelectInputPreviewRow: View {
       Text(title)
         .font(.caption)
         .foregroundStyle(SDG.Color.neutral500.color)
+      content.frame(width: width)
+    }
+  }
+}
+
+private extension SelectInputPreviewRow where Content == SDGSelectInput {
+  init(
+    _ title: String,
+    model: SDGSelectInput.SelectInputModel,
+    connectsClearAction: Bool = true,
+    width: CGFloat? = nil
+  ) {
+    self.init(title, width: width) {
       SDGSelectInput(model: model, onClearTapped: connectsClearAction ? {} : nil) { }
-        .frame(width: width)
     }
   }
 }
@@ -273,9 +311,11 @@ private struct SelectInputInteractionPreview: View {
       Toggle("Clear 노출", isOn: $showClearIcon)
 
       SDGSelectInput(
-        model: SelectInputPreviewSamples.model(
+        model: .init(
+          selection: hasSelection ? .text("Selected Text") : nil,
+          placeholder: "Placeholder",
+          inputField: .gray,
           state: state.value,
-          elements: hasSelection ? [.init(text: "Selected Text")] : [],
           showClearIcon: showClearIcon
         ),
         onClearTapped: {

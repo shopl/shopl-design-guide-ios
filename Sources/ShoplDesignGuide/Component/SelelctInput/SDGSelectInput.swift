@@ -7,14 +7,20 @@
 
 import SwiftUI
 
+/// 텍스트·아바타·이미지로 선택값을 표시하고 필드 탭을 호출 화면에 전달합니다.
+/// 아바타에 이미지 재시도 아이콘이 보이면 해당 영역을 눌러 같은 이미지를 다시 받습니다.
+/// 이미지 행마다 단일 선택의 끝 말줄임과 다중 선택의 중간 말줄임을 지정할 수 있습니다.
 public struct SDGSelectInput: View {
+  /// 이 컴포넌트에 적용한 디자인 가이드 버전입니다.
   public static let version: String = "2.3.51"
 
   private let model: SelectInputModel
   private let onClearTapped: (() -> Void)?
   private let onTapped: () -> Void
 
-  /// 기존 초기화 함수 참조와 호출 방식을 유지합니다.
+  /// - Parameters:
+  ///   - model: 호출부가 소유하는 선택값과 표시 설정입니다.
+  ///   - onTapped: 활성 필드를 누르면 호출합니다. 아바타의 재시도 영역은 이미지 재요청을 처리합니다.
   public init(
     model: SelectInputModel,
     onTapped: @escaping () -> Void
@@ -22,8 +28,12 @@ public struct SDGSelectInput: View {
     self.init(model: model, onClearTapped: nil, onTapped: onTapped)
   }
 
-  /// onClearTapped에서 호출부의 선택값을 비우고 state를 .default로 갱신합니다.
-  /// Clear 노출은 model.showClearIcon으로 제어하며, 초기화 액션은 Selected 상태에서만 실행합니다.
+  /// - Parameters:
+  ///   - model: 호출부가 소유하는 선택값과 표시 설정입니다.
+  ///   - onClearTapped: Selected에서 표시된 Clear를 누르면 단독으로 호출합니다.
+  ///     호출부가 선택값과 상태를 갱신합니다. nil이면 Clear 영역도 필드의 탭 동작을 따릅니다.
+  ///   - onTapped: 필드의 선택 동작입니다. 아바타 재시도 탭은 이 콜백을 호출하지 않습니다.
+  ///     Disabled에서는 필드, Clear, 아바타 재시도 탭을 모두 차단합니다.
   public init(
     model: SelectInputModel,
     onClearTapped: (() -> Void)?,
@@ -35,12 +45,13 @@ public struct SDGSelectInput: View {
   }
 
   public var body: some View {
+    let elements = model.state == .default ? [] : model.elements
     ZStack {
-      // 형제 뷰로 분리하여 Clear 탭이 필드 선택 액션으로 전파되지 않게 합니다.
-      selectionButton
-      content
+      // Clear와 재시도 탭이 필드 선택으로 전파되지 않도록 형제 버튼으로 둡니다.
+      selectionButton(label: elements.isEmpty ? model.placeholder : elements.map(\.text).joined(separator: ", "))
+      content(elements)
     }
-    .frame(height: fieldHeight)
+    .frame(height: elements.count == 2 ? 80 : 40)
     .background(backgroundColor, in: RoundedRectangle(cornerRadius: 12))
     .disabled(isDisabled)
     .allowsHitTesting(!isDisabled)
@@ -53,38 +64,24 @@ private extension SDGSelectInput {
     model.state == .disabled
   }
 
-  var showsPlaceholder: Bool {
-    model.state == .default || model.selectedElements.isEmpty
-  }
-
-  var fieldHeight: CGFloat {
-    model.state != .default && model.selectedElements.count == 2 ? 80 : 40
-  }
-
   var backgroundColor: Color {
     (model.state == .error ? SDG.Color.red300_10 : model.inputField.color).color
   }
 
-  var selectionLabel: String {
-    showsPlaceholder ? model.placeholder : model.selectedElements.map(\.text).joined(separator: ", ")
-  }
-
-  var selectionButton: some View {
+  func selectionButton(label: String) -> some View {
     Button(action: onTapped) {
       RoundedRectangle(cornerRadius: 12)
         .fill(Color.clear)
         .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(selectionLabel)
+    .accessibilityLabel(label)
     .accessibilityHint(isDisabled ? "비활성화됨" : "선택")
   }
 
-  var content: some View {
+  func content(_ elements: [SelectInputModel.SelectedElement]) -> some View {
     HStack(alignment: .center, spacing: 10) {
-      selectedElements
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+      selectedElements(elements)
 
       if model.showClearIcon {
         clearControl
@@ -97,12 +94,12 @@ private extension SDGSelectInput {
     .padding(.horizontal, 12)
   }
 
-  var selectedElements: some View {
+  func selectedElements(_ elements: [SelectInputModel.SelectedElement]) -> some View {
     VStack(spacing: 0) {
-      if showsPlaceholder {
+      if elements.isEmpty {
         elementView(nil)
       } else {
-        ForEach(Array(model.selectedElements.enumerated()), id: \.offset) { _, element in
+        ForEach(Array(elements.enumerated()), id: \.offset) { _, element in
           elementView(element)
         }
       }
@@ -114,7 +111,7 @@ private extension SDGSelectInput {
       element: element,
       placeholder: model.placeholder,
       state: model.state,
-      isMultipleSelection: element != nil && model.isMultipleSelection
+      isMultipleSelection: element.map { $0.isMultipleSelection ?? model.isMultipleSelection } ?? false
     )
   }
 
@@ -159,9 +156,24 @@ private struct SDGSelectInputElementView: View {
 
   var body: some View {
     HStack(alignment: .center, spacing: 10) {
-      if state != .default,
-         let content = element?.content {
-        content
+      switch element?.visual {
+      case let .avatar(userId, imageURL):
+        SDGAvatar(
+          model: .init(
+            userId: userId, imageURL: imageURL, size: .s,
+            showFace: true, showIc: false, showOutline: false, showRetry: false
+          )
+        )
+      case let .image(image, type):
+        SDGSelectInput.SelectedElementImage(image: image, type: type)
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
+      case let .custom(view):
+        view
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
+      case nil:
+        EmptyView()
       }
 
       Text(state == .default ? placeholder : element?.text ?? placeholder)
@@ -169,9 +181,10 @@ private struct SDGSelectInputElementView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .lineLimit(1)
         .truncationMode(isMultipleSelection ? .middle : .tail)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
     .frame(height: 40)
-    .contentShape(Rectangle())
     .opacity(state == .disabled ? 0.3 : 1)
   }
 }
