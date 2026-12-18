@@ -15680,6 +15680,8 @@
 
       ],
       "declaration" : "public struct SDGThumbnailElement: View",
+      "deprecated" : "개별 첨부 썸네일은 SDGThumbnail을 사용하세요.",
+      "doc" : "기존 Thumbnails 그리드에서 사진이나 동영상 한 건을 표시하는 셀입니다.",
       "inherits" : [
         "View"
       ],
@@ -15732,7 +15734,14 @@
         "SDGThumbnailElement.Thumbnail"
       ],
       "properties" : [
-
+        {
+          "doc" : "이 셀이 속한 Thumbnails 컴포넌트의 디자인 버전입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnails/SDGThumbnails.swift",
+          "isStatic" : true,
+          "kind" : "property",
+          "name" : "version",
+          "signature" : "static let version = SDGThumbnails.version"
+        }
       ]
     },
     {
@@ -15740,6 +15749,8 @@
 
       ],
       "declaration" : "public struct SDGThumbnails: View",
+      "deprecated" : "기존 썸네일 그리드는 사용이 중단되었습니다. 조회용은 Single Thumbnails, 첨부·편집용은 Multi Thumbnails 가이드를 참고하세요.",
+      "doc" : "사진이나 동영상을 4열로 배치하고 행 제한과 남은 개수를 표시하는 기존 그리드입니다.",
       "inherits" : [
         "View"
       ],
