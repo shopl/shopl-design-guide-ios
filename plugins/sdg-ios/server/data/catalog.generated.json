@@ -1,8 +1,8 @@
 {
   "counts" : {
     "described" : 18,
-    "implemented" : 60,
-    "items" : 68
+    "implemented" : 61,
+    "items" : 69
   },
   "sections" : [
     {
@@ -865,6 +865,17 @@
 
           ],
           "title" : "Empty Img"
+        },
+        {
+          "id" : "template_rich_text_input",
+          "implementationNames" : [
+            "SDGRichTextInput"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGRichTextInput"
+          ],
+          "title" : "Rich Text Input"
         },
         {
           "id" : "template_form",

@@ -801,6 +801,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
   case checkboxLabel
   case checkOptionLabel
   case emptyImg
+  case richTextInput
   case form
   case foundationList
   case richTextView
@@ -818,6 +819,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .checkboxLabel: return "template_checkbox_label"
     case .checkOptionLabel: return "template_check_option_label"
     case .emptyImg: return "template_empty_img"
+    case .richTextInput: return "template_rich_text_input"
     case .form: return "template_form"
     case .foundationList: return "template_foundation_list"
     case .richTextView: return "template_rich_text_view"
@@ -837,6 +839,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .checkboxLabel: return "Checkbox Label"
     case .checkOptionLabel: return "Check Option Label"
     case .emptyImg: return "Empty Img"
+    case .richTextInput: return "Rich Text Input"
     case .form: return "Form"
     case .foundationList: return "Foundation List"
     case .richTextView: return "Rich Text View"
@@ -852,9 +855,8 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
 
   var viewID: String? {
     switch self {
-    case .history, .multiTimePicker:
+    case .history, .multiTimePicker, .richTextInput, .richTextView:
       return id
-    case .richTextView: return id
     default:
       return nil
     }
@@ -866,6 +868,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .checkboxLabel: return ["SDGCheckBoxLabel"]
     case .checkOptionLabel: return ["CheckOptionLabel"]
     case .emptyImg: return ["SDGEmptyImg"]
+    case .richTextInput: return ["SDGRichTextInput"]
     case .form: return ["SDGFixedTextForm", "SDGDropdownForm", "SDGSelectForm", "SDGSimpleTextForm", "SDGTimeSelectForm"]
     case .foundationList: return ["SDGFoundationList"]
     case .richTextView: return ["SDGRichTextView"]

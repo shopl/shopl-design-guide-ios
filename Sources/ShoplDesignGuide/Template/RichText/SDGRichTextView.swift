@@ -13,7 +13,7 @@ public struct SDGRichTextView: View {
     public init(html: String) { self.html = html }
   }
 
-  private let model: Model
+  private let model: Model?
   private let onOpenURL: ((URL) -> Void)?
   @StateObject private var document: SDGRichTextEditorModel
 
@@ -27,11 +27,22 @@ public struct SDGRichTextView: View {
     _document = StateObject(wrappedValue: SDGRichTextEditorModel(initialHTML: model.html))
   }
 
+  /// - Parameters:
+  ///   - document: 호출 화면이 보유하는 문서입니다. 지정된 이미지 정책을 읽기 전용 화면에도 적용합니다.
+  ///   - onOpenURL: 읽기 전용 본문의 링크를 눌렀을 때 해당 URL을 전달합니다.
+  public init(document: SDGRichTextEditorModel, onOpenURL: ((URL) -> Void)? = nil) {
+    model = nil
+    self.onOpenURL = onOpenURL
+    _document = StateObject(wrappedValue: document)
+  }
+
   public var body: some View {
     RichTextSurface(editor: document, input: false, enabled: false, placeholder: "", onOpenURL: onOpenURL)
       .frame(maxWidth: .infinity)
       // WebKit이 첫 문서 높이를 알려주기 전에도 측정할 영역을 남깁니다.
       .frame(height: max(1, document.measuredHeight))
-      .onChange(of: model.html) { document.setHTML($0) }
+      .onChange(of: model?.html) { html in
+        if let html { document.setHTML(html) }
+      }
   }
 }

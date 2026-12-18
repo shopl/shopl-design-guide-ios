@@ -1,0 +1,39 @@
+@font-face { font-family: Pretendard; src: local('Pretendard-Regular'), url('Pretendard-Regular.otf'); font-weight: 400; }
+@font-face { font-family: Pretendard; src: local('Pretendard-SemiBold'), url('Pretendard-SemiBold.otf'); font-weight: 600; }
+@font-face { font-family: 'Pretendard JP'; src: local('PretendardJP-Regular'), url('PretendardJP-Regular.otf'); font-weight: 400; }
+@font-face { font-family: 'Pretendard JP'; src: local('PretendardJP-SemiBold'), url('PretendardJP-SemiBold.otf'); font-weight: 600; }
+:root {
+  font: 400 16px/20px var(--rich-text-font, Pretendard), -apple-system, sans-serif;
+  color: var(--neutral700); -webkit-text-size-adjust: 100%;
+}
+html, body { margin: 0; background: transparent; }
+.tiptap { outline: none; overflow-wrap: anywhere; white-space: pre-wrap; caret-color: var(--neutral700); }
+body[data-mode="input"] .tiptap { min-height: 200px; }
+.tiptap :is(p,h1,h2,h3,ul,ol,blockquote,pre) { margin: 0; }
+.tiptap :is(h1,h2,h3,strong,b) { font-weight: 600; }
+.tiptap h1 { font-size: 28px; line-height: 32px; }
+.tiptap h2 { font-size: 24px; line-height: 28px; }
+.tiptap h3 { font-size: 20px; line-height: 24px; }
+.tiptap :is(ul,ol) { padding-inline-start: 1.5em; }
+.tiptap blockquote { border-inline-start: 3px solid var(--neutral250); padding-inline-start: 8px; color: var(--neutral500); }
+.tiptap :is(a,u,s,del) {
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+.tiptap a { color: var(--primary300); text-decoration-line: underline; }
+.tiptap mark { background: var(--sdgYellow_10); color: inherit; }
+.tiptap img { max-width: 100%; height: auto; }
+.tiptap pre { white-space: pre-wrap; }
+.tiptap ul[data-type="taskList"] { padding: 0; list-style: none; }
+.tiptap li[data-type="taskItem"] { display: flex; gap: 4px; }
+body[data-mode="input"] .tiptap :is(p,h1,h2,h3).is-editor-empty:first-child::before {
+  content: attr(data-placeholder); float: left; height: 0; color: var(--neutral350); pointer-events: none;
+}
+body[data-disabled] .tiptap, body[data-disabled] .tiptap :is(a,blockquote),
+body[data-disabled] .tiptap :is(p,h1,h2,h3).is-editor-empty:first-child::before { color: var(--neutral300); }
+
+#caret { display: none; pointer-events: none; position: fixed; width: 2px; height: 20px; background: var(--neutral700); }
+body[data-caret] #caret { display: block; animation: blink 1s step-end infinite; }
+body[data-caret] .tiptap { caret-color: transparent; }
+@keyframes blink { 50% { opacity: 0; } }

@@ -77,6 +77,7 @@ enum SDGImplementationManifest {
     "SDGIconPopup",
     "SDGIconTab",
     "SDGInfoPopup",
+    "SDGRichTextInput",
     "SDGInputPopup",
     "SDGLinearProgress",
     "SDGListHeaderLabel",
