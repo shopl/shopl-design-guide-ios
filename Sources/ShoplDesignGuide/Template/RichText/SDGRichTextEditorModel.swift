@@ -4,6 +4,19 @@ import WebKit
 /// 한 문서의 편집 수명 동안 호출 화면이 보유하고 Input과 Toolbar에 함께 전달하는 모델입니다.
 @MainActor
 public final class SDGRichTextEditorModel: ObservableObject {
+  /// 편집 엔진이 같은 문서 상태에서 계산한 저장용 값입니다.
+  public struct Document: Equatable, Sendable {
+    /// 지원 서식을 포함해 편집 엔진이 직렬화한 HTML입니다.
+    public let html: String
+    /// HTML 태그와 문단 구분을 제외한 UTF-16 길이입니다.
+    public let count: Int
+    /// 공백과 줄바꿈만 있고 구분선·이미지 등의 본문이 없는 경우 참입니다.
+    public let isBlank: Bool
+  }
+
+  /// 첫 문서를 읽은 뒤 제공되며 문서가 바뀔 때 한 번에 갱신됩니다.
+  @Published public private(set) var document: Document?
+
   /// 초기 HTML 또는 마지막 편집 결과입니다. 선택이나 포커스만 바뀌면 변경되지 않습니다.
   @Published public private(set) var html: String
   /// HTML 태그와 문단 구분을 제외한 UTF-16 길이입니다. 본문 내 줄바꿈·이미지·구분선은 각각 1입니다.
@@ -44,6 +57,7 @@ public final class SDGRichTextEditorModel: ObservableObject {
   private var input = true
   private var placeholder = ""
   private var fontFamily = SDG.Font.asset(weight: .regular).family
+  private let allowsImages: Bool
   private var surface: WKWebView?
   private var loaded = false
   private var revision = 0
@@ -52,12 +66,22 @@ public final class SDGRichTextEditorModel: ObservableObject {
   /// - Parameter initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.
   public init(initialHTML: String = "") {
     html = initialHTML
+    allowsImages = true
+  }
+
+  /// - Parameters:
+  ///   - initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.
+  ///   - allowsImages: false이면 이미지를 불러오거나 삽입하지 않습니다. 이미지 단독 입력은 문서와 선택을 유지합니다.
+  public init(initialHTML: String = "", allowsImages: Bool) {
+    html = initialHTML
+    self.allowsImages = allowsImages
   }
 
   /// 문서를 교체하고 이전 선택·링크 입력·실행 이력을 초기화합니다.
   /// - Parameter html: 새로 열 문서의 HTML입니다.
   public func setHTML(_ html: String) {
     self.html = html
+    document = nil
     revision += 1
     ready = false
     count = 0
@@ -168,7 +192,8 @@ public final class SDGRichTextEditorModel: ObservableObject {
   }
 
   private var options: [String: Any] {
-    ["input": input, "enabled": enabled, "placeholder": placeholder, "fontFamily": fontFamily]
+    ["input": input, "enabled": enabled, "placeholder": placeholder, "fontFamily": fontFamily,
+     "allowsImages": allowsImages]
   }
 
   func configure(input: Bool, enabled: Bool, placeholder: String) {
@@ -237,6 +262,12 @@ public final class SDGRichTextEditorModel: ObservableObject {
       }
       if let length = message["count"] as? Int, length != count { count = length }
       if let empty = message["empty"] as? Bool, empty != isEmpty { isEmpty = empty }
+      if let html = message["documentHTML"] as? String,
+         let count = message["count"] as? Int,
+         let blank = message["blank"] as? Bool {
+        let snapshot = Document(html: html, count: count, isBlank: blank)
+        if snapshot != document { document = snapshot }
+      }
       if !ready { ready = true }
     case "state":
       actions = Set(message["active"] as? [String] ?? [])

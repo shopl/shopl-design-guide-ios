@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 173,
+    "types" : 174,
     "views" : 83
   },
   "excluded" : [
@@ -7523,6 +7523,26 @@
             }
           ],
           "signature" : "init(initialHTML: String = \"\")"
+        },
+        {
+          "doc" : "- Parameters:\n- initialHTML: 편집을 시작할 HTML입니다. 빈 문자열은 새 문서를 엽니다.\n- allowsImages: false이면 이미지를 불러오거나 삽입하지 않습니다. 이미지 단독 입력은 문서와 선택을 유지합니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "defaultValue" : "\"\"",
+              "label" : "initialHTML",
+              "name" : "initialHTML",
+              "type" : "String"
+            },
+            {
+              "label" : "allowsImages",
+              "name" : "allowsImages",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(initialHTML: String = \"\", allowsImages: Bool)"
         }
       ],
       "isView" : false,
@@ -7583,9 +7603,16 @@
       ],
       "name" : "SDGRichTextEditorModel",
       "nestedTypes" : [
-
+        "SDGRichTextEditorModel.Document"
       ],
       "properties" : [
+        {
+          "doc" : "첫 문서를 읽은 뒤 제공되며 문서가 바뀔 때 한 번에 갱신됩니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "document",
+          "signature" : "var document: Document?"
+        },
         {
           "doc" : "초기 HTML 또는 마지막 편집 결과입니다. 선택이나 포커스만 바뀌면 변경되지 않습니다.",
           "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
@@ -7627,6 +7654,57 @@
           "kind" : "property",
           "name" : "isEditing",
           "signature" : "var isEditing: Bool"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Document: Equatable, Sendable",
+      "doc" : "편집 엔진이 같은 문서 상태에서 계산한 저장용 값입니다.",
+      "inherits" : [
+        "Equatable",
+        "Sendable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextEditorModel.Document",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "doc" : "지원 서식을 포함해 편집 엔진이 직렬화한 HTML입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "html",
+          "signature" : "let html: String"
+        },
+        {
+          "doc" : "HTML 태그와 문단 구분을 제외한 UTF-16 길이입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "count",
+          "signature" : "let count: Int"
+        },
+        {
+          "doc" : "공백과 줄바꿈만 있고 구분선·이미지 등의 본문이 없는 경우 참입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextEditorModel.swift",
+          "kind" : "property",
+          "name" : "isBlank",
+          "signature" : "let isBlank: Bool"
         }
       ]
     },
