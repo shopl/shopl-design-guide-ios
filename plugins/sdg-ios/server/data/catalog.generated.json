@@ -1,8 +1,8 @@
 {
   "counts" : {
     "described" : 18,
-    "implemented" : 59,
-    "items" : 67
+    "implemented" : 60,
+    "items" : 68
   },
   "sections" : [
     {
@@ -943,6 +943,17 @@
             "SDGMultiTimePicker"
           ],
           "title" : "Multi Time Picker"
+        },
+        {
+          "id" : "template_rich_text_toolbar",
+          "implementationNames" : [
+            "SDGRichTextToolbar"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGRichTextToolbar"
+          ],
+          "title" : "Rich Text Toolbar"
         },
         {
           "id" : "template_popup",

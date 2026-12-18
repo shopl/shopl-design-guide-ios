@@ -807,6 +807,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
   case listHeader
   case multiCalendar
   case multiTimePicker
+  case richTextToolbar
   case popup
   case profile
   case radioLabel
@@ -823,6 +824,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .listHeader: return "template_list_header"
     case .multiCalendar: return "template_multi_calendar"
     case .multiTimePicker: return "template_multi_time_picker"
+    case .richTextToolbar: return "template_rich_text_toolbar"
     case .popup: return "template_popup"
     case .profile: return "template_profile"
     case .radioLabel: return "template_radio_label"
@@ -841,6 +843,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .listHeader: return "List Header"
     case .multiCalendar: return "MultiCalendar"
     case .multiTimePicker: return "Multi Time Picker"
+    case .richTextToolbar: return "Rich Text Toolbar"
     case .popup: return "Popup"
     case .profile: return "Profile"
     case .radioLabel: return "Radio Label"
@@ -851,6 +854,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     switch self {
     case .history, .multiTimePicker:
       return id
+    case .richTextToolbar: return id
     default:
       return nil
     }
@@ -868,6 +872,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .listHeader: return ["SDGButtonHeader", "SDGIconHeader"]
     case .multiCalendar: return ["SDGMultiCalendar"]
     case .multiTimePicker: return ["SDGMultiTimePicker"]
+    case .richTextToolbar: return ["SDGRichTextToolbar"]
     case .popup: return ["SDGBottomPopup", "SDGCenterPopup", "SDGIconPopup", "SDGConfirmPopup", "SDGDeletePopup", "SDGInfoPopup", "SDGInputPopup"]
     case .profile: return ["SDGMiniProfile", "SDGSecondProfile"]
     case .radioLabel: return ["SDGRadioLabel"]

@@ -1,9 +1,9 @@
 {
   "counts" : {
     "extensions" : 10,
-    "modifiers" : 24,
-    "types" : 173,
-    "views" : 83
+    "modifiers" : 25,
+    "types" : 176,
+    "views" : 84
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -871,6 +871,28 @@
       ],
       "returnType" : "some View",
       "signature" : "func padding(top: SDGSpacing? = nil, leading: SDGSpacing? = nil, bottom: SDGSpacing? = nil, trailing: SDGSpacing? = nil) -> some View"
+    },
+    {
+      "doc" : "스크롤 중에도 툴바가 키보드 위에 머물도록 입력란을 감싸는 화면의 ScrollView 또는 컨테이너에 적용합니다.\n본문을 편집하거나 링크 URL을 입력하는 동안 툴바 높이만큼 공간을 확보합니다.\n- Parameters:\n- editor: 이 화면의 SDGRichTextInput에 전달한 편집 모델입니다.\n- model: 툴바 표시 설정입니다. 생략하면 기본 설정으로 모든 서식 버튼을 표시합니다.",
+      "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+      "kind" : "method",
+      "name" : "sdgRichTextToolbar",
+      "owner" : "View",
+      "parameters" : [
+        {
+          "label" : "editor",
+          "name" : "editor",
+          "type" : "SDGRichTextEditorModel"
+        },
+        {
+          "defaultValue" : ".init()",
+          "label" : "model",
+          "name" : "model",
+          "type" : "SDGRichTextToolbar.Model"
+        }
+      ],
+      "returnType" : "some View",
+      "signature" : "func sdgRichTextToolbar(editor: SDGRichTextEditorModel, model: SDGRichTextToolbar.Model = .init()) -> some View"
     },
     {
       "file" : "Sources/ShoplDesignGuide/Component/Progress/Modifier/systemProgress.swift",
@@ -7624,6 +7646,238 @@
       ],
       "properties" : [
 
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "name" : "undo"
+        },
+        {
+          "name" : "redo"
+        },
+        {
+          "name" : "h1"
+        },
+        {
+          "name" : "h2"
+        },
+        {
+          "name" : "h3"
+        },
+        {
+          "name" : "bold"
+        },
+        {
+          "name" : "italic"
+        },
+        {
+          "name" : "underline"
+        },
+        {
+          "name" : "strikethrough"
+        },
+        {
+          "name" : "highlight"
+        },
+        {
+          "name" : "bulletList"
+        },
+        {
+          "name" : "numberList"
+        },
+        {
+          "name" : "leftAlign"
+        },
+        {
+          "name" : "centerAlign"
+        },
+        {
+          "name" : "rightAlign"
+        },
+        {
+          "name" : "justify"
+        },
+        {
+          "name" : "indent"
+        },
+        {
+          "name" : "link"
+        }
+      ],
+      "declaration" : "public enum Action: String, CaseIterable, Hashable",
+      "doc" : "서식 버튼의 기능과 기본 배치 순서입니다. indent는 문단 인용구를 적용하거나 해제합니다.",
+      "inherits" : [
+        "String",
+        "CaseIterable",
+        "Hashable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextToolbar.Action",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "name" : "lightGray"
+        },
+        {
+          "name" : "white"
+        },
+        {
+          "name" : "transparent"
+        }
+      ],
+      "declaration" : "public enum BackgroundColor",
+      "doc" : "Figma Background Color에 대응합니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextToolbar.BackgroundColor",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model",
+      "doc" : "Toolbar의 배경, 구분선, 사용할 버튼 및 아이콘을 설정합니다.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- backgroundColor: 기본 배경은 Light Gray입니다.\n- showTopDivider: Toolbar 바로 위의 구분선을 표시합니다.\n- showLinkInputTopDivider: Link Input 상단 구분선을 독립적으로 표시합니다.\n- actions: 노출할 기능입니다. 생략하면 전체 기능이 가이드 순서로 표시됩니다.\n- icons: Figma Icon 교체값입니다. 지정한 버튼만 기본 아이콘을 교체하며 24pt로 표시합니다.\n- linkLabel: URL 입력란 위에 표시할 라벨입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "defaultValue" : ".lightGray",
+              "label" : "backgroundColor",
+              "name" : "backgroundColor",
+              "type" : "BackgroundColor"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "showTopDivider",
+              "name" : "showTopDivider",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "showLinkInputTopDivider",
+              "name" : "showLinkInputTopDivider",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "Set(Action.allCases)",
+              "label" : "actions",
+              "name" : "actions",
+              "type" : "Set<Action>"
+            },
+            {
+              "defaultValue" : "[:]",
+              "label" : "icons",
+              "name" : "icons",
+              "type" : "[Action: SDG.Image]"
+            },
+            {
+              "defaultValue" : "\"URL 입력\"",
+              "label" : "linkLabel",
+              "name" : "linkLabel",
+              "type" : "String"
+            }
+          ],
+          "signature" : "init(backgroundColor: BackgroundColor = .lightGray, showTopDivider: Bool = true, showLinkInputTopDivider: Bool = true, actions: Set<Action> = Set(Action.allCases), icons: [Action: SDG.Image] = [:], linkLabel: String = \"URL 입력\")"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextToolbar.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "property",
+          "name" : "backgroundColor",
+          "signature" : "var backgroundColor: BackgroundColor"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "property",
+          "name" : "showTopDivider",
+          "signature" : "var showTopDivider: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "property",
+          "name" : "showLinkInputTopDivider",
+          "signature" : "var showLinkInputTopDivider: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "property",
+          "name" : "actions",
+          "signature" : "var actions: Set<Action>"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "property",
+          "name" : "icons",
+          "signature" : "var icons: [Action: SDG.Image]"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "property",
+          "name" : "linkLabel",
+          "signature" : "var linkLabel: String"
+        }
       ]
     },
     {
@@ -14393,6 +14647,58 @@
           "signature" : "var model: RadioLabelModel"
         }
       ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGRichTextToolbar: View",
+      "doc" : "공유된 편집 모델의 선택 영역에 서식과 링크를 적용하는 키보드 상단 툴바입니다.\n편집 화면 하단에 배치할 때는 `sdgRichTextToolbar(editor:model:)`를 사용할 수 있습니다.\nURL 입력란은 사용자가 입력한 대소문자를 유지합니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- editor: 대상 Input에 전달한 편집 모델입니다. Show Link Input도 이 모델에서 제어합니다.\n- model: 툴바와 하위 버튼의 표시 설정입니다.",
+          "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "editor",
+              "name" : "editor",
+              "type" : "SDGRichTextEditorModel"
+            },
+            {
+              "defaultValue" : ".init()",
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            }
+          ],
+          "signature" : "init(editor: SDGRichTextEditorModel, model: Model = .init())"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/RichText/SDGRichTextToolbar.swift",
+        "group" : "RichText",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGRichTextToolbar",
+      "nestedTypes" : [
+        "SDGRichTextToolbar.BackgroundColor",
+        "SDGRichTextToolbar.Action",
+        "SDGRichTextToolbar.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.4.61"
     },
     {
       "cases" : [
