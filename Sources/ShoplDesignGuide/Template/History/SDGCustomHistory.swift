@@ -96,7 +96,7 @@ public struct SDGCustomHistory<Header: View, Content: View>: View {
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(.leading, .spacing32)
     .overlay(alignment: .topLeading) {
-      SDGHistoryTimeline(positionType: positionType, dotColor: dotColor)
+      SDGHistoryTimeline(position: positionType.position, dotColor: dotColor)
     }
   }
 }

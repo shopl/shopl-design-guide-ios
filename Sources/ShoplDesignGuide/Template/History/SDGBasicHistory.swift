@@ -10,6 +10,7 @@ import SwiftUI
 
 /// 타임라인에 헤더와 선택적인 본문을 표시하는 Basic History 한 행입니다.
 /// 메인 텍스트, 상태, 사용자 정보, 상세 박스 순으로 배치하며 박스 내부 콘텐츠만 교체할 수 있습니다.
+/// 타임라인의 연결선은 모델의 Position에 따라 표시합니다.
 public struct SDGBasicHistory<Detail: View>: View {
   /// 이 템플릿에 적용된 디자인 가이드 버전입니다.
   public static var version: String { "2.5.68" }
@@ -54,7 +55,7 @@ public struct SDGBasicHistory<Detail: View>: View {
     }
     .padding(.leading, .spacing32)
     .overlay(alignment: .topLeading) {
-      SDGHistoryTimeline(positionType: model.position.positionType, dotColor: model.dotColor)
+      SDGHistoryTimeline(position: model.position, dotColor: model.dotColor)
     }
   }
 

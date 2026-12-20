@@ -1734,6 +1734,7 @@
         }
       ],
       "declaration" : "public enum HistoryPositionType: Equatable, Decodable, Sendable",
+      "doc" : "Custom History의 기존 위치입니다. 목록의 첫 행은 `first`, 단독 이력은 `solo`입니다.",
       "inherits" : [
         "Equatable",
         "Decodable",
@@ -3000,7 +3001,7 @@
       ],
       "initializers" : [
         {
-          "doc" : "Show 설정은 기본적으로 켜져 있고, 데이터나 상세 콘텐츠를 생략한 영역은 여백 없이 숨깁니다.\n- Parameters:\n- position: 타임라인의 연결 위치입니다.\n- dotColor: 타임라인 점의 색상입니다. 기본값은 Neutral/300입니다.\n- header: 항상 표시하는 Only Text 헤더입니다.\n- showHistoryMainText: History Main Text 표시 여부입니다.\n- mainText: 이력의 주요 내용입니다.\n- showHistoryStatus: History Status 표시 여부입니다.\n- status: 왼쪽 아이콘과 함께 표시하는 상태 문구입니다.\n- showHistoryUserInfo: History User Info 표시 여부입니다.\n- userInfo: 이력을 기록한 사용자의 정보입니다.\n- showHistoryBodyItem: 상세 박스와 라벨 전체의 표시 여부입니다.\n- showBodyDetailLabel: 상세 박스 안에서 라벨만 표시하거나 숨깁니다.\n- bodyDetailLabel: 상세 콘텐츠 위에 표시할 문구입니다.",
+          "doc" : "Show 설정은 기본적으로 켜져 있고, 데이터나 상세 콘텐츠를 생략한 영역은 여백 없이 숨깁니다.\n- Parameters:\n- position: History Timeline의 Position입니다. First는 단독 이력, Top은 목록의 첫 행입니다.\n- dotColor: 타임라인 점의 색상입니다. 기본값은 Neutral/300입니다.\n- header: 항상 표시하는 Only Text 헤더입니다.\n- showHistoryMainText: History Main Text 표시 여부입니다.\n- mainText: 이력의 주요 내용입니다.\n- showHistoryStatus: History Status 표시 여부입니다.\n- status: 왼쪽 아이콘과 함께 표시하는 상태 문구입니다.\n- showHistoryUserInfo: History User Info 표시 여부입니다.\n- userInfo: 이력을 기록한 사용자의 정보입니다.\n- showHistoryBodyItem: 상세 박스와 라벨 전체의 표시 여부입니다.\n- showBodyDetailLabel: 상세 박스 안에서 라벨만 표시하거나 숨깁니다.\n- bodyDetailLabel: 상세 콘텐츠 위에 표시할 문구입니다.",
           "file" : "Sources/ShoplDesignGuide/Template/History/Model/SDGBasicHistoryModel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -3008,7 +3009,7 @@
             {
               "label" : "position",
               "name" : "position",
-              "type" : "Position"
+              "type" : "SDGHistoryPositionType"
             },
             {
               "defaultValue" : ".neutral300",
@@ -3076,7 +3077,7 @@
               "type" : "String?"
             }
           ],
-          "signature" : "init(position: Position, dotColor: SDG.Color = .neutral300, header: SDGHistoryHeader.Model, showHistoryMainText: Bool = true, mainText: String? = nil, showHistoryStatus: Bool = true, status: String? = nil, showHistoryUserInfo: Bool = true, userInfo: UserInfo? = nil, showHistoryBodyItem: Bool = true, showBodyDetailLabel: Bool = true, bodyDetailLabel: String? = nil)"
+          "signature" : "init(position: SDGHistoryPositionType, dotColor: SDG.Color = .neutral300, header: SDGHistoryHeader.Model, showHistoryMainText: Bool = true, mainText: String? = nil, showHistoryStatus: Bool = true, status: String? = nil, showHistoryUserInfo: Bool = true, userInfo: UserInfo? = nil, showHistoryBodyItem: Bool = true, showBodyDetailLabel: Bool = true, bodyDetailLabel: String? = nil)"
         }
       ],
       "isView" : false,
@@ -3091,15 +3092,15 @@
       ],
       "name" : "SDGBasicHistoryModel",
       "nestedTypes" : [
-        "SDGBasicHistoryModel.Position",
         "SDGBasicHistoryModel.UserInfo"
       ],
       "properties" : [
         {
+          "doc" : "History Timeline의 Position입니다.",
           "file" : "Sources/ShoplDesignGuide/Template/History/Model/SDGBasicHistoryModel.swift",
           "kind" : "property",
           "name" : "position",
-          "signature" : "var position: Position"
+          "signature" : "var position: SDGHistoryPositionType"
         },
         {
           "file" : "Sources/ShoplDesignGuide/Template/History/Model/SDGBasicHistoryModel.swift",
@@ -3167,47 +3168,6 @@
           "name" : "bodyDetailLabel",
           "signature" : "var bodyDetailLabel: String?"
         }
-      ]
-    },
-    {
-      "cases" : [
-        {
-          "name" : "first"
-        },
-        {
-          "name" : "top"
-        },
-        {
-          "name" : "middle"
-        },
-        {
-          "name" : "bottom"
-        }
-      ],
-      "declaration" : "public enum Position: Equatable",
-      "doc" : "History Timeline의 Position입니다. First는 단독 이력, Top은 여러 이력 중 첫 행입니다.",
-      "inherits" : [
-        "Equatable"
-      ],
-      "initializers" : [
-
-      ],
-      "isView" : false,
-      "kind" : "enum",
-      "location" : {
-        "file" : "Sources/ShoplDesignGuide/Template/History/Model/SDGBasicHistoryModel.swift",
-        "group" : "History",
-        "layer" : "Template"
-      },
-      "methods" : [
-
-      ],
-      "name" : "SDGBasicHistoryModel.Position",
-      "nestedTypes" : [
-
-      ],
-      "properties" : [
-
       ]
     },
     {
@@ -6496,6 +6456,52 @@
           "name" : "color",
           "signature" : "var color: SDG.Color"
         }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "doc" : "First. 단독 이력이며 연결선을 표시하지 않습니다.",
+          "name" : "first"
+        },
+        {
+          "doc" : "Top. 목록의 첫 행이며 점 아래에 연결선을 표시합니다.",
+          "name" : "top"
+        },
+        {
+          "doc" : "Middle. 목록의 중간 행이며 점 위아래에 연결선을 표시합니다.",
+          "name" : "middle"
+        },
+        {
+          "doc" : "Bottom. 목록의 마지막 행이며 점 위에 연결선을 표시합니다.",
+          "name" : "bottom"
+        }
+      ],
+      "declaration" : "public enum SDGHistoryPositionType: Equatable, Sendable",
+      "doc" : "Basic History와 Custom History에서 사용하는 타임라인의 Position입니다.",
+      "inherits" : [
+        "Equatable",
+        "Sendable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/History/Model/SDGHistoryPositionType.swift",
+        "group" : "History",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGHistoryPositionType",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
       ]
     },
     {
@@ -11025,7 +11031,7 @@
 
       ],
       "declaration" : "public struct SDGBasicHistory<Detail: View>: View",
-      "doc" : "타임라인에 헤더와 선택적인 본문을 표시하는 Basic History 한 행입니다.\n메인 텍스트, 상태, 사용자 정보, 상세 박스 순으로 배치하며 박스 내부 콘텐츠만 교체할 수 있습니다.",
+      "doc" : "타임라인에 헤더와 선택적인 본문을 표시하는 Basic History 한 행입니다.\n메인 텍스트, 상태, 사용자 정보, 상세 박스 순으로 배치하며 박스 내부 콘텐츠만 교체할 수 있습니다.\n타임라인의 연결선은 모델의 Position에 따라 표시합니다.",
       "inherits" : [
         "View"
       ],

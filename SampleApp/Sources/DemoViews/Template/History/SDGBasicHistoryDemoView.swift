@@ -10,7 +10,7 @@ import ShoplDesignGuide
 
 /// 미리보기와 바텀시트가 공유하는 샘플 설정입니다.
 final class SDGBasicHistoryDemoControls: ObservableObject {
-  let positions: [(title: String, value: SDGBasicHistoryModel.Position)] = [
+  let positions: [(title: String, value: SDGHistoryPositionType)] = [
     ("First", .first), ("Top", .top), ("Middle", .middle), ("Bottom", .bottom)
   ]
 
