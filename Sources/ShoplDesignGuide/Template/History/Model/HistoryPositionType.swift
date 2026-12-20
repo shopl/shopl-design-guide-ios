@@ -6,6 +6,7 @@
 //
 
 /// Custom History의 기존 위치입니다. 목록의 첫 행은 `first`, 단독 이력은 `solo`입니다.
+@available(*, deprecated, message: "SDGHistoryPositionType을 사용하세요. 기존 .solo는 .first, .first는 .top, .last는 .bottom에 해당합니다.")
 public enum HistoryPositionType: Equatable, Decodable, Sendable {
   case first, middle, last, solo
 

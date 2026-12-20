@@ -69,15 +69,15 @@ struct SDGCustomHistoryDemoView: View {
         }
       }
 
-      Text("단독 이력 · First → solo")
+      Text("단독 이력 · First")
         .typo(.body1_SB, .neutral700)
 
-      SDGCustomHistory(positionType: .solo, headerArea: {
+      SDGCustomHistory(position: .first, headerArea: {
         Text("Header만 있는 이력")
           .typo(.body1_SB, .neutral700)
       })
 
-      SDGCustomHistory(positionType: .solo) {
+      SDGCustomHistory(position: .first) {
         header("보고서 작성", date: "2026.09.23 13:00")
       } bodyArea: {
         Text("Header와 Body를 모두 표시하는 단독 이력입니다.")
