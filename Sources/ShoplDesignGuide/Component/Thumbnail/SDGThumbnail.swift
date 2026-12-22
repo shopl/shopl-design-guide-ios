@@ -5,13 +5,14 @@
 //  Created by dino on 12/18/26.
 //
 
+import Foundation
 import SwiftUI
 import UIKit
 
 import Kingfisher
 
 /// 첨부 영역의 사진이나 동영상 한 건을 가용 너비에 맞는 정사각형으로 표시합니다.
-/// 호출부가 이미지 선택, 삭제, 좌측 아이콘 동작과 재시도 후 상태 변경을 담당합니다.
+/// 호출부가 이미지 선택, 삭제, 좌측 아이콘 동작과 URL 이미지 실패 및 재시도에 따른 상태 변경을 담당합니다.
 public struct SDGThumbnail: View {
   /// 이 컴포넌트에 적용된 디자인 가이드 버전입니다.
   public static let version = "2.5.67"
@@ -29,6 +30,7 @@ public struct SDGThumbnail: View {
   private let onThumbnailTapped: (() -> Void)?
   private let onClear: (() -> Void)?
   private let onLeftIcTapped: (() -> Void)?
+  private let onImageLoadFailure: ((URL) -> Void)?
   private let onRetry: (() -> Void)?
 
   /// 콜백을 생략해도 모델에 지정한 아이콘은 표시합니다. Empty에는 탭 동작이 없습니다.
@@ -38,18 +40,24 @@ public struct SDGThumbnail: View {
   ///     호출부에서 사진은 이미지 뷰어, 동영상은 시스템 플레이어로 연결합니다.
   ///   - onClear: 우측 상단 24×24pt 영역을 탭하면 본문 선택과 별개로 삭제를 요청합니다.
   ///   - onLeftIcTapped: 좌측 상단 24×24pt 영역을 탭하면 본문 선택과 별개로 호출합니다.
-  ///   - onRetry: Retry에서 탭할 때만 호출합니다. 내부 다운로드 실패는 플레이스홀더로 표시합니다.
+  ///   - onImageLoadFailure: Default의 URL 이미지 로딩이 실패하면 메인 스레드에서 요청한 URL을 전달합니다.
+  ///     요청 취소 시에는 호출하지 않으며 기본값은 `nil`입니다. 실패가 늦게 도착할 수 있으므로 표시 상태를
+  ///     변경하기 전에 현재 요청을 확인합니다. 같은 URL을 다시 요청하면 호출부에서도 요청을 구분합니다.
+  ///     Default 상태에서는 실패 시 플레이스홀더를 표시합니다.
+  ///   - onRetry: Retry에서 탭할 때만 호출합니다.
   public init(
     model: Model,
     onThumbnailTapped: (() -> Void)? = nil,
     onClear: (() -> Void)? = nil,
     onLeftIcTapped: (() -> Void)? = nil,
+    onImageLoadFailure: ((URL) -> Void)? = nil,
     onRetry: (() -> Void)? = nil
   ) {
     self.model = model
     self.onThumbnailTapped = onThumbnailTapped
     self.onClear = onClear
     self.onLeftIcTapped = onLeftIcTapped
+    self.onImageLoadFailure = onImageLoadFailure
     self.onRetry = onRetry
   }
 
@@ -112,6 +120,18 @@ public struct SDGThumbnail: View {
     case .url(let url):
       KFImage(url)
         .placeholder { Color.neutral150 }
+        .onFailure { [onImageLoadFailure] error in
+          guard !error.isTaskCancelled else { return }
+          switch error {
+          case .responseError(reason: .cancelledByDelegate):
+            return
+          case .responseError(reason: .URLSessionError(let sessionError))
+            where (sessionError as? URLError)?.code == .cancelled:
+            return
+          default:
+            onImageLoadFailure?(url)
+          }
+        }
         .resizable()
     case .image(let image):
       image.resizable()
