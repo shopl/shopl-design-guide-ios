@@ -124,6 +124,8 @@ struct SDGGuideDetailView: View {
       return SDGScrollTab.version
     case "component_underline_input":
       return SDGUnderlineInput.version
+    case "component_toast":
+      return SDGToast.version
     case "component_toggle":
       return SDGToggle.version
     case "component_thumbnails":
