@@ -805,6 +805,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
   case foundationList
   case history
   case listHeader
+  case miniListPopup
   case multiCalendar
   case multiTimePicker
   case popup
@@ -821,6 +822,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .foundationList: return "template_foundation_list"
     case .history: return "template_history"
     case .listHeader: return "template_list_header"
+    case .miniListPopup: return "template_mini_list_popup"
     case .multiCalendar: return "template_multi_calendar"
     case .multiTimePicker: return "template_multi_time_picker"
     case .popup: return "template_popup"
@@ -839,6 +841,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .foundationList: return "Foundation List"
     case .history: return "History"
     case .listHeader: return "List Header"
+    case .miniListPopup: return "Mini List Popup"
     case .multiCalendar: return "MultiCalendar"
     case .multiTimePicker: return "Multi Time Picker"
     case .popup: return "Popup"
@@ -849,7 +852,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
 
   var viewID: String? {
     switch self {
-    case .history, .multiTimePicker:
+    case .history, .miniListPopup, .multiTimePicker:
       return id
     default:
       return nil
@@ -866,6 +869,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .foundationList: return ["SDGFoundationList"]
     case .history: return ["SDGHistoryHeader", "SDGCustomHistory"]
     case .listHeader: return ["SDGButtonHeader", "SDGIconHeader"]
+    case .miniListPopup: return ["SDGMiniListPopup"]
     case .multiCalendar: return ["SDGMultiCalendar"]
     case .multiTimePicker: return ["SDGMultiTimePicker"]
     case .popup: return ["SDGBottomPopup", "SDGCenterPopup", "SDGIconPopup", "SDGConfirmPopup", "SDGDeletePopup", "SDGInfoPopup", "SDGInputPopup"]

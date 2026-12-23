@@ -81,6 +81,7 @@ enum SDGImplementationManifest {
     "SDGLinearProgress",
     "SDGListHeaderLabel",
     "SDGLoginInput",
+    "SDGMiniListPopup",
     "SDGMiniProfile",
     "SDGMultiTimePicker",
     "SDGNaviFilterChip",
