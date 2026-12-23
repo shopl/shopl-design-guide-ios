@@ -1,9 +1,9 @@
 {
   "counts" : {
     "extensions" : 10,
-    "modifiers" : 24,
-    "types" : 174,
-    "views" : 83
+    "modifiers" : 25,
+    "types" : 175,
+    "views" : 84
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -892,6 +892,22 @@
       ],
       "returnType" : "some View",
       "signature" : "func systemProgress(isLoading: Binding<Bool>, color: Color? = nil) -> some View"
+    },
+    {
+      "doc" : "화면 하단에 Toast를 배치합니다.\n\n적용한 View의 하단에서 20pt 위, 좌우 28pt 여백을 두고 너비를 채워 표시합니다.\n하단 기준은 SwiftUI overlay의 기본 레이아웃(안전 영역 내부)을 따릅니다.\n\n- Parameter model: 표시할 Toast 입력값입니다. `nil`이면 표시하지 않습니다.\n\nToast는 터치를 받지 않아(`allowsHitTesting(false)`) 노출 중에도 아래 영역을 조작할 수 있습니다.\n\n표시 상태는 호출부가 소유합니다. 노출 시간·자동 사라짐·전환 효과는 이 모디파이어에서 정하지 않으며,\n호출부가 `model`을 `nil`로 바꿔야 사라집니다. 전환 효과가 필요하면 호출부에서 `withAnimation` 등으로 적용합니다.",
+      "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+      "kind" : "method",
+      "name" : "toast",
+      "owner" : "View",
+      "parameters" : [
+        {
+          "label" : "model",
+          "name" : "model",
+          "type" : "SDGToast.Model?"
+        }
+      ],
+      "returnType" : "some View",
+      "signature" : "func toast(model: SDGToast.Model?) -> some View"
     },
     {
       "file" : "Sources/ShoplDesignGuide/Component/Tooltip/View+Extension.swift",
@@ -9557,6 +9573,78 @@
     },
     {
       "cases" : [
+
+      ],
+      "declaration" : "public struct Model: Equatable",
+      "doc" : "Toast 하나를 구성하는 입력값입니다.\n\nFigma 컴포넌트 프로퍼티와 다음과 같이 대응합니다.\n- `Label` → `label`\n- `Show Icon` → `showIcon`\n- `Icon`(Instance Swap) → `icon`\n\n호출부 상태(예: TCA State)에서 바로 쓸 수 있도록 `Equatable`을 채택합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- label: 표시할 문구입니다. 말줄임 없이 전체를 표시하며, 길어지면 줄바꿈합니다.\n- showIcon: 아이콘 표시 여부입니다. 기본값은 가이드의 기본값인 `true`입니다.\n`false`이면 아이콘 영역과 Label과의 간격이 함께 사라집니다.\n- icon: Label 왼쪽에 20×20pt로 표시할 아이콘입니다. 기본값은 `ic_common_check_s`이며,\ntemplate 렌더링으로 Neutral/0 색을 입힙니다. `showIcon`이 `false`이면 사용하지 않습니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "label",
+              "name" : "label",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "showIcon",
+              "name" : "showIcon",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "Image(sdg: .icCommonCheckS)",
+              "label" : "icon",
+              "name" : "icon",
+              "type" : "Image"
+            }
+          ],
+          "signature" : "init(label: String, showIcon: Bool = true, icon: Image = Image(sdg: .icCommonCheckS))"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+        "group" : "Toast",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGToast.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "property",
+          "name" : "label",
+          "signature" : "let label: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "property",
+          "name" : "showIcon",
+          "signature" : "let showIcon: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "property",
+          "name" : "icon",
+          "signature" : "let icon: Image"
+        }
+      ]
+    },
+    {
+      "cases" : [
         {
           "name" : "primary"
         },
@@ -15830,6 +15918,50 @@
       "properties" : [
 
       ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGToast: View",
+      "doc" : "SDG - Toast\n\n화면 하단에 잠시 노출하여, 작업 결과나 안내 메시지를 짧게 알려주는 팝업 컴포넌트입니다.\n\n반투명 Background 위에 선택적인 Icon과 Label을 가로로 배치합니다.\n너비는 상위 영역을 채우고, 높이는 Label 길이에 따라 늘어납니다.\n화면 하단 배치는 `View.toast(model:)`을 사용합니다.\n노출 시간·자동 사라짐 등 동작 규칙은 가이드에 정의되지 않아 호출부에서 관리합니다.\n- [Figma](https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31027-880&m=dev)",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameter model: 문구·아이콘 표시 여부·아이콘을 담은 Toast 입력값입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            }
+          ],
+          "signature" : "init(model: Model)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+        "group" : "Toast",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGToast",
+      "nestedTypes" : [
+        "SDGToast.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.4.65"
     },
     {
       "cases" : [
