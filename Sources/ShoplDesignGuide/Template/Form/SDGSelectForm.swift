@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// 라벨과 선택 입력을 한 폼으로 구성하며, 헤더의 Refresh와 입력 안의 Clear를 각각 제어합니다.
+/// 라벨과 선택 입력을 한 폼으로 구성하며, 선택된 비필수 입력의 헤더 Refresh와 입력 안의 Clear를 각각 제어합니다.
 public struct SDGSelectForm: View {
   /// Select Form 디자인 가이드 버전입니다.
   public static let version = "2.3.46"
@@ -47,7 +47,7 @@ public struct SDGSelectForm: View {
       type: type,
       isRequiered: isRequiered,
       showLabelIc: true,
-      showRefreshButton: inputModel.state == .selected && !isRequiered,
+      showRefreshButton: true,
       inputModel: inputModel,
       onRefresh: onRefresh,
       onSelect: onSelect
@@ -61,7 +61,7 @@ public struct SDGSelectForm: View {
   ///   - type: 가이드의 Label Font Weight입니다. `.normal`은 Regular, `.empha`는 Semibold를 적용합니다.
   ///   - isRequiered: 필수 표시 여부입니다. 생략하면 필수 표시를 숨깁니다.
   ///   - showLabelIc: 가이드의 Show Label Ic입니다. `true`일 때 전달한 라벨 아이콘을 표시합니다.
-  ///   - showRefreshButton: 가이드의 Show Refresh Button입니다. 입력 상태 및 필수 표시와 독립적으로 헤더 Refresh 표시를 결정합니다.
+  ///   - showRefreshButton: 가이드의 Show Refresh Button입니다. `true`이고 입력 상태가 `.selected`이며 필수 입력이 아닐 때만 헤더 Refresh를 표시합니다.
   ///   - inputModel: 값과 상태를 포함한 선택 입력의 모델입니다. `showClearIcon`으로 입력 안의 Clear 표시를 제어합니다.
   ///   - onRefresh: 헤더 Refresh 버튼을 눌렀을 때 호출합니다.
   ///   - onClearTapped: `.selected` 상태에서 표시된 Clear 버튼을 눌렀을 때 호출합니다. 선택값과 상태는 호출부에서 갱신합니다. 생략하면 별도 Clear 동작 없이 입력 자체의 탭 동작을 따릅니다.
@@ -137,7 +137,7 @@ public struct SDGSelectForm: View {
 
         Spacer(minLength: 8)
 
-        if showRefreshButton {
+        if showRefreshButton && inputModel.state == .selected && !isRequiered {
           Button {
             onRefresh()
           } label: {
