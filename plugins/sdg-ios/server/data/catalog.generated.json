@@ -1,8 +1,8 @@
 {
   "counts" : {
-    "described" : 19,
-    "implemented" : 61,
-    "items" : 69
+    "described" : 20,
+    "implemented" : 62,
+    "items" : 70
   },
   "sections" : [
     {
@@ -787,6 +787,20 @@
             "SDGTimeSelectInput"
           ],
           "title" : "Time Select Input"
+        },
+        {
+          "id" : "component_toast",
+          "implementationNames" : [
+            "SDGToast",
+            "View.toast"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGToast",
+            "View.toast"
+          ],
+          "subDescription" : "화면 하단에 잠시 노출하여, 작업 결과나 안내 메시지를 짧게 알려주는 팝업 컴포넌트",
+          "title" : "Toast"
         },
         {
           "id" : "component_toggle",
