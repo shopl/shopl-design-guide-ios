@@ -73,6 +73,8 @@ public struct SDGToast: View {
 
       Text(sdg: model.label)
         .typo(.body1_R, .neutral0)
+        // 상위 뷰의 lineLimit을 상속하지 않고 전체 문구를 줄바꿈해 보여준다.
+        .lineLimit(nil)
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
