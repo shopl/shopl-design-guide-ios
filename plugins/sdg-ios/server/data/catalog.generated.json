@@ -1,8 +1,8 @@
 {
   "counts" : {
-    "described" : 18,
-    "implemented" : 59,
-    "items" : 67
+    "described" : 19,
+    "implemented" : 61,
+    "items" : 69
   },
   "sections" : [
     {
@@ -789,6 +789,20 @@
           "title" : "Time Select Input"
         },
         {
+          "id" : "component_toast",
+          "implementationNames" : [
+            "SDGToast",
+            "View.toast"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGToast",
+            "View.toast"
+          ],
+          "subDescription" : "화면 하단에 잠시 노출하여, 작업 결과나 안내 메시지를 짧게 알려주는 팝업 컴포넌트",
+          "title" : "Toast"
+        },
+        {
           "id" : "component_toggle",
           "implementationNames" : [
             "SDGToggle"
@@ -921,6 +935,17 @@
             "SDGIconHeader"
           ],
           "title" : "List Header"
+        },
+        {
+          "id" : "template_mini_list_popup",
+          "implementationNames" : [
+            "SDGMiniListPopup"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGMiniListPopup"
+          ],
+          "title" : "Mini List Popup"
         },
         {
           "id" : "template_multi_calendar",

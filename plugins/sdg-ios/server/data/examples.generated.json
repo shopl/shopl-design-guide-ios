@@ -1,5 +1,5 @@
 {
-  "count" : 206,
+  "count" : 213,
   "examples" : {
     "Divider" : [
       {
@@ -1013,6 +1013,33 @@
         "source" : "preview"
       }
     ],
+    "SDGToast" : [
+      {
+        "code" : "SDGToast(model: .init(label: \"저장되었습니다.\"))",
+        "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGToast(model: .init(label: \"문구가 길어지는 경우 줄바꿈하여 전체 내용을 보여주며, 토스트 팝업의 높이가 늘어납니다.\"))",
+        "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGToast(model: .init(label: \"저장되었습니다.\", showIcon: false))",
+        "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGToast(model: .init(label: Self.shortLabel))",
+        "file" : "SampleApp/Sources/DemoViews/Component/Toast/SDGToastDemoView.swift",
+        "source" : "sample-app"
+      },
+      {
+        "code" : "SDGToast(model: .init(label: Self.longLabel))",
+        "file" : "SampleApp/Sources/DemoViews/Component/Toast/SDGToastDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
     "SDGToggle" : [
       {
         "code" : "SDGToggle(size: .m, isEnabled: true, onColorType: .primary, isOn: .constant(false))",
@@ -1133,6 +1160,13 @@
         "source" : "sample-app"
       }
     ],
+    "View.miniListPopup" : [
+      {
+        "code" : ".miniListPopup(\n  isPresented: presentedSample == sample,\n  items: sample.items,\n  options: options,\n  onSelect: { id in\n    let title = sample.items.first(where: { $0.id == id })?.title ?? id\n    lastSelection = \"'\\(title)' 선택\"\n  },\n  onDismiss: {\n    if presentedSample == sample { presentedSample = nil }\n  }\n)",
+        "file" : "SampleApp/Sources/DemoViews/Template/MiniListPopup/SDGMiniListPopupDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
     "View.multiTimePicker" : [
       {
         "code" : ".multiTimePicker(\n  isPresented: state.isPresented,\n  title: state.title,\n  type: state.pickerType,\n  cancelTitle: \"Cancel\",\n  confirmTitle: \"Confirm\",\n  cancelAction: {\n    state.cancel()\n  },\n  confirmAction: {\n    state.confirm($0)\n  },\n  tapOutsideAction: {\n    state.cancel()\n  }\n)",
@@ -1145,6 +1179,13 @@
         "code" : ".systemProgress(isLoading: .constant(true))",
         "file" : "Sources/ShoplDesignGuide/Component/Progress/Modifier/systemProgress.swift",
         "source" : "preview"
+      }
+    ],
+    "View.toast" : [
+      {
+        "code" : ".toast(model: presentedToast)",
+        "file" : "SampleApp/Sources/DemoViews/Component/Toast/SDGToastDemoView.swift",
+        "source" : "sample-app"
       }
     ],
     "View.typo" : [
