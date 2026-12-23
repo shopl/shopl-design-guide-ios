@@ -885,7 +885,7 @@
         "source" : "preview"
       },
       {
-        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  iconList: [FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600)],\n  type: .empha,\n  isRequiered: true,\n  inputModel: .init(\n    selectedElements: [.init(text: \"입력했음\")],\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .selected\n  ),\n  onRefresh: { },\n  onSelect: { }\n)",
+        "code" : "SDGSelectForm(\n  title: \"타이틀\",\n  iconList: [FormIconModel(image: Image(sdg: .icCommonEdit), tintColor: .neutral600)],\n  type: .empha,\n  isRequiered: true,\n  showLabelIc: true,\n  showRefreshButton: true,\n  inputModel: .init(\n    selectedElements: [.init(text: \"입력했음\")],\n    placeholder: \"입력\",\n    inputField: .gray,\n    state: .selected,\n    showClearIcon: true\n  ),\n  onRefresh: { },\n  onClearTapped: { },\n  onSelect: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/Form/SDGSelectForm.swift",
         "source" : "preview"
       }
