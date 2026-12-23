@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 24,
-    "types" : 173,
+    "types" : 174,
     "views" : 83
   },
   "excluded" : [
@@ -6881,11 +6881,43 @@
 
       ],
       "declaration" : "public struct Item: Identifiable",
+      "doc" : "Mini List Popup의 Body 항목.",
       "inherits" : [
         "Identifiable"
       ],
       "initializers" : [
         {
+          "doc" : "가이드의 Label 상태로 항목을 만든다.\n- Parameters:\n- id: 선택 시 `onSelect`로 전달되는 식별자.\n- title: Label 문구. 최대 2줄 표시 후 말줄임 처리한다.\n- state: Label 상태. 상태에 따라 Label 컬러가 정해진다.\n- isEnabled: `false`이면 선택할 수 없다.",
+          "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "id",
+              "name" : "id",
+              "type" : "String"
+            },
+            {
+              "label" : "title",
+              "name" : "title",
+              "type" : "String"
+            },
+            {
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "isEnabled",
+              "name" : "isEnabled",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(id: String, title: String, state: State, isEnabled: Bool = true)"
+        },
+        {
+          "doc" : "Label 컬러를 직접 지정해 항목을 만든다. 기존 호출부 호환을 위해 유지한다.\n가이드의 Default / Selected / Delete에 해당하면 ``init(id:title:state:isEnabled:)``를 사용한다.\n- Parameters:\n- id: 선택 시 `onSelect`로 전달되는 식별자.\n- title: Label 문구. 최대 2줄 표시 후 말줄임 처리한다.\n- color: Label 컬러. 생략하면 `neutral700`(Default와 같은 컬러)이다.\n- isEnabled: `false`이면 선택할 수 없다.",
           "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -6928,7 +6960,7 @@
       ],
       "name" : "SDGMiniListPopup.Item",
       "nestedTypes" : [
-
+        "SDGMiniListPopup.Item.State"
       ],
       "properties" : [
         {
@@ -6954,7 +6986,55 @@
           "kind" : "property",
           "name" : "isEnabled",
           "signature" : "let isEnabled: Bool"
+        },
+        {
+          "doc" : "``init(id:title:state:isEnabled:)``로 만든 항목의 Label 상태. 컬러를 직접 지정한 항목은 `nil`이다.",
+          "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
+          "kind" : "property",
+          "name" : "state",
+          "signature" : "let state: State?"
         }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "doc" : "기본 상태. Label `neutral700`.",
+          "name" : "`default`"
+        },
+        {
+          "doc" : "현재 선택된 항목을 표시하는 상태. Label `primary300`, 접근성에서 선택된 항목으로 안내한다.",
+          "name" : "selected"
+        },
+        {
+          "doc" : "삭제처럼 주의가 필요한 동작을 표시하는 상태. Label `red300`.",
+          "name" : "delete"
+        }
+      ],
+      "declaration" : "public enum State: Equatable",
+      "doc" : "Figma `Mini List Popup Label`의 `State`(Default / Selected / Delete)에 대응하는 Label 상태.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
+        "group" : "Popup",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGMiniListPopup.Item.State",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
       ]
     },
     {
@@ -13747,7 +13827,7 @@
 
       ],
       "declaration" : "public struct SDGMiniListPopup: View",
-      "doc" : "메뉴 콘텐츠를 렌더링한다. 버튼 기준 팝업 표시에는 `miniListPopup`을 사용한다.",
+      "doc" : "SDG - Popup - Mini List Popup\n\n특정 요소(더보기 버튼 등) 가까이에 노출하여, 간단한 동작 중 하나를 선택하는 작은 리스트 형태의 팝업 템플릿이다.\n메뉴 콘텐츠를 렌더링하며, 버튼 기준 팝업 표시에는 `miniListPopup`을 사용한다.\n\n- Body는 가이드상 최대 5개(Figma `Show Body 1~5`)까지 노출하는 것을 권장한다. 개수를 강제하지는 않는다.\n- 각 Body의 Label 상태는 Figma `Mini List Popup Label`의 `State`에 대응하는 ``Item/State``로 지정한다.\n- [Figma](https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31843-1808&m=dev)",
       "inherits" : [
         "View"
       ],
@@ -13788,7 +13868,8 @@
       ],
       "properties" : [
 
-      ]
+      ],
+      "version" : "2.5.70"
     },
     {
       "cases" : [
