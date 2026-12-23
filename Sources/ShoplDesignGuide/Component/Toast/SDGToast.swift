@@ -51,9 +51,6 @@ public struct SDGToast: View {
 
   private let model: Model
 
-  /// 가이드 Background: [Special/BK-70] (#000000, Opacity 70%).
-  /// 저장소에 해당 컬러 에셋이 없어 같은 값으로 정의합니다.
-  private let specialBK70Color = Color.black.opacity(0.7)
   private let iconSize: CGFloat = 20
 
   /// - Parameter model: 문구·아이콘 표시 여부·아이콘을 담은 Toast 입력값입니다.
@@ -81,7 +78,8 @@ public struct SDGToast: View {
     .padding(.horizontal, .spacing20)
     .padding(.vertical, .spacing16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(specialBK70Color)
+    // 가이드 Background: [Special/BK-70] (#000000, Opacity 70%)
+    .background(Color.sdgBlack_70)
     .clipShape(RoundedRectangle(cornerRadius: SDGCornerRadius.radius16.rawValue))
     .accessibilityElement(children: .combine)
   }
