@@ -72,13 +72,26 @@ struct SDGFloatingButtonDemoView: View {
   }
   
   private var buttonPreview: some View {
-    VStack(spacing: 0) {
-      SDGFloatingButton(
-        icon: Image(sdg: .icAddPlus),
-        iconTintColor: .neutral0,
-        isDisabled: state.isPreviewDisabled,
-        action: { }
-      )
+    HStack(spacing: 24) {
+      VStack(spacing: 12) {
+        Text(sdg: "Default colors")
+          .typo(.body3_SB, .neutral700)
+        SDGFloatingButton(
+          icon: Image(sdg: .icAddPlus),
+          isDisabled: state.isPreviewDisabled,
+          action: { }
+        )
+      }
+      VStack(spacing: 12) {
+        Text(sdg: "Custom colors")
+          .typo(.body3_SB, .neutral700)
+        SDGFloatingButton(
+          icon: Image(sdg: .icNaviClose),
+          colors: .init(background: .neutral0, disabledBackground: .neutral200, iconTint: .neutral700),
+          isDisabled: state.isPreviewDisabled,
+          action: { }
+        )
+      }
     }
     .padding(.horizontal, 16)
     .padding(.vertical, 40)
