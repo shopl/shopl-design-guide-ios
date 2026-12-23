@@ -894,7 +894,7 @@
       "signature" : "func systemProgress(isLoading: Binding<Bool>, color: Color? = nil) -> some View"
     },
     {
-      "doc" : "화면 하단에 Toast를 배치합니다.\n\n적용한 View의 하단에서 20pt 위, 좌우 28pt 여백을 두고 너비를 채워 표시합니다.\n하단 기준은 SwiftUI overlay의 기본 레이아웃(안전 영역 내부)을 따릅니다.\n\n- Parameter model: 표시할 Toast 입력값입니다. `nil`이면 표시하지 않습니다.\n\n표시 상태는 호출부가 소유합니다. 노출 시간·자동 사라짐·전환 효과는 이 모디파이어에서 정하지 않으며,\n호출부가 `model`을 `nil`로 바꿔야 사라집니다. 전환 효과가 필요하면 호출부에서 `withAnimation` 등으로 적용합니다.",
+      "doc" : "화면 하단에 Toast를 배치합니다.\n\n적용한 View의 하단에서 20pt 위, 좌우 28pt 여백을 두고 너비를 채워 표시합니다.\n하단 기준은 SwiftUI overlay의 기본 레이아웃(안전 영역 내부)을 따릅니다.\n\n- Parameter model: 표시할 Toast 입력값입니다. `nil`이면 표시하지 않습니다.\n\nToast는 터치를 받지 않아(`allowsHitTesting(false)`) 노출 중에도 아래 영역을 조작할 수 있습니다.\n\n표시 상태는 호출부가 소유합니다. 노출 시간·자동 사라짐·전환 효과는 이 모디파이어에서 정하지 않으며,\n호출부가 `model`을 `nil`로 바꿔야 사라집니다. 전환 효과가 필요하면 호출부에서 `withAnimation` 등으로 적용합니다.",
       "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
       "kind" : "method",
       "name" : "toast",
@@ -9575,10 +9575,10 @@
       "cases" : [
 
       ],
-      "declaration" : "public struct Model",
-      "doc" : "Toast 하나를 구성하는 입력값입니다.\n\nFigma 컴포넌트 프로퍼티와 다음과 같이 대응합니다.\n- `Label` → `label`\n- `Show Icon` → `showIcon`\n- `Icon`(Instance Swap) → `icon`",
+      "declaration" : "public struct Model: Equatable",
+      "doc" : "Toast 하나를 구성하는 입력값입니다.\n\nFigma 컴포넌트 프로퍼티와 다음과 같이 대응합니다.\n- `Label` → `label`\n- `Show Icon` → `showIcon`\n- `Icon`(Instance Swap) → `icon`\n\n호출부 상태(예: TCA State)에서 바로 쓸 수 있도록 `Equatable`을 채택합니다.",
       "inherits" : [
-
+        "Equatable"
       ],
       "initializers" : [
         {

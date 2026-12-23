@@ -27,7 +27,9 @@ public struct SDGToast: View {
   /// - `Label` → `label`
   /// - `Show Icon` → `showIcon`
   /// - `Icon`(Instance Swap) → `icon`
-  public struct Model {
+  ///
+  /// 호출부 상태(예: TCA State)에서 바로 쓸 수 있도록 `Equatable`을 채택합니다.
+  public struct Model: Equatable {
     public let label: String
     public let showIcon: Bool
     public let icon: Image
@@ -93,6 +95,8 @@ extension View {
   ///
   /// - Parameter model: 표시할 Toast 입력값입니다. `nil`이면 표시하지 않습니다.
   ///
+  /// Toast는 터치를 받지 않아(`allowsHitTesting(false)`) 노출 중에도 아래 영역을 조작할 수 있습니다.
+  ///
   /// 표시 상태는 호출부가 소유합니다. 노출 시간·자동 사라짐·전환 효과는 이 모디파이어에서 정하지 않으며,
   /// 호출부가 `model`을 `nil`로 바꿔야 사라집니다. 전환 효과가 필요하면 호출부에서 `withAnimation` 등으로 적용합니다.
   public func toast(model: SDGToast.Model?) -> some View {
@@ -101,9 +105,14 @@ extension View {
         SDGToast(model: model)
           .padding(.horizontal, .spacing28)
           .padding(.bottom, .spacing20)
-          // 노출되면 VoiceOver가 문구를 읽도록 알린다.
+          // 안내 전용이므로 노출 중에도 아래 버튼 등 다른 영역의 터치를 막지 않는다.
+          .allowsHitTesting(false)
+          // 노출되거나 노출 중 문구가 바뀌면 VoiceOver가 문구를 읽도록 알린다.
           .onAppear {
             UIAccessibility.post(notification: .announcement, argument: model.label)
+          }
+          .onChange(of: model.label) { label in
+            UIAccessibility.post(notification: .announcement, argument: label)
           }
       }
     }
