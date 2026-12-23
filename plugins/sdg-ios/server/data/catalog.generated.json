@@ -1,8 +1,8 @@
 {
   "counts" : {
     "described" : 19,
-    "implemented" : 60,
-    "items" : 68
+    "implemented" : 61,
+    "items" : 69
   },
   "sections" : [
     {
@@ -950,6 +950,17 @@
             "SDGIconHeader"
           ],
           "title" : "List Header"
+        },
+        {
+          "id" : "template_mini_list_popup",
+          "implementationNames" : [
+            "SDGMiniListPopup"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGMiniListPopup"
+          ],
+          "title" : "Mini List Popup"
         },
         {
           "id" : "template_multi_calendar",

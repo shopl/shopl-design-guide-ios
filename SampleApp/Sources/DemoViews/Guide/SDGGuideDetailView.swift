@@ -134,6 +134,8 @@ struct SDGGuideDetailView: View {
       return SDGBasicHistory<EmptyView>.version
     case SDGHistoryCatalog.custom.id:
       return SDGCustomHistory<EmptyView, EmptyView>.version
+    case "template_mini_list_popup":
+      return SDGMiniListPopup.version
     case "template_multi_time_picker":
       return SDGMultiTimePicker.version
     default:

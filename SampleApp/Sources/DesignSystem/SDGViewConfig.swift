@@ -43,6 +43,7 @@ struct SDGViewConfig {
       SDGBasicHistoryDemoView(controls: historyControls)
     }
     registry.register(id: SDGHistoryCatalog.custom.id) { SDGCustomHistoryDemoView() }
+    registry.register(id: "template_mini_list_popup") { SDGMiniListPopupDemoView() }
     
     let bottomSheetControlRegistry = SDGBottomSheetControlRegistry.shared
     bottomSheetControlRegistry.register(id: SDGHistoryCatalog.basic.id) {
