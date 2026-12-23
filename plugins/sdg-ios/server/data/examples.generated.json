@@ -1,5 +1,5 @@
 {
-  "count" : 212,
+  "count" : 215,
   "examples" : {
     "Divider" : [
       {
@@ -948,6 +948,23 @@
         "code" : "SDGTextNavi(\n  model: .init(\n    showLabel: showLabel,\n    label: title,\n    showActionIc: showsIcon,\n    actionLabel: actionText,\n    actionIc: Image(sdg: .icCommonCompany),\n    labelColor: darkBackground ? .neutral0 : .neutral900,\n    actionColor: foregroundColor,\n    backColor: foregroundColor,\n    backgroundColor: backgroundColor\n  ),\n  onBack: { lastEvent = \"뒤로가기\" },\n  onAction: { lastEvent = \"우측 액션\" }\n)",
         "file" : "SampleApp/Sources/DemoViews/Component/Navigation/SDGTextNaviDemoView.swift",
         "source" : "sample-app"
+      }
+    ],
+    "SDGThumbnail" : [
+      {
+        "code" : "SDGThumbnail(\n  model: .init(\n    state: .default(.image(Image(sdg: .avatarEmptyDot))),\n    showClearIc: true,\n    showLeftIc: false,\n    showPlayIc: false\n  )\n)",
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnail.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGThumbnail(\n  model: .init(\n    state: .default(.image(Image(sdg: .avatarEmptyDot))),\n    showClearIc: true,\n    showLeftIc: true,\n    showPlayIc: true,\n    leftIc: .init(icon: .icCommonMore, iconColor: .neutral0, backgroundColor: .neutral700)\n  )\n)",
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnail.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGThumbnail(\n  model: .init(state: .retry, showClearIc: false, showLeftIc: false, showPlayIc: false)\n)",
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnail.swift",
+        "source" : "preview"
       }
     ],
     "SDGThumbnails" : [

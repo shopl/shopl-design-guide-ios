@@ -12,7 +12,10 @@ import UIKit
 
 import Kingfisher
 
+/// 사진이나 동영상을 4열로 배치하고 행 제한과 남은 개수를 표시하는 기존 그리드입니다.
+@available(*, deprecated, message: "기존 썸네일 그리드는 사용이 중단되었습니다. 조회용은 Single Thumbnails, 첨부·편집용은 Multi Thumbnails 가이드를 참고하세요.")
 public struct SDGThumbnails: View {
+  /// 이 그리드에 적용된 컴포넌트 디자인 버전입니다.
   public static let version: String = "2.3.43"
 
   public typealias ThumbnailType = SDGThumbnailElement.ThumbnailType
@@ -205,7 +208,12 @@ public struct SDGThumbnails: View {
   }
 }
 
+/// 기존 Thumbnails 그리드에서 사진이나 동영상 한 건을 표시하는 셀입니다.
+@available(*, deprecated, message: "개별 첨부 썸네일은 SDGThumbnail을 사용하세요.")
 public struct SDGThumbnailElement: View {
+  /// 이 셀이 속한 Thumbnails 컴포넌트의 디자인 버전입니다.
+  public static let version = SDGThumbnails.version
+
   public enum ThumbnailType: Equatable {
     case photo
     case video
