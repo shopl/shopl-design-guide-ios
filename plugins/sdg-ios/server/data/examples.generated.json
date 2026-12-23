@@ -1,5 +1,5 @@
 {
-  "count" : 205,
+  "count" : 206,
   "examples" : {
     "Divider" : [
       {
@@ -1125,6 +1125,13 @@
       {
         "code" : ".listPopup(\n  isPresented: state.isListPopupPresented,\n  list: state.listPopupItems,\n  selectAction: { id in\n    state.selectOption(id: id)\n  },\n  tapOutsideAction: {\n    state.hideListPopup()\n  }\n)",
         "file" : "SampleApp/Sources/DemoViews/Component/Dropdown/SDGDropdownDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
+    "View.miniListPopup" : [
+      {
+        "code" : ".miniListPopup(\n  isPresented: presentedSample == sample,\n  items: sample.items,\n  options: options,\n  onSelect: { id in\n    let title = sample.items.first(where: { $0.id == id })?.title ?? id\n    lastSelection = \"'\\(title)' 선택\"\n  },\n  onDismiss: {\n    if presentedSample == sample { presentedSample = nil }\n  }\n)",
+        "file" : "SampleApp/Sources/DemoViews/Template/MiniListPopup/SDGMiniListPopupDemoView.swift",
         "source" : "sample-app"
       }
     ],
