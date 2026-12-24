@@ -1,7 +1,7 @@
 {
   "counts" : {
-    "described" : 19,
-    "implemented" : 61,
+    "described" : 20,
+    "implemented" : 62,
     "items" : 69
   },
   "sections" : [
@@ -311,12 +311,15 @@
             {
               "id" : "component_body_filter_chip",
               "implementationNames" : [
-                "SDGBodyFilterChip"
+                "SDGBodyFilterChip",
+                "SDGBodyFilterChipElement"
               ],
-              "implemented" : false,
+              "implemented" : true,
               "implementedSymbols" : [
-
+                "SDGBodyFilterChip",
+                "SDGBodyFilterChipElement"
               ],
+              "subDescription" : "콘텐츠 영역 안에 배치하여 조건에 맞는 결과를 볼 수 있도록 필터 조건을 Chip 형태로 보여주는 컴포넌트",
               "title" : "Body Filter Chip"
             },
             {
@@ -334,10 +337,13 @@
           "id" : "component_filter_chip",
           "implementationNames" : [
             "SDGBodyFilterChip",
+            "SDGBodyFilterChipElement",
             "SDGNaviFilterChip"
           ],
           "implemented" : true,
           "implementedSymbols" : [
+            "SDGBodyFilterChip",
+            "SDGBodyFilterChipElement",
             "SDGNaviFilterChip"
           ],
           "title" : "Filter Chip"

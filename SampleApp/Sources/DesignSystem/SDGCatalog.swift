@@ -561,13 +561,22 @@ enum SDGFilterChipCatalog: CaseIterable, SDGCatalogItemRepresentable {
     }
   }
   
+  var catalogSubDescription: String? {
+    switch self {
+    case .body:
+      return "콘텐츠 영역 안에 배치하여 조건에 맞는 결과를 볼 수 있도록 필터 조건을 Chip 형태로 보여주는 컴포넌트"
+    case .navi:
+      return nil
+    }
+  }
+
   var viewID: String? {
     id
   }
   
   var implementationNames: [String] {
     switch self {
-    case .body: return ["SDGBodyFilterChip"]
+    case .body: return ["SDGBodyFilterChip", "SDGBodyFilterChipElement"]
     case .navi: return ["SDGNaviFilterChip"]
     }
   }

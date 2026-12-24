@@ -96,6 +96,8 @@ struct SDGGuideDetailView: View {
       return SDGAvatar.version
     case "component_attachment_element":
       return SDGAttachmentElement.version
+    case "component_body_filter_chip":
+      return SDGBodyFilterChip.version
     case "component_bottom_button":
       return SDGBottomButton.version
     case "component_box_button":

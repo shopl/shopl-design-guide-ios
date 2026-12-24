@@ -1,5 +1,5 @@
 {
-  "count" : 212,
+  "count" : 217,
   "examples" : {
     "Divider" : [
       {
@@ -87,6 +87,35 @@
         "code" : "SDGBasicNavi(\n  naviType: .pop(\n    tintColor: .neutral700,\n    onDismiss: {\n      dismiss()\n    }\n  ),\n  title: nil,\n  backgroundColor: .neutral0,\n  buttons: [\n    TopNaviButtonOption(\n      image: Image(sdg: .icNaviDrawer),\n      tintColor: .neutral700,\n      touchUpInside: onMenuTap\n    )\n  ]\n)",
         "file" : "SampleApp/Sources/DemoViews/Guide/SDGGuideDetailView.swift",
         "source" : "sample-app"
+      }
+    ],
+    "SDGBodyFilterChip" : [
+      {
+        "code" : "SDGBodyFilterChip(\n  model: .init(filters: [\n    .init(id: \"a\", label: \"필터유형A\"),\n    .init(id: \"b\", label: \"필터유형B\"),\n    .init(id: \"c\", label: \"필터유형C\")\n  ]),\n  onTap: { _ in }\n)",
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGBodyFilterChip(\n  model: .init(\n    filters: [\n      .init(id: \"a\", label: \"필터유형A\", state: .selected),\n      .init(id: \"b\", label: \"필터유형B\", count: \"+3\", showCount: true, state: .selected),\n      .init(id: \"c\", label: \"필터명 최대 길이를 넘는 긴 텍스트 예시\")\n    ],\n    showRefresh: true\n  ),\n  onRefresh: { },\n  onTap: { _ in }\n)",
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGBodyFilterChip(\n  model: model,\n  onRefresh: {\n    state = .default\n    showRefresh = false\n    showCount = false\n    lastEvent = \"Refresh\"\n  },\n  onTap: { id in\n    lastEvent = \"Filter: \\(id)\"\n  }\n)",
+        "file" : "SampleApp/Sources/DemoViews/Component/FilterChip/SDGBodyFilterChipDemoView.swift",
+        "source" : "sample-app"
+      }
+    ],
+    "SDGBodyFilterChipElement" : [
+      {
+        "code" : "SDGBodyFilterChipElement(model: .init(id: \"a\"), onTap: { })",
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+        "source" : "preview"
+      },
+      {
+        "code" : "SDGBodyFilterChipElement(\n  model: .init(id: \"b\", showCount: true, state: .selected),\n  onTap: { }\n)",
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+        "source" : "preview"
       }
     ],
     "SDGBottomButton" : [

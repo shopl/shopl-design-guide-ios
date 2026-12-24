@@ -2,8 +2,8 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 25,
-    "types" : 175,
-    "views" : 84
+    "types" : 178,
+    "views" : 86
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -2998,6 +2998,198 @@
 
       ],
       "name" : "SDGAvatar.Size",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model: Equatable",
+      "doc" : "Body Filter Chip의 필터 구성과 Show Refresh 설정입니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- filters: 표시할 순서대로 구성한 필터입니다. 각 필터의 id는 고유해야 합니다.\n- showRefresh: Figma의 Show Refresh입니다. 적용된 필터가 있을 때 true로 지정하며, 기본값은 false입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "filters",
+              "name" : "filters",
+              "type" : "[SDGBodyFilterChipElement.Model]"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "showRefresh",
+              "name" : "showRefresh",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(filters: [SDGBodyFilterChipElement.Model], showRefresh: Bool = false)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+        "group" : "FilterChip",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGBodyFilterChip.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+          "kind" : "property",
+          "name" : "filters",
+          "signature" : "let filters: [SDGBodyFilterChipElement.Model]"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+          "kind" : "property",
+          "name" : "showRefresh",
+          "signature" : "let showRefresh: Bool"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model: Identifiable, Equatable",
+      "doc" : "개별 필터의 식별자와 Label, Count, Show Count, State 설정입니다.",
+      "inherits" : [
+        "Identifiable",
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- id: Body Filter Chip 안에서 고유한 필터 식별자입니다.\n- label: Figma의 Label입니다. 최대 16자를 표시하고 초과하는 경우 말줄임표(...)를 붙입니다.\n- count: Figma의 Count입니다. 다중 선택에서 표시할 \"+n\" 형식의 텍스트를 전달합니다.\n- showCount: Figma의 Show Count입니다. 상태와 독립적으로 Count 노출 여부를 제어하며, 기본값은 false입니다.\n- state: Figma의 State입니다. 기본값은 .default입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "id",
+              "name" : "id",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "\"필터명\"",
+              "label" : "label",
+              "name" : "label",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "\"+3\"",
+              "label" : "count",
+              "name" : "count",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "false",
+              "label" : "showCount",
+              "name" : "showCount",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : ".default",
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            }
+          ],
+          "signature" : "init(id: String, label: String = \"필터명\", count: String = \"+3\", showCount: Bool = false, state: State = .default)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+        "group" : "FilterChip",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGBodyFilterChipElement.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+          "kind" : "property",
+          "name" : "id",
+          "signature" : "let id: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+          "kind" : "property",
+          "name" : "label",
+          "signature" : "let label: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+          "kind" : "property",
+          "name" : "count",
+          "signature" : "let count: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+          "kind" : "property",
+          "name" : "showCount",
+          "signature" : "let showCount: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+          "kind" : "property",
+          "name" : "state",
+          "signature" : "let state: State"
+        }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "name" : "`default`"
+        },
+        {
+          "name" : "selected"
+        }
+      ],
+      "declaration" : "public enum State: Hashable",
+      "doc" : "Figma의 State 프로퍼티이며, 기본 상태와 선택 상태를 표시합니다.",
+      "inherits" : [
+        "Hashable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+        "group" : "FilterChip",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGBodyFilterChipElement.State",
       "nestedTypes" : [
 
       ],
@@ -10846,6 +11038,111 @@
       "properties" : [
 
       ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGBodyFilterChip: View",
+      "doc" : "콘텐츠 영역에서 선택 가능한 필터 조건을 가로 스크롤 Chip으로 표시합니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- model: 표시할 필터와 초기화 버튼 노출 여부입니다. 필터 선택 상태와 노출 여부는 호출부가 관리합니다.\n- onRefresh: 초기화 버튼을 눌렀을 때 호출합니다. 생략하면 버튼을 눌러도 이벤트가 발생하지 않습니다.\n- onTap: 필터를 눌렀을 때 해당 필터의 id를 전달합니다.\n\n좌우 여백은 호출부에서 설정합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onRefresh",
+              "name" : "onRefresh",
+              "type" : "(() -> Void)?"
+            },
+            {
+              "label" : "onTap",
+              "name" : "onTap",
+              "type" : "@escaping (String) -> Void"
+            }
+          ],
+          "signature" : "init(model: Model, onRefresh: (() -> Void)? = nil, onTap: @escaping (String) -> Void)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
+        "group" : "FilterChip",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGBodyFilterChip",
+      "nestedTypes" : [
+        "SDGBodyFilterChip.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.4.64"
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGBodyFilterChipElement: View",
+      "doc" : "Body Filter Chip을 구성하는 개별 필터 Chip입니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- model: 표시할 필터와 디자인 설정입니다. 선택 상태는 호출부가 관리합니다.\n- onTap: 필터를 누를 때 호출합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "label" : "onTap",
+              "name" : "onTap",
+              "type" : "@escaping () -> Void"
+            }
+          ],
+          "signature" : "init(model: Model, onTap: @escaping () -> Void)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
+        "group" : "FilterChip",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGBodyFilterChipElement",
+      "nestedTypes" : [
+        "SDGBodyFilterChipElement.State",
+        "SDGBodyFilterChipElement.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.4.64"
     },
     {
       "cases" : [
