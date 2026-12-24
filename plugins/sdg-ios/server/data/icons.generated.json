@@ -1,7 +1,7 @@
 {
-  "count" : 201,
+  "count" : 202,
   "countsByKind" : {
-    "icon" : 163,
+    "icon" : 164,
     "image" : 38
   },
   "icons" : [
@@ -1467,6 +1467,20 @@
       "name" : "icHide",
       "renderingMode" : "template",
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_hide.imageset"
+    },
+    {
+      "assetName" : "ic_home_asset",
+      "formats" : [
+        "svg"
+      ],
+      "keywords" : [
+        "home",
+        "asset"
+      ],
+      "kind" : "icon",
+      "name" : "icHomeAsset",
+      "renderingMode" : "template",
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Images.xcassets/ic_home_asset.imageset"
     },
     {
       "assetName" : "ic_home_incentive",
