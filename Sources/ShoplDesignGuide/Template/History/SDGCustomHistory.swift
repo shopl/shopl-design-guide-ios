@@ -8,15 +8,25 @@
 
 import SwiftUI
 
+/// 이력 행의 타임라인 옆에 호출부가 구성한 헤더와 선택적 본문을 표시합니다.
+/// 타임라인의 Position을 지정하거나 목록의 인덱스와 항목 수로 결정할 수 있습니다.
 public struct SDGCustomHistory<Header: View, Content: View>: View {
+  /// 이 템플릿에 적용된 디자인 가이드 버전입니다.
   public static var version: String { "2.3.46" }
 
-  private let positionType: HistoryPositionType
+  private let position: SDGHistoryPositionType
   private let dotColor: SDG.Color
   private let headerArea: Header
   private let bodyArea: Content
   private let hasBody: Bool
 
+  /// 헤더와 본문이 있는 이력을 생성하고 목록의 인덱스에서 Position을 계산합니다.
+  /// - Parameters:
+  ///   - index: 0부터 시작하는 목록 인덱스입니다. 범위를 벗어나면 단독 이력으로 표시합니다.
+  ///   - totalCount: 목록의 항목 수입니다. 1 이하이면 단독 이력으로 표시합니다.
+  ///   - dotColor: 타임라인 점의 색상입니다. 기본값은 Neutral/300입니다.
+  ///   - headerArea: 항상 표시할 헤더입니다.
+  ///   - bodyArea: 헤더 아래에 표시할 본문입니다.
   public init(
     index: Int,
     totalCount: Int,
@@ -25,13 +35,19 @@ public struct SDGCustomHistory<Header: View, Content: View>: View {
     @ViewBuilder bodyArea: () -> Content
   ) {
     self.init(
-      positionType: Self.position(index: index, totalCount: totalCount),
+      position: Self.position(index: index, totalCount: totalCount),
       dotColor: dotColor,
       headerArea: headerArea,
       bodyArea: bodyArea
     )
   }
 
+  /// 헤더만 있는 이력을 생성하고 목록의 인덱스에서 Position을 계산합니다.
+  /// - Parameters:
+  ///   - index: 0부터 시작하는 목록 인덱스입니다. 범위를 벗어나면 단독 이력으로 표시합니다.
+  ///   - totalCount: 목록의 항목 수입니다. 1 이하이면 단독 이력으로 표시합니다.
+  ///   - dotColor: 타임라인 점의 색상입니다. 기본값은 Neutral/300입니다.
+  ///   - headerArea: 항상 표시할 헤더입니다.
   public init(
     index: Int,
     totalCount: Int,
@@ -39,45 +55,76 @@ public struct SDGCustomHistory<Header: View, Content: View>: View {
     @ViewBuilder headerArea: () -> Header
   ) where Content == EmptyView {
     self.init(
-      positionType: Self.position(index: index, totalCount: totalCount),
+      position: Self.position(index: index, totalCount: totalCount),
       dotColor: dotColor,
       headerArea: headerArea
     )
   }
 
-  private static func position(index: Int, totalCount: Int) -> HistoryPositionType {
-    guard totalCount > 0, index >= 0, index < totalCount else {
-      return .solo
+  private static func position(index: Int, totalCount: Int) -> SDGHistoryPositionType {
+    guard totalCount > 1, index >= 0, index < totalCount else {
+      return .first
     }
-    if totalCount == 1 { return .solo }
-    if index == 0 { return .first }
-    if index == totalCount - 1 { return .last }
+    if index == 0 { return .top }
+    if index == totalCount - 1 { return .bottom }
     return .middle
   }
 
+  /// Position을 직접 지정하고 헤더와 본문을 표시합니다.
+  /// - Parameters:
+  ///   - position: History Timeline의 Position입니다. First는 단독 이력, Top은 목록의 첫 행입니다.
+  ///   - dotColor: 타임라인 점의 색상입니다. 기본값은 Neutral/300입니다.
+  ///   - headerArea: 항상 표시할 헤더입니다.
+  ///   - bodyArea: 헤더 아래에 표시할 본문입니다.
   public init(
-    positionType: HistoryPositionType,
+    position: SDGHistoryPositionType,
     dotColor: SDG.Color = .neutral300,
     @ViewBuilder headerArea: () -> Header,
     @ViewBuilder bodyArea: () -> Content
   ) {
-    self.positionType = positionType
+    self.position = position
     self.dotColor = dotColor
     self.headerArea = headerArea()
     self.bodyArea = bodyArea()
     self.hasBody = true
   }
 
+  /// Position을 직접 지정하고 헤더만 표시합니다.
+  /// - Parameters:
+  ///   - position: History Timeline의 Position입니다. First는 단독 이력, Top은 목록의 첫 행입니다.
+  ///   - dotColor: 타임라인 점의 색상입니다. 기본값은 Neutral/300입니다.
+  ///   - headerArea: 항상 표시할 헤더입니다.
+  public init(
+    position: SDGHistoryPositionType,
+    dotColor: SDG.Color = .neutral300,
+    @ViewBuilder headerArea: () -> Header
+  ) where Content == EmptyView {
+    self.position = position
+    self.dotColor = dotColor
+    self.headerArea = headerArea()
+    self.bodyArea = EmptyView()
+    self.hasBody = false
+  }
+
+  /// 기존 위치의 연결선대로 헤더와 본문을 표시합니다.
+  @available(*, deprecated, message: "position:을 사용하세요. 기존 .solo는 .first, .first는 .top, .last는 .bottom에 해당합니다.")
+  public init(
+    positionType: HistoryPositionType,
+    dotColor: SDG.Color = .neutral300,
+    @ViewBuilder headerArea: () -> Header,
+    @ViewBuilder bodyArea: () -> Content
+  ) {
+    self.init(position: positionType.position, dotColor: dotColor, headerArea: headerArea, bodyArea: bodyArea)
+  }
+
+  /// 기존 위치의 연결선대로 헤더만 표시합니다.
+  @available(*, deprecated, message: "position:을 사용하세요. 기존 .solo는 .first, .first는 .top, .last는 .bottom에 해당합니다.")
   public init(
     positionType: HistoryPositionType,
     dotColor: SDG.Color = .neutral300,
     @ViewBuilder headerArea: () -> Header
   ) where Content == EmptyView {
-    self.positionType = positionType
-    self.dotColor = dotColor
-    self.headerArea = headerArea()
-    self.bodyArea = EmptyView()
-    self.hasBody = false
+    self.init(position: positionType.position, dotColor: dotColor, headerArea: headerArea)
   }
 
   public var body: some View {
@@ -94,43 +141,18 @@ public struct SDGCustomHistory<Header: View, Content: View>: View {
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(.leading, .spacing32)
     .overlay(alignment: .topLeading) {
-      SDGCustomHistoryTimeline(positionType: positionType, dotColor: dotColor)
-        .frame(width: 16)
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
-    }
-  }
-}
-
-private struct SDGCustomHistoryTimeline: View {
-  let positionType: HistoryPositionType
-  let dotColor: SDG.Color
-
-  var body: some View {
-    VStack(spacing: .spacing4) {
-      Rectangle()
-        .fill(positionType.firstFooterColor)
-        .frame(width: 1, height: 20)
-
-      Circle()
-        .fill(dotColor.color)
-        .frame(width: 8, height: 8)
-
-      Rectangle()
-        .fill(positionType.secondFooterColor)
-        .frame(width: 1)
-        .frame(maxHeight: .infinity)
+      SDGHistoryTimeline(position: position, dotColor: dotColor)
     }
   }
 }
 
 #Preview("결재선 · 승인 / 반려 / 협조") {
+  let positions: [SDGHistoryPositionType] = [.top, .middle, .bottom]
   ScrollView {
     VStack(spacing: 0) {
-      ForEach(0..<3, id: \.self) { index in
+      ForEach(positions.indices, id: \.self) { index in
         SDGCustomHistory(
-          index: index,
-          totalCount: 3,
+          position: positions[index],
           dotColor: index == 2 ? .neutral700 : .neutral300
         ) {
           VStack(alignment: .leading, spacing: 4) {

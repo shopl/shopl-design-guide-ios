@@ -1,8 +1,8 @@
 {
   "counts" : {
-    "described" : 20,
-    "implemented" : 64,
-    "items" : 72
+    "described" : 21,
+    "implemented" : 65,
+    "items" : 73
   },
   "sections" : [
     {
@@ -947,13 +947,42 @@
           "title" : "Rich Text View"
         },
         {
+          "children" : [
+            {
+              "id" : "template_basic_history",
+              "implementationNames" : [
+                "SDGBasicHistory",
+                "SDGHistoryHeader"
+              ],
+              "implemented" : true,
+              "implementedSymbols" : [
+                "SDGBasicHistory",
+                "SDGHistoryHeader"
+              ],
+              "subDescription" : "생성/수정/삭제 등의 이력을 타임라인 형태로 나열하는 템플릿",
+              "title" : "Basic History"
+            },
+            {
+              "id" : "template_custom_history",
+              "implementationNames" : [
+                "SDGCustomHistory"
+              ],
+              "implemented" : true,
+              "implementedSymbols" : [
+                "SDGCustomHistory"
+              ],
+              "title" : "Custom History"
+            }
+          ],
           "id" : "template_history",
           "implementationNames" : [
+            "SDGBasicHistory",
             "SDGHistoryHeader",
             "SDGCustomHistory"
           ],
           "implemented" : true,
           "implementedSymbols" : [
+            "SDGBasicHistory",
             "SDGHistoryHeader",
             "SDGCustomHistory"
           ],

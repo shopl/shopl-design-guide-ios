@@ -867,7 +867,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
 
   var viewID: String? {
     switch self {
-    case .history, .miniListPopup, .multiTimePicker, .richTextInput, .richTextToolbar:
+    case .miniListPopup, .multiTimePicker, .richTextInput, .richTextToolbar:
       return id
     case .richTextView: return id
     default:
@@ -885,7 +885,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .form: return ["SDGFixedTextForm", "SDGDropdownForm", "SDGSelectForm", "SDGSimpleTextForm", "SDGTimeSelectForm"]
     case .foundationList: return ["SDGFoundationList"]
     case .richTextView: return ["SDGRichTextView"]
-    case .history: return ["SDGHistoryHeader", "SDGCustomHistory"]
+    case .history: return SDGHistoryCatalog.allCases.flatMap(\.implementationNames)
     case .listHeader: return ["SDGButtonHeader", "SDGIconHeader"]
     case .miniListPopup: return ["SDGMiniListPopup"]
     case .multiCalendar: return ["SDGMultiCalendar"]
@@ -898,15 +898,54 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
   }
 
   var children: [SDGCatalogItem] {
-    guard self == .form else { return [] }
-    return [
-      SDGCatalogItem(
-        id: "template_dropdown_form",
-        title: "Dropdown Form",
-        subDescription: "Label과 함께 Dropdown 컴포넌트를 조합하여 단순 리스트 항목을 선택하는 템플릿",
-        viewID: "template_dropdown_form",
-        implementationNames: ["SDGDropdownForm"]
-      )
-    ]
+    switch self {
+    case .form:
+      return [
+        SDGCatalogItem(
+          id: "template_dropdown_form",
+          title: "Dropdown Form",
+          subDescription: "Label과 함께 Dropdown 컴포넌트를 조합하여 단순 리스트 항목을 선택하는 템플릿",
+          viewID: "template_dropdown_form",
+          implementationNames: ["SDGDropdownForm"]
+        )
+      ]
+    case .history: return SDGHistoryCatalog.catalogItems
+    default: return []
+    }
+  }
+}
+
+enum SDGHistoryCatalog: CaseIterable, SDGCatalogItemRepresentable {
+  case basic
+  case custom
+
+  var id: String {
+    switch self {
+    case .basic: return "template_basic_history"
+    case .custom: return "template_custom_history"
+    }
+  }
+
+  var title: String {
+    switch self {
+    case .basic: return "Basic History"
+    case .custom: return "Custom History"
+    }
+  }
+
+  var catalogSubDescription: String? {
+    switch self {
+    case .basic: return "생성/수정/삭제 등의 이력을 타임라인 형태로 나열하는 템플릿"
+    case .custom: return nil
+    }
+  }
+
+  var viewID: String? { id }
+
+  var implementationNames: [String] {
+    switch self {
+    case .basic: return ["SDGBasicHistory", "SDGHistoryHeader"]
+    case .custom: return ["SDGCustomHistory"]
+    }
   }
 }

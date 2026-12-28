@@ -141,6 +141,10 @@ struct SDGGuideDetailView: View {
       return SDGTextNavi.version
     case "template_dropdown_form":
       return SDGDropdownForm.version
+    case SDGHistoryCatalog.basic.id:
+      return SDGBasicHistory<EmptyView>.version
+    case SDGHistoryCatalog.custom.id:
+      return SDGCustomHistory<EmptyView, EmptyView>.version
     case "template_mini_list_popup":
       return SDGMiniListPopup.version
     case "template_multi_time_picker":
