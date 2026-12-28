@@ -261,6 +261,7 @@ enum SDGComponentCatalog: CaseIterable, SDGCatalogItemRepresentable {
   case thumbnails
   case timePicker
   case timeSelectInput
+  case toast
   case toggle
   case tooltip
   
@@ -291,6 +292,7 @@ enum SDGComponentCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .thumbnails: return "component_thumbnails"
     case .timePicker: return "component_time_picker"
     case .timeSelectInput: return "component_time_select_input"
+    case .toast: return "component_toast"
     case .toggle: return "component_toggle"
     case .tooltip: return "component_tooltip"
     }
@@ -323,6 +325,7 @@ enum SDGComponentCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .thumbnails: return "Thumbnails"
     case .timePicker: return "Time Picker"
     case .timeSelectInput: return "Time Select Input"
+    case .toast: return "Toast"
     case .toggle: return "Toggle"
     case .tooltip: return "Tooltip"
     }
@@ -344,6 +347,8 @@ enum SDGComponentCatalog: CaseIterable, SDGCatalogItemRepresentable {
       return "어떤 특정한 값의 숫자를 스피너로 선택하는 컴포넌트"
     case .radio:
       return "여러개의 옵션 중 단일 선택을 위한 컴포넌트"
+    case .toast:
+      return "화면 하단에 잠시 노출하여, 작업 결과나 안내 메시지를 짧게 알려주는 팝업 컴포넌트"
     case .toggle:
       return "항목의 활성 또는 비활성 상태를 결정하는 컴포넌트"
     default:
@@ -353,7 +358,7 @@ enum SDGComponentCatalog: CaseIterable, SDGCatalogItemRepresentable {
 
   var viewID: String? {
     switch self {
-    case .avatar, .attachmentElement, .checkbox, .checkOption, .dropdown, .numberPicker, .radio, .toggle:
+    case .avatar, .attachmentElement, .checkbox, .checkOption, .dropdown, .numberPicker, .radio, .toast, .toggle:
       return id
     default:
       return nil
@@ -387,6 +392,7 @@ enum SDGComponentCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .thumbnails: return ["SDGThumbnails"]
     case .timePicker: return ["SDGTimePicker"]
     case .timeSelectInput: return ["SDGTimeSelectInput"]
+    case .toast: return ["SDGToast", "View.toast"]
     case .toggle: return ["SDGToggle"]
     case .tooltip: return ["SDGTooltipSpec", "SDGTooltipDirection", "View.tooltip"]
     }
@@ -807,6 +813,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
   case richTextView
   case history
   case listHeader
+  case miniListPopup
   case multiCalendar
   case multiTimePicker
   case richTextToolbar
@@ -826,6 +833,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .richTextView: return "template_rich_text_view"
     case .history: return "template_history"
     case .listHeader: return "template_list_header"
+    case .miniListPopup: return "template_mini_list_popup"
     case .multiCalendar: return "template_multi_calendar"
     case .multiTimePicker: return "template_multi_time_picker"
     case .richTextToolbar: return "template_rich_text_toolbar"
@@ -847,6 +855,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .richTextView: return "Rich Text View"
     case .history: return "History"
     case .listHeader: return "List Header"
+    case .miniListPopup: return "Mini List Popup"
     case .multiCalendar: return "MultiCalendar"
     case .multiTimePicker: return "Multi Time Picker"
     case .richTextToolbar: return "Rich Text Toolbar"
@@ -858,7 +867,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
 
   var viewID: String? {
     switch self {
-    case .history, .multiTimePicker, .richTextInput, .richTextToolbar:
+    case .history, .miniListPopup, .multiTimePicker, .richTextInput, .richTextToolbar:
       return id
     case .richTextView: return id
     default:
@@ -878,6 +887,7 @@ enum SDGTemplateCatalog: CaseIterable, SDGCatalogItemRepresentable {
     case .richTextView: return ["SDGRichTextView"]
     case .history: return ["SDGHistoryHeader", "SDGCustomHistory"]
     case .listHeader: return ["SDGButtonHeader", "SDGIconHeader"]
+    case .miniListPopup: return ["SDGMiniListPopup"]
     case .multiCalendar: return ["SDGMultiCalendar"]
     case .multiTimePicker: return ["SDGMultiTimePicker"]
     case .richTextToolbar: return ["SDGRichTextToolbar"]

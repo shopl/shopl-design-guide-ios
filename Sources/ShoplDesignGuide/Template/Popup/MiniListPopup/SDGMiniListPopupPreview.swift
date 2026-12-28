@@ -281,8 +281,9 @@ extension SDGMiniListPopupPreview {
 
   private var items: [SDGMiniListPopup.Item] {
     var items: [SDGMiniListPopup.Item] = [
-      .init(id: "select", title: "선택"),
-      .init(id: "approve", title: "실행", color: .primary300),
+      .init(id: "select", title: "선택", state: .selected),
+      .init(id: "approve", title: "실행", state: .default),
+      .init(id: "delete", title: "삭제", state: .delete),
       .init(
         id: "reject",
         title: "비활성 항목",

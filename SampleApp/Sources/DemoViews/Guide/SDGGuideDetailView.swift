@@ -131,6 +131,8 @@ struct SDGGuideDetailView: View {
       return SDGScrollTab.version
     case "component_underline_input":
       return SDGUnderlineInput.version
+    case "component_toast":
+      return SDGToast.version
     case "component_toggle":
       return SDGToggle.version
     case "component_thumbnails":
@@ -139,6 +141,8 @@ struct SDGGuideDetailView: View {
       return SDGTextNavi.version
     case "template_dropdown_form":
       return SDGDropdownForm.version
+    case "template_mini_list_popup":
+      return SDGMiniListPopup.version
     case "template_multi_time_picker":
       return SDGMultiTimePicker.version
     default:

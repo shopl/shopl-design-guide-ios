@@ -1,9 +1,9 @@
 {
   "counts" : {
     "extensions" : 10,
-    "modifiers" : 25,
-    "types" : 187,
-    "views" : 86
+    "modifiers" : 26,
+    "types" : 193,
+    "views" : 88
   },
   "excluded" : [
     "Sources/ShoplDesignGuide/Generated"
@@ -914,6 +914,22 @@
       ],
       "returnType" : "some View",
       "signature" : "func systemProgress(isLoading: Binding<Bool>, color: Color? = nil) -> some View"
+    },
+    {
+      "doc" : "화면 하단에 Toast를 배치합니다.\n\n적용한 View의 하단에서 20pt 위, 좌우 28pt 여백을 두고 너비를 채워 표시합니다.\n하단 기준은 SwiftUI overlay의 기본 레이아웃(안전 영역 내부)을 따릅니다.\n\n- Parameter model: 표시할 Toast 입력값입니다. `nil`이면 표시하지 않습니다.\n\nToast는 터치를 받지 않아(`allowsHitTesting(false)`) 노출 중에도 아래 영역을 조작할 수 있습니다.\n\n표시 상태는 호출부가 소유합니다. 노출 시간·자동 사라짐·전환 효과는 이 모디파이어에서 정하지 않으며,\n호출부가 `model`을 `nil`로 바꿔야 사라집니다. 전환 효과가 필요하면 호출부에서 `withAnimation` 등으로 적용합니다.",
+      "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+      "kind" : "method",
+      "name" : "toast",
+      "owner" : "View",
+      "parameters" : [
+        {
+          "label" : "model",
+          "name" : "model",
+          "type" : "SDGToast.Model?"
+        }
+      ],
+      "returnType" : "some View",
+      "signature" : "func toast(model: SDGToast.Model?) -> some View"
     },
     {
       "file" : "Sources/ShoplDesignGuide/Component/Tooltip/View+Extension.swift",
@@ -7242,11 +7258,13 @@
 
       ],
       "declaration" : "public struct Item: Identifiable",
+      "doc" : "Mini List Popup의 Body 항목.",
       "inherits" : [
         "Identifiable"
       ],
       "initializers" : [
         {
+          "doc" : "가이드의 Label 상태로 항목을 만든다.\n- Parameters:\n- id: 선택 시 `onSelect`로 전달되는 식별자.\n- title: Label 문구. 최대 2줄 표시 후 말줄임 처리한다.\n- state: Label 상태. 상태에 따라 Label 컬러가 정해진다. 생략하면 `default`이다.\n- isEnabled: `false`이면 선택할 수 없다.",
           "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -7262,7 +7280,37 @@
               "type" : "String"
             },
             {
-              "defaultValue" : ".neutral700",
+              "defaultValue" : ".default",
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "isEnabled",
+              "name" : "isEnabled",
+              "type" : "Bool"
+            }
+          ],
+          "signature" : "init(id: String, title: String, state: State = .default, isEnabled: Bool = true)"
+        },
+        {
+          "doc" : "Label 컬러를 직접 지정해 항목을 만든다. 기존 호출부 호환을 위해 유지한다.\n가이드의 Default / Selected / Delete에 해당하면 ``init(id:title:state:isEnabled:)``를 사용한다.\n- Parameters:\n- id: 선택 시 `onSelect`로 전달되는 식별자.\n- title: Label 문구. 최대 2줄 표시 후 말줄임 처리한다.\n- color: Label 컬러.\n- isEnabled: `false`이면 선택할 수 없다.",
+          "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "id",
+              "name" : "id",
+              "type" : "String"
+            },
+            {
+              "label" : "title",
+              "name" : "title",
+              "type" : "String"
+            },
+            {
               "label" : "color",
               "name" : "color",
               "type" : "SDG.Color"
@@ -7274,7 +7322,7 @@
               "type" : "Bool"
             }
           ],
-          "signature" : "init(id: String, title: String, color: SDG.Color = .neutral700, isEnabled: Bool = true)"
+          "signature" : "init(id: String, title: String, color: SDG.Color, isEnabled: Bool = true)"
         }
       ],
       "isView" : false,
@@ -7289,7 +7337,7 @@
       ],
       "name" : "SDGMiniListPopup.Item",
       "nestedTypes" : [
-
+        "SDGMiniListPopup.Item.State"
       ],
       "properties" : [
         {
@@ -7315,7 +7363,45 @@
           "kind" : "property",
           "name" : "isEnabled",
           "signature" : "let isEnabled: Bool"
+        },
+        {
+          "doc" : "``init(id:title:state:isEnabled:)``로 만든 항목의 Label 상태. 컬러를 직접 지정한 항목은 `nil`이다.",
+          "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
+          "kind" : "property",
+          "name" : "state",
+          "signature" : "let state: State?"
         }
+      ]
+    },
+    {
+      "aliasOf" : "ListPopupModel.Status",
+      "cases" : [
+
+      ],
+      "declaration" : "public typealias State = ListPopupModel.Status",
+      "doc" : "Figma `Mini List Popup Label`의 `State`(Default / Selected / Delete)에 대응하는 Label 상태.\n\nList Popup과 상태·컬러 가이드가 같으므로 ``ListPopupModel/Status``를 공통으로 사용한다.\n- `default`: 기본 상태. Label `neutral700`.\n- `selected`: 현재 선택된 항목을 표시하는 상태. Label `primary300`, 접근성에서 선택된 항목으로 안내한다.\n- `delete`: 삭제처럼 주의가 필요한 동작을 표시하는 상태. Label `red300`.",
+      "inherits" : [
+
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "typealias",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
+        "group" : "Popup",
+        "layer" : "Template"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGMiniListPopup.Item.State",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
       ]
     },
     {
@@ -10189,6 +10275,264 @@
       "cases" : [
 
       ],
+      "declaration" : "public struct LeftIc: Equatable",
+      "doc" : "Figma의 Thumbnail Left ic Bg에 설정할 아이콘과 색상입니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- icon: Icon 속성으로 교체할 14×14pt SDG 아이콘입니다.\n- iconColor: 아이콘에 적용할 색상입니다.\n- backgroundColor: 아이콘 뒤의 16×16pt 원형 배경색입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "icon",
+              "name" : "icon",
+              "type" : "SDG.Image"
+            },
+            {
+              "label" : "iconColor",
+              "name" : "iconColor",
+              "type" : "Color"
+            },
+            {
+              "label" : "backgroundColor",
+              "name" : "backgroundColor",
+              "type" : "Color"
+            }
+          ],
+          "signature" : "init(icon: SDG.Image, iconColor: Color, backgroundColor: Color)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.LeftIc",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "icon",
+          "signature" : "let icon: SDG.Image"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "iconColor",
+          "signature" : "let iconColor: Color"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "backgroundColor",
+          "signature" : "let backgroundColor: Color"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model: Equatable",
+      "doc" : "썸네일 한 건의 상태와 독립적인 아이콘 표시 설정입니다.\nRetry와 Empty에서는 설정을 유지하고 Default로 돌아오면 현재 설정을 적용합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- state: 이미지 원본을 포함한 Default 또는 이미지가 필요 없는 Retry, Empty입니다.\n- showClearIc: Show Clear ic에 대응하며 우측 상단 삭제 아이콘의 표시 여부입니다.\n- showLeftIc: Show Left ic에 대응하며 `true`이고 `leftIc`가 있으면 좌측 상단에 표시합니다.\n- showPlayIc: Show Play ic에 대응하며 동영상의 중앙 재생 표시 여부입니다.\n- leftIc: 좌측 아이콘과 색상입니다. 생략하면 아이콘과 터치 영역을 표시하지 않습니다.\n- playIcColor: 재생 아이콘의 색상입니다. 기본값은 `neutral0`입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "state",
+              "name" : "state",
+              "type" : "State"
+            },
+            {
+              "label" : "showClearIc",
+              "name" : "showClearIc",
+              "type" : "Bool"
+            },
+            {
+              "label" : "showLeftIc",
+              "name" : "showLeftIc",
+              "type" : "Bool"
+            },
+            {
+              "label" : "showPlayIc",
+              "name" : "showPlayIc",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "leftIc",
+              "name" : "leftIc",
+              "type" : "LeftIc?"
+            },
+            {
+              "defaultValue" : ".neutral0",
+              "label" : "playIcColor",
+              "name" : "playIcColor",
+              "type" : "Color"
+            }
+          ],
+          "signature" : "init(state: State, showClearIc: Bool, showLeftIc: Bool, showPlayIc: Bool, leftIc: LeftIc? = nil, playIcColor: Color = .neutral0)"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "state",
+          "signature" : "var state: State"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "showClearIc",
+          "signature" : "var showClearIc: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "showLeftIc",
+          "signature" : "var showLeftIc: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "showPlayIc",
+          "signature" : "var showPlayIc: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "leftIc",
+          "signature" : "var leftIc: LeftIc?"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+          "kind" : "property",
+          "name" : "playIcColor",
+          "signature" : "var playIcColor: Color"
+        }
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "associatedValues" : "(URL)",
+          "name" : "url"
+        },
+        {
+          "associatedValues" : "(Image)",
+          "name" : "image"
+        },
+        {
+          "associatedValues" : "(Data)",
+          "name" : "data"
+        }
+      ],
+      "declaration" : "public enum Source: Equatable",
+      "doc" : "사진이나 동영상의 미리보기 이미지입니다. 동영상은 호출부가 준비한 정지 이미지를 사용합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.Source",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+        {
+          "associatedValues" : "(Source)",
+          "doc" : "이미지를 채워 표시합니다. 다운로드나 디코딩에 실패해도 이 상태에서 플레이스홀더를 표시합니다.",
+          "name" : "`default`"
+        },
+        {
+          "doc" : "재시도 아이콘만 표시합니다.",
+          "name" : "retry"
+        },
+        {
+          "doc" : "표시할 이미지가 없을 때 사진 아이콘만 표시합니다.",
+          "name" : "empty"
+        }
+      ],
+      "declaration" : "public enum State: Equatable",
+      "doc" : "Figma의 State입니다. 호출부가 표시 상태와 재시도 결과를 관리합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnailModel.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail.State",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
       "declaration" : "public struct Thumbnail: Identifiable, Equatable",
       "inherits" : [
         "Identifiable",
@@ -10620,6 +10964,78 @@
           "kind" : "property",
           "name" : "hhmm",
           "signature" : "var hhmm: String"
+        }
+      ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct Model: Equatable",
+      "doc" : "Toast 하나를 구성하는 입력값입니다.\n\nFigma 컴포넌트 프로퍼티와 다음과 같이 대응합니다.\n- `Label` → `label`\n- `Show Icon` → `showIcon`\n- `Icon`(Instance Swap) → `icon`\n\n호출부 상태(예: TCA State)에서 바로 쓸 수 있도록 `Equatable`을 채택합니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameters:\n- label: 표시할 문구입니다. 말줄임 없이 전체를 표시하며, 길어지면 줄바꿈합니다.\n- showIcon: 아이콘 표시 여부입니다. 기본값은 가이드의 기본값인 `true`입니다.\n`false`이면 아이콘 영역과 Label과의 간격이 함께 사라집니다.\n- icon: Label 왼쪽에 20×20pt로 표시할 아이콘입니다. 기본값은 `ic_common_check_s`이며,\ntemplate 렌더링으로 Neutral/0 색을 입힙니다. `showIcon`이 `false`이면 사용하지 않습니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "label",
+              "name" : "label",
+              "type" : "String"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "showIcon",
+              "name" : "showIcon",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "Image(sdg: .icCommonCheckS)",
+              "label" : "icon",
+              "name" : "icon",
+              "type" : "Image"
+            }
+          ],
+          "signature" : "init(label: String, showIcon: Bool = true, icon: Image = Image(sdg: .icCommonCheckS))"
+        }
+      ],
+      "isView" : false,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+        "group" : "Toast",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGToast.Model",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "property",
+          "name" : "label",
+          "signature" : "let label: String"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "property",
+          "name" : "showIcon",
+          "signature" : "let showIcon: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "property",
+          "name" : "icon",
+          "signature" : "let icon: Image"
         }
       ]
     },
@@ -14919,7 +15335,7 @@
 
       ],
       "declaration" : "public struct SDGMiniListPopup: View",
-      "doc" : "메뉴 콘텐츠를 렌더링한다. 버튼 기준 팝업 표시에는 `miniListPopup`을 사용한다.",
+      "doc" : "SDG - Popup - Mini List Popup\n\n특정 요소(더보기 버튼 등) 가까이에 노출하여, 간단한 동작 중 하나를 선택하는 작은 리스트 형태의 팝업 템플릿이다.\n메뉴 콘텐츠를 렌더링하며, 버튼 기준 팝업 표시에는 `miniListPopup`을 사용한다.\n\n- Body는 가이드상 최대 5개(Figma `Show Body 1~5`)까지 노출하는 것을 권장한다. 개수를 강제하지는 않으며,\nDebug 빌드에서 5개를 넘으면 콘솔 로그로 알린다.\n- 각 Body의 Label 상태는 Figma `Mini List Popup Label`의 `State`에 대응하는 ``Item/State``로 지정한다.\n- [Figma](https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31843-1808&m=dev)",
       "inherits" : [
         "View"
       ],
@@ -14959,8 +15375,16 @@
         "SDGMiniListPopup.PresentationOptions"
       ],
       "properties" : [
-
-      ]
+        {
+          "doc" : "가이드상 권장하는 최대 Body 개수(Figma `Show Body 1~5`).",
+          "file" : "Sources/ShoplDesignGuide/Template/Popup/MiniListPopup/SDGMiniListPopup.swift",
+          "isStatic" : true,
+          "kind" : "property",
+          "name" : "recommendedMaxItemCount",
+          "signature" : "static let recommendedMaxItemCount = 5"
+        }
+      ],
+      "version" : "2.5.70"
     },
     {
       "cases" : [
@@ -16694,7 +17118,86 @@
       "cases" : [
 
       ],
+      "declaration" : "public struct SDGThumbnail: View",
+      "doc" : "첨부 영역의 사진이나 동영상 한 건을 가용 너비에 맞는 정사각형으로 표시합니다.\n호출부가 이미지 선택, 삭제, 좌측 아이콘 동작과 URL 이미지 실패 및 재시도에 따른 상태 변경을 담당합니다.",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "콜백을 생략해도 모델에 지정한 아이콘은 표시합니다. Empty에는 탭 동작이 없습니다.\n- Parameters:\n- model: 호출부가 관리하는 표시 상태와 아이콘 설정입니다.\n- onThumbnailTapped: Default의 본문이나 재생 표시를 탭하면 호출합니다.\n호출부에서 사진은 이미지 뷰어, 동영상은 시스템 플레이어로 연결합니다.\n- onClear: 우측 상단 24×24pt 영역을 탭하면 본문 선택과 별개로 삭제를 요청합니다.\n- onLeftIcTapped: 좌측 상단 24×24pt 영역을 탭하면 본문 선택과 별개로 호출합니다.\n- onImageLoadFailure: Default의 URL 이미지 로딩이 실패하면 메인 스레드에서 요청한 URL을 전달합니다.\n요청 취소 시에는 호출하지 않으며 기본값은 `nil`입니다. 실패가 늦게 도착할 수 있으므로 표시 상태를\n변경하기 전에 현재 요청을 확인합니다. 같은 URL을 다시 요청하면 호출부에서도 요청을 구분합니다.\nDefault 상태에서는 실패 시 플레이스홀더를 표시합니다.\n- onRetry: Retry에서 탭할 때만 호출합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnail.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onThumbnailTapped",
+              "name" : "onThumbnailTapped",
+              "type" : "(() -> Void)?"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onClear",
+              "name" : "onClear",
+              "type" : "(() -> Void)?"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onLeftIcTapped",
+              "name" : "onLeftIcTapped",
+              "type" : "(() -> Void)?"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onImageLoadFailure",
+              "name" : "onImageLoadFailure",
+              "type" : "((URL) -> Void)?"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "onRetry",
+              "name" : "onRetry",
+              "type" : "(() -> Void)?"
+            }
+          ],
+          "signature" : "init(model: Model, onThumbnailTapped: (() -> Void)? = nil, onClear: (() -> Void)? = nil, onLeftIcTapped: (() -> Void)? = nil, onImageLoadFailure: ((URL) -> Void)? = nil, onRetry: (() -> Void)? = nil)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Thumbnail/SDGThumbnail.swift",
+        "group" : "Thumbnail",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGThumbnail",
+      "nestedTypes" : [
+        "SDGThumbnail.LeftIc",
+        "SDGThumbnail.Model",
+        "SDGThumbnail.Source",
+        "SDGThumbnail.State"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.5.67"
+    },
+    {
+      "cases" : [
+
+      ],
       "declaration" : "public struct SDGThumbnailElement: View",
+      "deprecated" : "개별 첨부 썸네일은 SDGThumbnail을 사용하세요.",
+      "doc" : "기존 Thumbnails 그리드에서 사진이나 동영상 한 건을 표시하는 셀입니다.",
       "inherits" : [
         "View"
       ],
@@ -16747,7 +17250,14 @@
         "SDGThumbnailElement.Thumbnail"
       ],
       "properties" : [
-
+        {
+          "doc" : "이 셀이 속한 Thumbnails 컴포넌트의 디자인 버전입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Thumbnails/SDGThumbnails.swift",
+          "isStatic" : true,
+          "kind" : "property",
+          "name" : "version",
+          "signature" : "static let version = SDGThumbnails.version"
+        }
       ]
     },
     {
@@ -16755,6 +17265,8 @@
 
       ],
       "declaration" : "public struct SDGThumbnails: View",
+      "deprecated" : "기존 썸네일 그리드는 사용이 중단되었습니다. 조회용은 Single Thumbnails, 첨부·편집용은 Multi Thumbnails 가이드를 참고하세요.",
+      "doc" : "사진이나 동영상을 4열로 배치하고 행 제한과 남은 개수를 표시하는 기존 그리드입니다.",
       "inherits" : [
         "View"
       ],
@@ -17096,6 +17608,50 @@
       "properties" : [
 
       ]
+    },
+    {
+      "cases" : [
+
+      ],
+      "declaration" : "public struct SDGToast: View",
+      "doc" : "SDG - Toast\n\n화면 하단에 잠시 노출하여, 작업 결과나 안내 메시지를 짧게 알려주는 팝업 컴포넌트입니다.\n\n반투명 Background 위에 선택적인 Icon과 Label을 가로로 배치합니다.\n너비는 상위 영역을 채우고, 높이는 Label 길이에 따라 늘어납니다.\n화면 하단 배치는 `View.toast(model:)`을 사용합니다.\n노출 시간·자동 사라짐 등 동작 규칙은 가이드에 정의되지 않아 호출부에서 관리합니다.\n- [Figma](https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31027-880&m=dev)",
+      "inherits" : [
+        "View"
+      ],
+      "initializers" : [
+        {
+          "doc" : "- Parameter model: 문구·아이콘 표시 여부·아이콘을 담은 Toast 입력값입니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            }
+          ],
+          "signature" : "init(model: Model)"
+        }
+      ],
+      "isView" : true,
+      "kind" : "struct",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/Toast/SDGToast.swift",
+        "group" : "Toast",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGToast",
+      "nestedTypes" : [
+        "SDGToast.Model"
+      ],
+      "properties" : [
+
+      ],
+      "version" : "2.4.65"
     },
     {
       "cases" : [
