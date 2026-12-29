@@ -220,6 +220,7 @@ private enum SDGColorPaletteTab: String, CaseIterable, Identifiable {
             .init(name: "MG", color: .sdgGreen_10),
             .init(name: "PG", color: .sdgGreen),
             .init(name: "BK-40", color: .sdgBlack_40),
+            .init(name: "BK-70", color: .sdgBlack_70),
             .init(name: "WH-40", color: .sdgWhite_40, needsBorder: true),
             .init(name: "WH-80", color: .sdgWhite_80, needsBorder: true)
           ]

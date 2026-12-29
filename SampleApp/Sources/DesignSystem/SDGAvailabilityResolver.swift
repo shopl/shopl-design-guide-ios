@@ -82,6 +82,7 @@ enum SDGImplementationManifest {
     "SDGLinearProgress",
     "SDGListHeaderLabel",
     "SDGLoginInput",
+    "SDGMiniListPopup",
     "SDGMiniProfile",
     "SDGMultiTimePicker",
     "SDGNaviFilterChip",
@@ -106,11 +107,13 @@ enum SDGImplementationManifest {
     "SDGTimePicker",
     "SDGTimeSelectForm",
     "SDGTimeSelectInput",
+    "SDGToast",
     "SDGToggle",
     "SDGTooltipDirection",
     "SDGTooltipSpec",
     "SDGUnderlineInput",
     "View.systemProgress",
+    "View.toast",
     "View.tooltip"
   ]
 }

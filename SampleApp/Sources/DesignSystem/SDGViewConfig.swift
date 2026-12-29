@@ -37,10 +37,12 @@ struct SDGViewConfig {
       SDGUnderlineInputDemoView(controls: underlineInputControls)
     }
     registry.register(id: "template_rich_text_view") { SDGRichTextViewDemoView() }
+    registry.register(id: "component_toast") { SDGToastDemoView() }
     registry.register(id: "component_toggle") { SDGToggleDemoView() }
     registry.register(id: "template_multi_time_picker") { SDGMultiTimePickerDemoView() }
     registry.register(id: "component_text_navigation") { SDGTextNaviDemoView() }
     registry.register(id: "template_history") { SDGCustomHistoryDemoView() }
+    registry.register(id: "template_mini_list_popup") { SDGMiniListPopupDemoView() }
     
     let bottomSheetControlRegistry = SDGBottomSheetControlRegistry.shared
     bottomSheetControlRegistry.register(id: "component_avatar") {

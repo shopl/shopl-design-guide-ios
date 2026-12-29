@@ -1,7 +1,7 @@
 {
-  "count" : 108,
+  "count" : 109,
   "countsByType" : {
-    "color" : 58,
+    "color" : 59,
     "cornerRadius" : 11,
     "spacing" : 21,
     "typography" : 18
@@ -482,6 +482,18 @@
       "opacity" : 40,
       "source" : "Sources/ShoplDesignGuide/Resources/Assets/Colors.xcassets/Special Color/SDGBlack-40.colorset",
       "swift" : ".sdgBlack_40",
+      "swiftType" : "SDG.Color",
+      "type" : "color"
+    },
+    {
+      "assetName" : "SDGBlack-70",
+      "colorSpace" : "display-p3",
+      "group" : "Special Color",
+      "hex" : "#000000",
+      "name" : "sdgBlack_70",
+      "opacity" : 70,
+      "source" : "Sources/ShoplDesignGuide/Resources/Assets/Colors.xcassets/Special Color/SDGBlack-70.colorset",
+      "swift" : ".sdgBlack_70",
       "swiftType" : "SDG.Color",
       "type" : "color"
     },

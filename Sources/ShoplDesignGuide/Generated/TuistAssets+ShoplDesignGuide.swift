@@ -319,6 +319,7 @@ public extension SDG.Color {
     static let sdgYellow_10 = SDG.Color(name: "SDGYellow-10", bundle: dsBundle)
     static let sdgYellow = SDG.Color(name: "SDGYellow", bundle: dsBundle)
     static let sdgBlack_40 = SDG.Color(name: "SDGBlack-40", bundle: dsBundle)
+    static let sdgBlack_70 = SDG.Color(name: "SDGBlack-70", bundle: dsBundle)
     static let sdgCoolGray = SDG.Color(name: "SDGCoolGray", bundle: dsBundle)
     static let sdgLemon = SDG.Color(name: "SDGLemon", bundle: dsBundle)
     static let sdgOrange = SDG.Color(name: "SDGOrange", bundle: dsBundle)
@@ -386,6 +387,7 @@ public extension SwiftUI.Color {
     static let sdgYellow_10 = SwiftUI.Color(SDG.Color.sdgYellow_10)
     static let sdgYellow = SwiftUI.Color(SDG.Color.sdgYellow)
     static let sdgBlack_40 = SwiftUI.Color(SDG.Color.sdgBlack_40)
+    static let sdgBlack_70 = SwiftUI.Color(SDG.Color.sdgBlack_70)
     static let sdgCoolGray = SwiftUI.Color(SDG.Color.sdgCoolGray)
     static let sdgLemon = SwiftUI.Color(SDG.Color.sdgLemon)
     static let sdgOrange = SwiftUI.Color(SDG.Color.sdgOrange)
@@ -453,6 +455,7 @@ public extension UIColor {
     static let sdgYellow_10 = UIColor(sdg: SDG.Color.sdgYellow_10)
     static let sdgYellow = UIColor(sdg: SDG.Color.sdgYellow)
     static let sdgBlack_40 = UIColor(sdg: SDG.Color.sdgBlack_40)
+    static let sdgBlack_70 = UIColor(sdg: SDG.Color.sdgBlack_70)
     static let sdgCoolGray = UIColor(sdg: SDG.Color.sdgCoolGray)
     static let sdgLemon = UIColor(sdg: SDG.Color.sdgLemon)
     static let sdgOrange = UIColor(sdg: SDG.Color.sdgOrange)
@@ -517,6 +520,7 @@ public extension ShapeStyle where Self == SwiftUI.Color {
     static var sdgYellow_10: SwiftUI.Color { SwiftUI.Color(SDG.Color.sdgYellow_10) }
     static var sdgYellow: SwiftUI.Color { SwiftUI.Color(SDG.Color.sdgYellow) }
     static var sdgBlack_40: SwiftUI.Color { SwiftUI.Color(SDG.Color.sdgBlack_40) }
+    static var sdgBlack_70: SwiftUI.Color { SwiftUI.Color(SDG.Color.sdgBlack_70) }
     static var sdgCoolGray: SwiftUI.Color { SwiftUI.Color(SDG.Color.sdgCoolGray) }
     static var sdgLemon: SwiftUI.Color { SwiftUI.Color(SDG.Color.sdgLemon) }
     static var sdgOrange: SwiftUI.Color { SwiftUI.Color(SDG.Color.sdgOrange) }
