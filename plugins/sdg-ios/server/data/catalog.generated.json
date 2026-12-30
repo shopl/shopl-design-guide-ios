@@ -1,8 +1,8 @@
 {
   "counts" : {
     "described" : 19,
-    "implemented" : 61,
-    "items" : 69
+    "implemented" : 63,
+    "items" : 71
   },
   "sections" : [
     {
@@ -881,6 +881,17 @@
           "title" : "Empty Img"
         },
         {
+          "id" : "template_rich_text_input",
+          "implementationNames" : [
+            "SDGRichTextInput"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGRichTextInput"
+          ],
+          "title" : "Rich Text Input"
+        },
+        {
           "id" : "template_form",
           "implementationNames" : [
             "SDGFixedTextForm",
@@ -909,6 +920,17 @@
 
           ],
           "title" : "Foundation List"
+        },
+        {
+          "id" : "template_rich_text_view",
+          "implementationNames" : [
+            "SDGRichTextView"
+          ],
+          "implemented" : true,
+          "implementedSymbols" : [
+            "SDGRichTextView"
+          ],
+          "title" : "Rich Text View"
         },
         {
           "id" : "template_history",
