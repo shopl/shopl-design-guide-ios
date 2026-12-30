@@ -18,6 +18,7 @@ struct SDGViewConfig {
     registry.register(id: "foundation_typo") { SDGTypographyDemoView() }
     registry.register(id: "component_attachment_element") { SDGAttachmentElementDemoView() }
     registry.register(id: "component_avatar") { SDGAvatarDemoView() }
+    registry.register(id: "component_body_filter_chip") { SDGBodyFilterChipDemoView() }
     registry.register(id: "component_bottom_button") { SDGBottomButtonDemoView() }
     registry.register(id: "component_box_button") { SDGBoxButtonDemoView() }
     registry.register(id: "component_capsule_button") { SDGCapsuleButtonDemoView() }

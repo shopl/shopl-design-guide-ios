@@ -41,6 +41,8 @@ enum SDGImplementationManifest {
     "SDGAttachmentElement",
     "SDGAvatar",
     "SDGBasicNavi",
+    "SDGBodyFilterChip",
+    "SDGBodyFilterChipElement",
     "SDGBottomButton",
     "SDGBottomPopup",
     "SDGBoxBadge",
