@@ -107,7 +107,7 @@ public struct SDGButtonHeader: View {
   VStack {
     SDGButtonHeader(
       type: .box,
-      title: .init(title: "title", count: 9999, isShowDropdownIcon: true),
+      title: .init(label: "title", showCount: true, countValue: "9999", showDropdown: true),
       buttonModel: SDGButtonHeader.ButtonModel(
         icon: .right(image: Image(sdg: .icClip), color: .neutral0),
         title: "Button",
@@ -121,7 +121,7 @@ public struct SDGButtonHeader: View {
     
     SDGButtonHeader(
       type: .capsule,
-      title: .init(title: "title", count: 9999, isShowDropdownIcon: true),
+      title: .init(label: "title", showCount: true, countValue: "9999", showDropdown: true),
       buttonModel: SDGButtonHeader.ButtonModel(
         icon: .right(image: Image(sdg: .icClip), color: .neutral0),
         title: "Button",

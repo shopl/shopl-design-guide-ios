@@ -208,12 +208,12 @@
     ],
     "SDGButtonHeader" : [
       {
-        "code" : "SDGButtonHeader(\n  type: .box,\n  title: .init(title: \"title\", count: 9999, isShowDropdownIcon: true),\n  buttonModel: SDGButtonHeader.ButtonModel(\n    icon: .right(image: Image(sdg: .icClip), color: .neutral0),\n    title: \"Button\",\n    color: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    selectedColor: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    isSelected: .constant(false),\n    isLoading: .constant(false),\n    action: { }\n  )\n)",
+        "code" : "SDGButtonHeader(\n  type: .box,\n  title: .init(label: \"title\", showCount: true, countValue: \"9999\", showDropdown: true),\n  buttonModel: SDGButtonHeader.ButtonModel(\n    icon: .right(image: Image(sdg: .icClip), color: .neutral0),\n    title: \"Button\",\n    color: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    selectedColor: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    isSelected: .constant(false),\n    isLoading: .constant(false),\n    action: { }\n  )\n)",
         "file" : "Sources/ShoplDesignGuide/Template/ListHeader/SDGButtonHeader.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGButtonHeader(\n  type: .capsule,\n  title: .init(title: \"title\", count: 9999, isShowDropdownIcon: true),\n  buttonModel: SDGButtonHeader.ButtonModel(\n    icon: .right(image: Image(sdg: .icClip), color: .neutral0),\n    title: \"Button\",\n    color: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    selectedColor: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    isSelected: .constant(false),\n    isLoading: .constant(false),\n    action: { }\n  )\n)",
+        "code" : "SDGButtonHeader(\n  type: .capsule,\n  title: .init(label: \"title\", showCount: true, countValue: \"9999\", showDropdown: true),\n  buttonModel: SDGButtonHeader.ButtonModel(\n    icon: .right(image: Image(sdg: .icClip), color: .neutral0),\n    title: \"Button\",\n    color: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    selectedColor: SDGButtonColor(backgroundColor: .neutral400, textColor: .neutral0),\n    isSelected: .constant(false),\n    isLoading: .constant(false),\n    action: { }\n  )\n)",
         "file" : "Sources/ShoplDesignGuide/Template/ListHeader/SDGButtonHeader.swift",
         "source" : "preview"
       }
@@ -575,17 +575,17 @@
     ],
     "SDGIconHeader" : [
       {
-        "code" : "SDGIconHeader(\n  type: .box,\n  title: .init(title: \"TitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitle\", count: 1, isShowDropdownIcon: true),\n  icons: [.init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)],\n  selectedIcon: { _ in }\n)",
+        "code" : "SDGIconHeader(\n  type: .box,\n  title: .init(\n    label: \"TitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitle\",\n    showCount: true,\n    countValue: \"1\",\n    showDropdown: true\n  ),\n  icons: [.init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)],\n  selectedIcon: { _ in }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/ListHeader/SDGIconHeader.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGIconHeader(\n  type: .box,\n  title: .init(title: \"Title\", count: 1, isShowDropdownIcon: true),\n  icons: [\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)\n  ],\n  selectedIcon: { _ in }\n)",
+        "code" : "SDGIconHeader(\n  type: .box,\n  title: .init(label: \"Title\", showCount: true, countValue: \"1\", showDropdown: true),\n  icons: [\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)\n  ],\n  selectedIcon: { _ in }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/ListHeader/SDGIconHeader.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGIconHeader(\n  type: .box,\n  title: .init(title: \"Title\", count: 1, isShowDropdownIcon: true),\n  icons: [\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)\n  ],\n  selectedIcon: { _ in }\n)",
+        "code" : "SDGIconHeader(\n  type: .box,\n  title: .init(label: \"Title\", showCount: true, countValue: \"1\", showDropdown: true),\n  icons: [\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),\n    .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)\n  ],\n  selectedIcon: { _ in }\n)",
         "file" : "Sources/ShoplDesignGuide/Template/ListHeader/SDGIconHeader.swift",
         "source" : "preview"
       }
@@ -653,17 +653,17 @@
     ],
     "SDGListHeaderLabel" : [
       {
-        "code" : "SDGListHeaderLabel(\n\t\tmodel: .init(\n\t\t  title: \"타이틀\",\n\t\t  count: 0,\n\t\t  isShowDropdownIcon: true\n\t\t)\n\t  )",
+        "code" : "SDGListHeaderLabel(\n  model: .init(\n    label: \"리스트 그룹 이름이 길어 한 줄에 표시하기 어려운 경우\",\n    showCount: true,\n    countValue: \"1,234\",\n    showDropdown: true\n  )\n)",
         "file" : "Sources/ShoplDesignGuide/Component/ListHeaderLabel/SDGListHeaderLabel.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGListHeaderLabel(\n\t\tmodel: .init(\n\t\t  title: \"타이틀\",\n\t\t  count: 2,\n\t\t  isShowDropdownIcon: false\n\t\t)\n\t  )",
+        "code" : "SDGListHeaderLabel(\n  model: .init(label: \"전체\", showCount: true, countValue: \"0\", showDropdown: false)\n)",
         "file" : "Sources/ShoplDesignGuide/Component/ListHeaderLabel/SDGListHeaderLabel.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGListHeaderLabel(\n\t\tmodel: .init(\n\t\t  title: \"타이틀 엄청 긴 텍스트입니다아아아아아아아\",\n\t\t  count: nil,\n\t\t  isShowDropdownIcon: true\n\t\t)\n\t  )",
+        "code" : "SDGListHeaderLabel(\n  model: .init(label: \"전체\", showCount: false, countValue: \"0\", showDropdown: true)\n)",
         "file" : "Sources/ShoplDesignGuide/Component/ListHeaderLabel/SDGListHeaderLabel.swift",
         "source" : "preview"
       }

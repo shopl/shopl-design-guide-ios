@@ -113,14 +113,19 @@ public struct SDGIconHeader: View {
     
     SDGIconHeader(
       type: .box,
-      title: .init(title: "TitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitle", count: 1, isShowDropdownIcon: true),
+      title: .init(
+        label: "TitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitleTitle",
+        showCount: true,
+        countValue: "1",
+        showDropdown: true
+      ),
       icons: [.init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)],
       selectedIcon: { _ in }
     )
     
     SDGIconHeader(
       type: .box,
-      title: .init(title: "Title", count: 1, isShowDropdownIcon: true),
+      title: .init(label: "Title", showCount: true, countValue: "1", showDropdown: true),
       icons: [
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)
@@ -130,7 +135,7 @@ public struct SDGIconHeader: View {
     
     SDGIconHeader(
       type: .box,
-      title: .init(title: "Title", count: 1, isShowDropdownIcon: true),
+      title: .init(label: "Title", showCount: true, countValue: "1", showDropdown: true),
       icons: [
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),
@@ -141,14 +146,14 @@ public struct SDGIconHeader: View {
     
     SDGIconHeader(
       type: .normal,
-      title: .init(title: "Title", count: 1, isShowDropdownIcon: true),
+      title: .init(label: "Title", showCount: true, countValue: "1", showDropdown: true),
       icons: [.init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)],
       selectedIcon: { _ in }
     )
     
     SDGIconHeader(
       type: .normal,
-      title: .init(title: "Title", count: 1, isShowDropdownIcon: true),
+      title: .init(label: "Title", showCount: true, countValue: "1", showDropdown: true),
       icons: [
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400)
@@ -158,7 +163,7 @@ public struct SDGIconHeader: View {
     
     SDGIconHeader(
       type: .normal,
-      title: .init(title: "Title", count: 1, isShowDropdownIcon: true),
+      title: .init(label: "Title", showCount: true, countValue: "1", showDropdown: true),
       icons: [
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),
         .init(id: UUID().uuidString, icon: Image(sdg: .icClip), tintColor: .neutral400),

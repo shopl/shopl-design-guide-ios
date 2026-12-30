@@ -6546,32 +6546,39 @@
 
       ],
       "declaration" : "public struct Model",
+      "doc" : "Figma의 Label, Show Count, Count Value, Show Dropdown에 대응하는 표시 설정입니다.",
       "inherits" : [
 
       ],
       "initializers" : [
         {
+          "doc" : "리스트 헤더에 표시할 항목을 설정합니다.\n- Parameters:\n- label: Figma의 Label에 해당하는 리스트 그룹의 제목입니다.\n- showCount: Figma의 Show Count에 해당하는 건수 표시 여부입니다. `false`여도 `countValue`는 보존합니다.\n- countValue: Figma의 Count Value에 해당하는 건수 문자열입니다. 호출부에서 로케일과 자릿수에 맞게 포맷한 값을 괄호 없이 전달하면 헤더가 괄호를 붙입니다.\n- showDropdown: Figma의 Show Dropdown에 해당하는 드롭다운 아이콘 표시 여부입니다.",
           "file" : "Sources/ShoplDesignGuide/Component/ListHeaderLabel/SDGListHeaderLabel.swift",
           "kind" : "initializer",
           "name" : "init",
           "parameters" : [
             {
-              "label" : "title",
-              "name" : "title",
+              "label" : "label",
+              "name" : "label",
               "type" : "String"
             },
             {
-              "label" : "count",
-              "name" : "count",
-              "type" : "Int?"
+              "label" : "showCount",
+              "name" : "showCount",
+              "type" : "Bool"
             },
             {
-              "label" : "isShowDropdownIcon",
-              "name" : "isShowDropdownIcon",
+              "label" : "countValue",
+              "name" : "countValue",
+              "type" : "String"
+            },
+            {
+              "label" : "showDropdown",
+              "name" : "showDropdown",
               "type" : "Bool"
             }
           ],
-          "signature" : "init(title: String, count: Int?, isShowDropdownIcon: Bool)"
+          "signature" : "init(label: String, showCount: Bool, countValue: String, showDropdown: Bool)"
         }
       ],
       "isView" : false,
@@ -13770,12 +13777,13 @@
 
       ],
       "declaration" : "public struct SDGListHeaderLabel: View",
-      "doc" : "https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?m=dev&node-id=22084-3889",
+      "doc" : "리스트 그룹의 제목과 선택적인 건수 및 드롭다운 아이콘을 표시하는 헤더입니다.\n\nhttps://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?m=dev&node-id=22084-3889",
       "inherits" : [
         "View"
       ],
       "initializers" : [
         {
+          "doc" : "표시 전용 리스트 헤더를 구성합니다.\n- Parameter model: 제목, 건수 및 드롭다운 아이콘의 표시 설정입니다.",
           "file" : "Sources/ShoplDesignGuide/Component/ListHeaderLabel/SDGListHeaderLabel.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -13787,6 +13795,25 @@
             }
           ],
           "signature" : "init(model: Model)"
+        },
+        {
+          "doc" : "드롭다운 탭을 호출 화면에 전달하는 리스트 헤더를 구성합니다.\n- Parameters:\n- model: 제목, 건수 및 드롭다운 아이콘의 표시 설정입니다.\n- onDropdownTap: `showDropdown`이 `true`일 때 제목, 건수 또는 아이콘을 탭하면 한 번 호출합니다.\n`nil`이면 표시 전용으로 동작합니다. 팝업 종류와 표시 상태는 호출 화면에서 관리합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/ListHeaderLabel/SDGListHeaderLabel.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "model",
+              "name" : "model",
+              "type" : "Model"
+            },
+            {
+              "label" : "onDropdownTap",
+              "name" : "onDropdownTap",
+              "type" : "(() -> Void)?"
+            }
+          ],
+          "signature" : "init(model: Model, onDropdownTap: (() -> Void)?)"
         }
       ],
       "isView" : true,
@@ -13805,7 +13832,8 @@
       ],
       "properties" : [
 
-      ]
+      ],
+      "version" : "2.4.67"
     },
     {
       "cases" : [
