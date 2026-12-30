@@ -1,5 +1,5 @@
 {
-  "count" : 212,
+  "count" : 213,
   "examples" : {
     "Divider" : [
       {
@@ -517,7 +517,12 @@
         "source" : "preview"
       },
       {
-        "code" : "SDGFloatingButton(\n  icon: Image(sdg: .icAddPlus),\n  iconTintColor: .neutral0,\n  isDisabled: state.isPreviewDisabled,\n  action: { }\n)",
+        "code" : "SDGFloatingButton(\n  icon: Image(sdg: .icAddPlus),\n  isDisabled: state.isPreviewDisabled,\n  action: { }\n)",
+        "file" : "SampleApp/Sources/DemoViews/Component/FloatingButton/SDGFloatingButtonDemoView.swift",
+        "source" : "sample-app"
+      },
+      {
+        "code" : "SDGFloatingButton(\n  icon: Image(sdg: .icNaviClose),\n  colors: .init(background: .neutral0, disabledBackground: .neutral200, iconTint: .neutral700),\n  isDisabled: state.isPreviewDisabled,\n  action: { }\n)",
         "file" : "SampleApp/Sources/DemoViews/Component/FloatingButton/SDGFloatingButtonDemoView.swift",
         "source" : "sample-app"
       }
