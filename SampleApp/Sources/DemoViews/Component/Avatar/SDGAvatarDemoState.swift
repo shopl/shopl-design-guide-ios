@@ -50,7 +50,7 @@ final class SDGAvatarDemoState: ObservableObject {
     )
   }
 
-  private static let sampleImageURL: URL? = {
+  static let sampleImageURL: URL? = {
     guard let image = UIImage(named: "Avatar_Sample"),
           let imageData = image.jpegData(compressionQuality: 1) else {
       return nil

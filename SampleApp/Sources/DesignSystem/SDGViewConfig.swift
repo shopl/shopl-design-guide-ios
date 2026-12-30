@@ -39,10 +39,17 @@ struct SDGViewConfig {
     registry.register(id: "component_toggle") { SDGToggleDemoView() }
     registry.register(id: "template_multi_time_picker") { SDGMultiTimePickerDemoView() }
     registry.register(id: "component_text_navigation") { SDGTextNaviDemoView() }
-    registry.register(id: "template_history") { SDGCustomHistoryDemoView() }
+    let historyControls = SDGBasicHistoryDemoControls()
+    registry.register(id: SDGHistoryCatalog.basic.id) {
+      SDGBasicHistoryDemoView(controls: historyControls)
+    }
+    registry.register(id: SDGHistoryCatalog.custom.id) { SDGCustomHistoryDemoView() }
     registry.register(id: "template_mini_list_popup") { SDGMiniListPopupDemoView() }
     
     let bottomSheetControlRegistry = SDGBottomSheetControlRegistry.shared
+    bottomSheetControlRegistry.register(id: SDGHistoryCatalog.basic.id) {
+      SDGBasicHistoryBottomSheetControls(controls: historyControls)
+    }
     bottomSheetControlRegistry.register(id: "component_avatar") {
       SDGAvatarBottomSheetControls()
     }

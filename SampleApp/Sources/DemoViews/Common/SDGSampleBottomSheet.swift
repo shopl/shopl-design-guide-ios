@@ -16,18 +16,17 @@ enum SDGSampleBottomSheetDetent: Hashable {
   case max
 
   fileprivate func resolvedBodyHeight(
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> CGFloat {
     switch self {
     case .min:
       return 54
     case .initial:
-      return Swift.max(screenHeight * 0.2 - bottomSafeAreaInset, 0)
+      return screenHeight * 0.2
     case .height(let height):
-      return Swift.max(Swift.min(height, screenHeight * 0.5) - bottomSafeAreaInset, 0)
+      return Swift.max(Swift.min(height, screenHeight * 0.5), 0)
     case .max:
-      return Swift.max(screenHeight * 0.5 - bottomSafeAreaInset, 0)
+      return screenHeight * 0.5
     }
   }
 }
@@ -71,24 +70,20 @@ struct SDGSampleBottomSheet<Content: View>: View {
 
   var body: some View {
     GeometryReader { geometry in
+      // GeometryReader의 높이는 키보드가 차지하는 영역을 이미 제외합니다.
       let screenHeight = max(geometry.size.height, 0)
-      let bottomSafeAreaInset = geometry.safeAreaInsets.bottom
       let maxBodyHeight = maxResolvedHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
       let selectedHeight = resolvedHeight(
         for: selectedDetent,
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
       let currentHeight = interactiveHeight ?? selectedHeight
-      let renderedHeight = maxBodyHeight + bottomSafeAreaInset
       let offsetY = max(maxBodyHeight - currentHeight, 0)
       let isAtLargestDetent = isLargestDetent(
         selectedDetent,
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
 
       VStack(spacing: 0) {
@@ -96,8 +91,7 @@ struct SDGSampleBottomSheet<Content: View>: View {
 
         VStack(spacing: 0) {
           touchBox(
-            screenHeight: screenHeight,
-            bottomSafeAreaInset: bottomSafeAreaInset
+            screenHeight: screenHeight
           )
 
           SDGSampleBottomSheetScrollView(
@@ -106,8 +100,7 @@ struct SDGSampleBottomSheet<Content: View>: View {
             onSheetDragChanged: { translationY in
               updateDrag(
                 translationY: translationY,
-                screenHeight: screenHeight,
-                bottomSafeAreaInset: bottomSafeAreaInset
+                screenHeight: screenHeight
               )
             },
             onSheetDragEnded: { translationY, velocityY in
@@ -115,8 +108,7 @@ struct SDGSampleBottomSheet<Content: View>: View {
                 translationY: translationY,
                 predictedTranslationY: nil,
                 velocityY: velocityY,
-                screenHeight: screenHeight,
-                bottomSafeAreaInset: bottomSafeAreaInset
+                screenHeight: screenHeight
               )
             }
           ) {
@@ -125,14 +117,9 @@ struct SDGSampleBottomSheet<Content: View>: View {
               .padding(.bottom, SDGSampleBottomSheetConstants.contentBottomPadding)
           }
           .frame(height: max(maxBodyHeight - SDGSampleBottomSheetConstants.touchBoxHeight, 0))
-
-          if bottomSafeAreaInset > 0 {
-            Color.neutral0
-              .frame(height: bottomSafeAreaInset)
-          }
         }
         .frame(maxWidth: .infinity)
-        .frame(height: renderedHeight)
+        .frame(height: maxBodyHeight)
         .background(Color.neutral0)
         .cornerRadius(.radius20, corners: [.topLeft, .topRight])
         .shadow(
@@ -145,24 +132,20 @@ struct SDGSampleBottomSheet<Content: View>: View {
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
       .onAppear {
-        reportHeight(in: screenHeight, bottomSafeAreaInset: bottomSafeAreaInset)
+        reportHeight(in: screenHeight)
       }
       .onChange(of: selectedDetent) { _ in
-        reportHeight(in: screenHeight, bottomSafeAreaInset: bottomSafeAreaInset)
+        reportHeight(in: screenHeight)
       }
       .onChange(of: geometry.size.height) { _ in
-        reportHeight(in: screenHeight, bottomSafeAreaInset: bottomSafeAreaInset)
-      }
-      .onChange(of: bottomSafeAreaInset) { _ in
-        reportHeight(in: screenHeight, bottomSafeAreaInset: bottomSafeAreaInset)
+        reportHeight(in: screenHeight)
       }
     }
-    .ignoresSafeArea(edges: .bottom)
+    .ignoresSafeArea(.container, edges: .bottom)
   }
 
   private func touchBox(
-    screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    screenHeight: CGFloat
   ) -> some View {
     VStack(spacing: 0) {
       RoundedRectangle(cornerRadius: SDGSampleBottomSheetConstants.handleCornerRadius)
@@ -179,67 +162,57 @@ struct SDGSampleBottomSheet<Content: View>: View {
     .contentShape(Rectangle())
     .gesture(
       dragGesture(
-        screenHeight: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        screenHeight: screenHeight
       )
     )
   }
 
   private func dragGesture(
-    screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    screenHeight: CGFloat
   ) -> some Gesture {
     DragGesture(minimumDistance: 2)
       .onChanged { value in
         updateDrag(
           value,
-          screenHeight: screenHeight,
-          bottomSafeAreaInset: bottomSafeAreaInset
+          screenHeight: screenHeight
         )
       }
       .onEnded { value in
         finishDrag(
           value,
-          screenHeight: screenHeight,
-          bottomSafeAreaInset: bottomSafeAreaInset
+          screenHeight: screenHeight
         )
       }
   }
 
   private func updateDrag(
     _ value: DragGesture.Value,
-    screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    screenHeight: CGFloat
   ) {
     updateDrag(
       translationY: value.translation.height,
-      screenHeight: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      screenHeight: screenHeight
     )
   }
 
   private func updateDrag(
     translationY: CGFloat,
-    screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    screenHeight: CGFloat
   ) {
     if dragStartHeight == nil {
       dragStartHeight = interactiveHeight ?? resolvedHeight(
         for: selectedDetent,
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
     }
 
     let startHeight = dragStartHeight ?? resolvedHeight(
       for: selectedDetent,
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
     let nextHeight = rubberBandedHeight(
       startHeight - translationY,
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
     var transaction = Transaction(animation: nil)
     transaction.disablesAnimations = true
@@ -251,15 +224,13 @@ struct SDGSampleBottomSheet<Content: View>: View {
 
   private func finishDrag(
     _ value: DragGesture.Value,
-    screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    screenHeight: CGFloat
   ) {
     finishDrag(
       translationY: value.translation.height,
       predictedTranslationY: value.predictedEndTranslation.height,
       velocityY: nil,
-      screenHeight: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      screenHeight: screenHeight
     )
   }
 
@@ -267,34 +238,29 @@ struct SDGSampleBottomSheet<Content: View>: View {
     translationY: CGFloat,
     predictedTranslationY: CGFloat?,
     velocityY: CGFloat?,
-    screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    screenHeight: CGFloat
   ) {
     let startHeight = dragStartHeight
       ?? interactiveHeight
       ?? resolvedHeight(
         for: selectedDetent,
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
     let projectedTranslationY = predictedTranslationY
       ?? projectedTranslation(translationY: translationY, velocityY: velocityY ?? 0)
     let currentHeight = clampedHeight(
       startHeight - translationY,
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
     let predictedHeight = clampedHeight(
       startHeight - projectedTranslationY,
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
     let targetDetent = targetDetent(
       currentHeight: currentHeight,
       predictedHeight: predictedHeight,
       velocityY: velocityY,
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
 
     dragStartHeight = nil
@@ -306,43 +272,36 @@ struct SDGSampleBottomSheet<Content: View>: View {
   }
 
   private func reportHeight(
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) {
     let selectedHeight = resolvedHeight(
       for: selectedDetent,
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
-    onHeightChange(selectedHeight + bottomSafeAreaInset)
+    onHeightChange(selectedHeight)
   }
 
   private func resolvedHeight(
     for detent: SDGSampleBottomSheetDetent,
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> CGFloat {
     let fallbackDetent = detents.first ?? .initial
     let activeDetent = detents.contains(detent) ? detent : fallbackDetent
     return clampedHeight(
       activeDetent.resolvedBodyHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       ),
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
   }
 
   private func clampedHeight(
     _ height: CGFloat,
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> CGFloat {
     let detentHeights = detents.map {
       $0.resolvedBodyHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
     }
 
@@ -356,13 +315,11 @@ struct SDGSampleBottomSheet<Content: View>: View {
 
   private func rubberBandedHeight(
     _ height: CGFloat,
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> CGFloat {
     let detentHeights = detents.map {
       $0.resolvedBodyHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
     }
 
@@ -385,50 +342,42 @@ struct SDGSampleBottomSheet<Content: View>: View {
   }
 
   private func maxResolvedHeight(
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> CGFloat {
     detents.map {
       $0.resolvedBodyHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
     }.max() ?? 0
   }
 
   private func isLargestDetent(
     _ detent: SDGSampleBottomSheetDetent,
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> Bool {
     abs(
       resolvedHeight(
         for: detent,
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       ) - maxResolvedHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
     ) < 0.5
   }
 
   private func nearestDetent(
     to height: CGFloat,
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> SDGSampleBottomSheetDetent {
     detents.min { lhs, rhs in
       let lhsDistance = abs(
         lhs.resolvedBodyHeight(
-          in: screenHeight,
-          bottomSafeAreaInset: bottomSafeAreaInset
+          in: screenHeight
         ) - height
       )
       let rhsDistance = abs(
         rhs.resolvedBodyHeight(
-          in: screenHeight,
-          bottomSafeAreaInset: bottomSafeAreaInset
+          in: screenHeight
         ) - height
       )
       return lhsDistance < rhsDistance
@@ -439,16 +388,13 @@ struct SDGSampleBottomSheet<Content: View>: View {
     currentHeight: CGFloat,
     predictedHeight: CGFloat,
     velocityY: CGFloat?,
-    in screenHeight: CGFloat,
-    bottomSafeAreaInset: CGFloat
+    in screenHeight: CGFloat
   ) -> SDGSampleBottomSheetDetent {
     let sortedDetents = detents.sorted {
       $0.resolvedBodyHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       ) < $1.resolvedBodyHeight(
-        in: screenHeight,
-        bottomSafeAreaInset: bottomSafeAreaInset
+        in: screenHeight
       )
     }
     let flickVelocityThreshold: CGFloat = 700
@@ -457,24 +403,21 @@ struct SDGSampleBottomSheet<Content: View>: View {
       if velocityY < 0 {
         return sortedDetents.first {
           $0.resolvedBodyHeight(
-            in: screenHeight,
-            bottomSafeAreaInset: bottomSafeAreaInset
+            in: screenHeight
           ) > currentHeight + 8
         } ?? sortedDetents.last ?? .max
       }
 
       return sortedDetents.reversed().first {
         $0.resolvedBodyHeight(
-          in: screenHeight,
-          bottomSafeAreaInset: bottomSafeAreaInset
+          in: screenHeight
         ) < currentHeight - 8
       } ?? sortedDetents.first ?? .min
     }
 
     return nearestDetent(
       to: predictedHeight,
-      in: screenHeight,
-      bottomSafeAreaInset: bottomSafeAreaInset
+      in: screenHeight
     )
   }
 
@@ -535,6 +478,7 @@ private final class SDGSampleBottomSheetScrollHostingController<Content: View>: 
   private let topTolerance: CGFloat = 1
   private var panOwner: PanOwner = .undecided
   private var sheetPanStartTranslationY: CGFloat = 0
+  private var previousViewportHeight: CGFloat?
 
   private lazy var sheetPanGestureRecognizer: UIPanGestureRecognizer = {
     let gestureRecognizer = UIPanGestureRecognizer(
@@ -570,6 +514,7 @@ private final class SDGSampleBottomSheetScrollHostingController<Content: View>: 
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
     updateScrollBehavior()
+    revealFocusedInputIfViewportShrank()
   }
 
   func update(parent: SDGSampleBottomSheetScrollView<Content>) {
@@ -626,6 +571,35 @@ private final class SDGSampleBottomSheetScrollHostingController<Content: View>: 
     if !configuration.isSheetAtLargestDetent || configuration.isSheetDragActive || panOwner == .sheet {
       pinToTopIfNeeded()
     }
+  }
+
+  private func revealFocusedInputIfViewportShrank() {
+    let height = scrollView.bounds.height
+    let previousHeight = previousViewportHeight
+    previousViewportHeight = height
+
+    // 표시 영역이 줄어들 때만 포커스를 따라가서 평소에는 사용자의 스크롤 위치를 유지합니다.
+    guard let previousHeight, height < previousHeight,
+          configuration.isSheetAtLargestDetent,
+          let input = firstResponder(in: hostingController.view) else { return }
+
+    let editingRect = input.convert(input.bounds, to: scrollView)
+    scrollView.scrollRectToVisible(
+      editingRect.insetBy(dx: 0, dy: -SDGSpacing.spacing8.rawValue),
+      animated: false
+    )
+  }
+
+  private func firstResponder(in view: UIView) -> UIView? {
+    if view.isFirstResponder { return view }
+
+    for subview in view.subviews {
+      if let responder = firstResponder(in: subview) {
+        return responder
+      }
+    }
+
+    return nil
   }
 
   func scrollViewDidScroll(_ scrollView: UIScrollView) {

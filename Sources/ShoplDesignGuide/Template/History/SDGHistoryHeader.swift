@@ -7,204 +7,56 @@
 
 import SwiftUI
 
+/// Basic History에서 일시나 범주를 표시하는 Only Text 헤더입니다.
+/// 타임라인의 점과 첫 줄이 정렬되도록 상하에 18pt의 여백을 둡니다.
 public struct SDGHistoryHeader: View {
-  
+  /// 이 컴포넌트에 적용된 디자인 가이드 버전입니다.
+  public static let version = "2.5.68"
+
+  /// Only Text 헤더에서 사용할 수 있는 Font Weight입니다.
+  public enum FontWeight: Equatable {
+    case normal
+    case bold
+  }
+
+  /// History Header의 문구와 텍스트 스타일입니다.
   public struct Model: Equatable {
-    public let id: UUID
-    public let date: String
-    public let title: String
-    public let positionType: HistoryPositionType
-    public let profileModel: ProfileModel?
-    
-    public init(
-      id: UUID,
-      date: String,
-      title: String,
-      positionType: HistoryPositionType,
-      profileModel: ProfileModel?
-    ) {
-      self.id = id
-      self.date = date
-      self.title = title
-      self.positionType = positionType
-      self.profileModel = profileModel
+    public var text: String
+    public var fontWeight: FontWeight
+    public var color: SDG.Color
+
+    /// - Parameters:
+    ///   - text: 이력이 발생한 일시나 범주를 나타내는 문구입니다.
+    ///   - fontWeight: Normal은 Body2-R, Bold는 Body2-SB로 표시합니다.
+    ///   - color: 헤더 문구의 색상입니다. 기본값은 Neutral/400입니다.
+    public init(text: String, fontWeight: FontWeight, color: SDG.Color = .neutral400) {
+      self.text = text
+      self.fontWeight = fontWeight
+      self.color = color
     }
   }
-  
-  private let _foregroundColor: Color
-  private let _profileForegroundColor: Color
-  private let _historyModel: Model
-  private let _avatarAction: (String) -> Void
-  
-  public init(
-    foregroundColor: Color,
-    profileForegroundColor: Color,
-    historyModel: Model,
-    avatarAction: @escaping (String) -> Void
-  ) {
-    self._foregroundColor = foregroundColor
-    self._profileForegroundColor = profileForegroundColor
-    self._historyModel = historyModel
-    self._avatarAction = avatarAction
+
+  private let model: Model
+
+  /// - Parameters:
+  ///   - model: 헤더 문구와 굵기, 색상입니다.
+  public init(model: Model) {
+    self.model = model
   }
-  
+
   public var body: some View {
-    
-    HStack(spacing: 0) {
-      VStack(spacing: 0) {
-        Divider(
-          color: self._historyModel.positionType.firstFooterColor,
-          option: .init(
-            direction: .vertical,
-            thickness: 1
-          )
-        )
-        .frame(height: 20)
-        
-        RoundedRectangle(cornerRadius: 4)
-          .foregroundColor(.neutral300)
-          .frame(width: 8, height: 8)
-          .padding(.top, 5)
-        
-        Divider(
-          color: self._historyModel.positionType.secondFooterColor,
-          option: .init(
-            direction: .vertical,
-            thickness: 1
-          )
-        )
-        .padding(.top, 5)
-        
-      }
-      .padding(.leading, 20)
-      
-      VStack(spacing: 0) {
-        Text(self._historyModel.date)
-          .font(.system(size: 14, weight: .regular))
-          .foregroundColor(.neutral400)
-          .fixedSize(horizontal: false, vertical: true)
-          .frame(
-            maxWidth: .infinity,
-            maxHeight: .infinity,
-            alignment: .leading
-          )
-          .padding(.top, 20)
-        
-        Text(self._historyModel.title)
-          .font(.system(size: 16, weight: .regular))
-          .foregroundColor(self._foregroundColor)
-          .fixedSize(horizontal: false, vertical: true)
-          .frame(
-            maxWidth: .infinity,
-            maxHeight: .infinity,
-            alignment: .leading
-          )
-          .lineLimit(nil)
-          .padding(.top, 20)
-        
-        if let profileModel = _historyModel.profileModel {
-          VStack {
-            SDGSecondProfile(
-              type: .normal,
-              model: profileModel,
-              avatarAction: self._avatarAction
-            )
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
-          }
-          .background(self._profileForegroundColor)
-          .cornerRadius(12)
-          .padding(.top, 10)
-          .padding(.bottom, 20)
-        }
-      }
-      .padding(.horizontal, 20)
-      .padding(.vertical, 0)
-    }
+    Text(model.text)
+      .typo(model.fontWeight == .bold ? .body2_SB : .body2_R, model.color)
+      .fixedSize(horizontal: false, vertical: true)
+      .frame(maxWidth: .infinity, minHeight: 20, alignment: .leading)
+      .padding(.vertical, .spacing18)
   }
 }
 
-
-struct SDGHistoryHeader_Preview: PreviewProvider {
-  static var previews: some View {
-    ScrollView {
-      VStack(spacing: 0) {
-        SDGHistoryHeader(
-          foregroundColor: .neutral700,
-          profileForegroundColor: .neutral50,
-          historyModel: .init(
-            id: UUID(),
-            date: "2023.02.10(금) 11:00",
-            title: "재작업 요청",
-            positionType: .first,
-            profileModel: ProfileModel(
-              avatarModel: .init(userId: "", imageURL: nil, roleType: .leader),
-              name: "직원명",
-              groupName: "그룹명",
-              activeStatus: .active
-            )
-          ),
-          avatarAction: { _ in
-            
-          }
-        )
-        
-        SDGHistoryHeader(
-          foregroundColor: .neutral700,
-          profileForegroundColor: .neutral50,
-          historyModel: .init(
-            id: UUID(),
-            date: "2023.02.10(금) 11:00",
-            title: "재작업 요청",
-            positionType: .middle,
-            profileModel: nil
-          ),
-          avatarAction: { _ in
-            
-          }
-        )
-        
-        SDGHistoryHeader(
-          foregroundColor: .primary300,
-          profileForegroundColor: .primary300.opacity(0.1),
-          historyModel: .init(
-            id: UUID(),
-            date: "2023.02.10(금) 11:00",
-            title: "검수 성공",
-            positionType: .middle,
-            profileModel: ProfileModel(
-              avatarModel: .init(userId: "", imageURL: nil, roleType: .leader),
-              name: "직원명",
-              groupName: "그룹명",
-              activeStatus: .active
-            )
-          ),
-          avatarAction: { _ in
-            
-          }
-        )
-        
-        SDGHistoryHeader(
-          foregroundColor: .red300,
-          profileForegroundColor: .red300.opacity(0.1),
-          historyModel: .init(
-            id: UUID(),
-            date: "2023.02.10(금) 11:00",
-            title: "재작업 요청재작업 요청재작업 요청재작업 요청재작업 요청재작업 요청재작업 요청재작업 요청",
-            positionType: .last,
-            profileModel: ProfileModel(
-              avatarModel: .init(userId: "", imageURL: nil, roleType: .leader),
-              name: "직원명",
-              groupName: "그룹명",
-              activeStatus: .active
-            )
-          ),
-          avatarAction: { _ in
-            
-          }
-        )
-      }
-    }
+#Preview("History Header") {
+  VStack(spacing: 0) {
+    SDGHistoryHeader(model: .init(text: "2026.12.17 09:00", fontWeight: .normal))
+    SDGHistoryHeader(model: .init(text: "2026.12.17 10:30", fontWeight: .bold))
   }
+  .padding(.horizontal, .spacing16)
 }
-
