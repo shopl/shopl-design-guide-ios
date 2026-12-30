@@ -22,20 +22,20 @@ public struct SDGBodyFilterChipElement: View {
   public struct Model: Identifiable, Equatable {
     public let id: String
     public let label: String
-    public let count: String
+    public let count: String?
     public let showCount: Bool
     public let state: State
 
     /// - Parameters:
     ///   - id: Body Filter Chip 안에서 고유한 필터 식별자입니다.
     ///   - label: Figma의 Label입니다. 최대 16자를 표시하고 초과하는 경우 말줄임표(...)를 붙입니다.
-    ///   - count: Figma의 Count입니다. 다중 선택에서 표시할 "+n" 형식의 텍스트를 전달합니다.
-    ///   - showCount: Figma의 Show Count입니다. 상태와 독립적으로 Count 노출 여부를 제어하며, 기본값은 false입니다.
+    ///   - count: Figma의 Count입니다. 다중 선택에서 표시할 "+n" 형식의 텍스트입니다. 생략하면 표시하지 않습니다.
+    ///   - showCount: Figma의 Show Count입니다. count 값이 있을 때 상태와 독립적으로 노출을 제어하며, 기본값은 false입니다.
     ///   - state: Figma의 State입니다. 기본값은 .default입니다.
     public init(
       id: String,
-      label: String = "필터명",
-      count: String = "+3",
+      label: String,
+      count: String? = nil,
       showCount: Bool = false,
       state: State = .default
     ) {
@@ -94,8 +94,8 @@ public struct SDGBodyFilterChipElement: View {
           .lineLimit(1)
           .fixedSize(horizontal: true, vertical: false)
 
-        if model.showCount {
-          Text(model.count)
+        if model.showCount, let count = model.count {
+          Text(count)
             .typo(.body2_R, contentColor)
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
@@ -121,9 +121,9 @@ public struct SDGBodyFilterChipElement: View {
 
 #Preview {
   HStack(spacing: 8) {
-    SDGBodyFilterChipElement(model: .init(id: "a"), onTap: { })
+    SDGBodyFilterChipElement(model: .init(id: "a", label: "필터명"), onTap: { })
     SDGBodyFilterChipElement(
-      model: .init(id: "b", showCount: true, state: .selected),
+      model: .init(id: "b", label: "필터명", count: "+3", showCount: true, state: .selected),
       onTap: { }
     )
   }

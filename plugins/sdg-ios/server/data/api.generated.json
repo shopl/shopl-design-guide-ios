@@ -3016,7 +3016,7 @@
       ],
       "initializers" : [
         {
-          "doc" : "- Parameters:\n- filters: 표시할 순서대로 구성한 필터입니다. 각 필터의 id는 고유해야 합니다.\n- showRefresh: Figma의 Show Refresh입니다. 적용된 필터가 있을 때 true로 지정하며, 기본값은 false입니다.",
+          "doc" : "- Parameters:\n- filters: 표시할 순서대로 구성한 필터입니다. 각 필터의 id는 고유해야 합니다.\n- showRefresh: Figma의 Show Refresh입니다. 선택된 필터와 초기화 콜백이 있으면 true일 때 버튼을 표시합니다. 기본값은 false입니다.",
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -3077,7 +3077,7 @@
       ],
       "initializers" : [
         {
-          "doc" : "- Parameters:\n- id: Body Filter Chip 안에서 고유한 필터 식별자입니다.\n- label: Figma의 Label입니다. 최대 16자를 표시하고 초과하는 경우 말줄임표(...)를 붙입니다.\n- count: Figma의 Count입니다. 다중 선택에서 표시할 \"+n\" 형식의 텍스트를 전달합니다.\n- showCount: Figma의 Show Count입니다. 상태와 독립적으로 Count 노출 여부를 제어하며, 기본값은 false입니다.\n- state: Figma의 State입니다. 기본값은 .default입니다.",
+          "doc" : "- Parameters:\n- id: Body Filter Chip 안에서 고유한 필터 식별자입니다.\n- label: Figma의 Label입니다. 최대 16자를 표시하고 초과하는 경우 말줄임표(...)를 붙입니다.\n- count: Figma의 Count입니다. 다중 선택에서 표시할 \"+n\" 형식의 텍스트입니다. 생략하면 표시하지 않습니다.\n- showCount: Figma의 Show Count입니다. count 값이 있을 때 상태와 독립적으로 노출을 제어하며, 기본값은 false입니다.\n- state: Figma의 State입니다. 기본값은 .default입니다.",
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -3088,16 +3088,15 @@
               "type" : "String"
             },
             {
-              "defaultValue" : "\"필터명\"",
               "label" : "label",
               "name" : "label",
               "type" : "String"
             },
             {
-              "defaultValue" : "\"+3\"",
+              "defaultValue" : "nil",
               "label" : "count",
               "name" : "count",
-              "type" : "String"
+              "type" : "String?"
             },
             {
               "defaultValue" : "false",
@@ -3112,7 +3111,7 @@
               "type" : "State"
             }
           ],
-          "signature" : "init(id: String, label: String = \"필터명\", count: String = \"+3\", showCount: Bool = false, state: State = .default)"
+          "signature" : "init(id: String, label: String, count: String? = nil, showCount: Bool = false, state: State = .default)"
         }
       ],
       "isView" : false,
@@ -3146,7 +3145,7 @@
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
           "kind" : "property",
           "name" : "count",
-          "signature" : "let count: String"
+          "signature" : "let count: String?"
         },
         {
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
@@ -11050,7 +11049,7 @@
       ],
       "initializers" : [
         {
-          "doc" : "- Parameters:\n- model: 표시할 필터와 초기화 버튼 노출 여부입니다. 필터 선택 상태와 노출 여부는 호출부가 관리합니다.\n- onRefresh: 초기화 버튼을 눌렀을 때 호출합니다. 생략하면 버튼을 눌러도 이벤트가 발생하지 않습니다.\n- onTap: 필터를 눌렀을 때 해당 필터의 id를 전달합니다.\n\n좌우 여백은 호출부에서 설정합니다.",
+          "doc" : "- Parameters:\n- model: 필터 목록, 선택 상태, 초기화 버튼 노출 설정입니다.\n- onRefresh: 초기화 버튼을 눌렀을 때 호출합니다. 생략하면 버튼을 숨깁니다.\n- onTap: 필터를 눌렀을 때 해당 필터의 id를 전달합니다.\n\n좌우 여백은 호출부에서 설정합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChip.swift",
           "kind" : "initializer",
           "name" : "init",

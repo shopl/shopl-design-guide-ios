@@ -19,7 +19,7 @@ public struct SDGBodyFilterChip: View {
 
     /// - Parameters:
     ///   - filters: 표시할 순서대로 구성한 필터입니다. 각 필터의 id는 고유해야 합니다.
-    ///   - showRefresh: Figma의 Show Refresh입니다. 적용된 필터가 있을 때 true로 지정하며, 기본값은 false입니다.
+    ///   - showRefresh: Figma의 Show Refresh입니다. 선택된 필터와 초기화 콜백이 있으면 true일 때 버튼을 표시합니다. 기본값은 false입니다.
     public init(
       filters: [SDGBodyFilterChipElement.Model],
       showRefresh: Bool = false
@@ -38,8 +38,8 @@ public struct SDGBodyFilterChip: View {
   private let outlineWidth: CGFloat = 1
 
   /// - Parameters:
-  ///   - model: 표시할 필터와 초기화 버튼 노출 여부입니다. 필터 선택 상태와 노출 여부는 호출부가 관리합니다.
-  ///   - onRefresh: 초기화 버튼을 눌렀을 때 호출합니다. 생략하면 버튼을 눌러도 이벤트가 발생하지 않습니다.
+  ///   - model: 필터 목록, 선택 상태, 초기화 버튼 노출 설정입니다.
+  ///   - onRefresh: 초기화 버튼을 눌렀을 때 호출합니다. 생략하면 버튼을 숨깁니다.
   ///   - onTap: 필터를 눌렀을 때 해당 필터의 id를 전달합니다.
   ///
   /// 좌우 여백은 호출부에서 설정합니다.
@@ -56,8 +56,8 @@ public struct SDGBodyFilterChip: View {
   public var body: some View {
     ScrollView(.horizontal) {
       HStack(spacing: SDGSpacing.spacing8.rawValue) {
-        if model.showRefresh {
-          refreshChip
+        if model.showRefresh, let onRefresh, model.filters.contains(where: { $0.state == .selected }) {
+          refreshChip(onRefresh: onRefresh)
         }
 
         ForEach(model.filters) { filter in
@@ -71,12 +71,10 @@ public struct SDGBodyFilterChip: View {
     .frame(height: height)
   }
 
-  private var refreshChip: some View {
+  private func refreshChip(onRefresh: @escaping () -> Void) -> some View {
     let shape = RoundedRectangle(cornerRadius: SDGCornerRadius.radius16.rawValue)
 
-    return Button {
-      onRefresh?()
-    } label: {
+    return Button(action: onRefresh) {
       Image(sdg: .icCommonRefresh)
         .resizable()
         .renderingMode(.template)

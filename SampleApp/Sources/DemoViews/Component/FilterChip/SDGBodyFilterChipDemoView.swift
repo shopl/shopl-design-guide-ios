@@ -79,7 +79,10 @@ struct SDGBodyFilterChipDemoView: View {
   private var model: SDGBodyFilterChip.Model {
     .init(
       filters: [
-        .init(id: "a", label: label, count: count, showCount: showCount, state: state),
+        .init(
+          id: "a", label: label, count: count.isEmpty ? nil : count,
+          showCount: showCount, state: state
+        ),
         .init(id: "b", label: "필터유형B"),
         .init(id: "c", label: "필터유형C"),
         .init(id: "d", label: "필터유형D")

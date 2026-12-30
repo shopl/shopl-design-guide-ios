@@ -108,12 +108,12 @@
     ],
     "SDGBodyFilterChipElement" : [
       {
-        "code" : "SDGBodyFilterChipElement(model: .init(id: \"a\"), onTap: { })",
+        "code" : "SDGBodyFilterChipElement(model: .init(id: \"a\", label: \"필터명\"), onTap: { })",
         "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGBodyFilterChipElement(\n  model: .init(id: \"b\", showCount: true, state: .selected),\n  onTap: { }\n)",
+        "code" : "SDGBodyFilterChipElement(\n  model: .init(id: \"b\", label: \"필터명\", count: \"+3\", showCount: true, state: .selected),\n  onTap: { }\n)",
         "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGBodyFilterChipElement.swift",
         "source" : "preview"
       }
