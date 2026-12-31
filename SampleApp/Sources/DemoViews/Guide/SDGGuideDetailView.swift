@@ -116,6 +116,8 @@ struct SDGGuideDetailView: View {
       return SDGIconTab.version
     case "component_linear_progress":
       return SDGLinearProgress.version
+    case "component_navi_filter_chip":
+      return SDGNaviFilterChip.version
     case "component_number_picker":
       return SDGNumberPicker.version
     case "component_radio":

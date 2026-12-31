@@ -1,5 +1,5 @@
 {
-  "count" : 212,
+  "count" : 211,
   "examples" : {
     "Divider" : [
       {
@@ -670,19 +670,14 @@
     ],
     "SDGNaviFilterChip" : [
       {
-        "code" : "SDGNaviFilterChip(\n  filters: [\n    .init(id: UUID().uuidString, title: \"필터명\", count: 3),\n    .init(id: UUID().uuidString, title: \"필터명\", count: 1),\n    .init(id: UUID().uuidString, title: \"필터명\", count: 1)\n  ],\n  refresh: { },\n  remove: { _ in }\n)",
+        "code" : "SDGNaviFilterChip(\n  filters: [\n    .init(id: \"group\", label: \"영업팀\", countText: \"+1\", backgroundColor: .white)\n  ],\n  showRefresh: true,\n  refreshBackgroundColor: .white,\n  refresh: {},\n  remove: { _ in }\n)",
         "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
         "source" : "preview"
       },
       {
-        "code" : "SDGNaviFilterChip(\n  filters: [\n    .init(id: UUID().uuidString, title: \"필터명이 길어져도 모두 노출gkgkgkgkgk\", count: 3),\n    .init(id: UUID().uuidString, title: \"필터명\", count: 1),\n    .init(id: UUID().uuidString, title: \"필터명\", count: 1),\n    .init(id: UUID().uuidString, title: \"필터명\", count: 9999)\n  ],\n  refresh: { },\n  remove: { _ in }\n)",
-        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
-        "source" : "preview"
-      },
-      {
-        "code" : "SDGNaviFilterChip(\n  filters: [\n    .init(id: UUID().uuidString, title: \"필터명\", count: 3),\n    .init(id: UUID().uuidString, title: \"필터명\", count: 1),\n    .init(id: UUID().uuidString, title: \"필터명\", count: 1)\n  ],\n  backgroundColor: .neutral0,\n  refresh: { },\n  remove: { _ in }\n)",
-        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
-        "source" : "preview"
+        "code" : "SDGNaviFilterChip(\n  filters: filters,\n  backgroundColor: useLightGray ? .neutral0 : .neutral100,\n  showRefresh: showRefresh,\n  refreshBackgroundColor: chipBackground,\n  refresh: { selectedIDs.removeAll() },\n  remove: { _ = selectedIDs.remove($0) }\n)",
+        "file" : "SampleApp/Sources/DemoViews/Component/SDGNaviFilterChipDemoView.swift",
+        "source" : "sample-app"
       }
     ],
     "SDGNumberIndicator" : [

@@ -2,7 +2,7 @@
   "counts" : {
     "extensions" : 10,
     "modifiers" : 25,
-    "types" : 175,
+    "types" : 176,
     "views" : 84
   },
   "excluded" : [
@@ -7254,15 +7254,52 @@
     },
     {
       "cases" : [
+        {
+          "name" : "white"
+        },
+        {
+          "name" : "lightGray"
+        }
+      ],
+      "declaration" : "public enum ChipBackground: Equatable",
+      "doc" : "Figma의 Background Color에 대응하는 칩 배경입니다.",
+      "inherits" : [
+        "Equatable"
+      ],
+      "initializers" : [
+
+      ],
+      "isView" : false,
+      "kind" : "enum",
+      "location" : {
+        "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+        "group" : "FilterChip",
+        "layer" : "Component"
+      },
+      "methods" : [
+
+      ],
+      "name" : "SDGNaviFilterChip.ChipBackground",
+      "nestedTypes" : [
+
+      ],
+      "properties" : [
+
+      ]
+    },
+    {
+      "cases" : [
 
       ],
       "declaration" : "public struct Filter: Equatable, Identifiable",
+      "doc" : "적용한 필터 한 항목의 문구와 건수 표시를 구성합니다.",
       "inherits" : [
         "Equatable",
         "Identifiable"
       ],
       "initializers" : [
         {
+          "doc" : "이전 호출과 동일하게 `count`가 2 이상일 때 값 앞에 `+`를 표시합니다.\n- Parameters:\n- id: 필터 삭제 콜백에 전달할 식별자입니다.\n- title: Figma의 Label입니다. 16자를 넘으면 말줄임표를 붙입니다.\n- count: 기존 건수 표시 값입니다.",
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -7284,6 +7321,42 @@
             }
           ],
           "signature" : "init(id: String, title: String, count: Int)"
+        },
+        {
+          "doc" : "Label과 Count를 각각 전달해 필터의 표시 문구를 구성합니다.\n- Parameters:\n- id: 필터 삭제 콜백에 전달할 식별자입니다.\n- label: Figma의 Label입니다. 16자를 넘으면 말줄임표를 붙입니다.\n- countText: Figma의 Count입니다. `+1`처럼 표시할 문구를 그대로 전달합니다.\n- showCount: Figma의 Show Count입니다. `false`이면 문구를 숨깁니다.\n- backgroundColor: 칩 배경입니다. 생략하면 바 배경에 맞춘 색을 사용합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "id",
+              "name" : "id",
+              "type" : "String"
+            },
+            {
+              "label" : "label",
+              "name" : "label",
+              "type" : "String"
+            },
+            {
+              "label" : "countText",
+              "name" : "countText",
+              "type" : "String?"
+            },
+            {
+              "defaultValue" : "true",
+              "label" : "showCount",
+              "name" : "showCount",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "backgroundColor",
+              "name" : "backgroundColor",
+              "type" : "ChipBackground?"
+            }
+          ],
+          "signature" : "init(id: String, label: String, countText: String?, showCount: Bool = true, backgroundColor: ChipBackground? = nil)"
         }
       ],
       "isView" : false,
@@ -7314,10 +7387,29 @@
           "signature" : "let title: String"
         },
         {
+          "doc" : "기존 `count` 초기화에 전달한 값입니다. 건수 문구로 초기화하면 0입니다.",
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
           "kind" : "property",
           "name" : "count",
           "signature" : "let count: Int"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+          "kind" : "property",
+          "name" : "countText",
+          "signature" : "let countText: String?"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+          "kind" : "property",
+          "name" : "showCount",
+          "signature" : "let showCount: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+          "kind" : "property",
+          "name" : "backgroundColor",
+          "signature" : "let backgroundColor: ChipBackground?"
         }
       ]
     },
@@ -14116,11 +14208,13 @@
 
       ],
       "declaration" : "public struct SDGNaviFilterChip: View",
+      "doc" : "상단 내비게이션 아래에 적용된 필터와 초기화 동작을 표시합니다.\nFigma의 Refresh Chip은 `showRefresh`로 표시하며, Filter Chip은 각 `Filter`로 구성합니다.",
       "inherits" : [
         "View"
       ],
       "initializers" : [
         {
+          "doc" : "흰색 초기화 칩을 항상 표시하는 기존 필터 바 초기화입니다.\n- Parameters:\n- filters: 적용된 필터를 표시 순서대로 전달합니다.\n- backgroundColor: 필터 바 배경입니다. 생략하면 Neutral/50을 사용합니다.\n- refresh: 초기화 칩을 누르면 실행합니다.\n- remove: 삭제 아이콘을 누른 필터의 `id`를 전달합니다.",
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
           "kind" : "initializer",
           "name" : "init",
@@ -14148,6 +14242,47 @@
             }
           ],
           "signature" : "init(filters: [Filter], backgroundColor: Color? = nil, refresh: @escaping () -> Void, remove: @escaping (String) -> Void)"
+        },
+        {
+          "doc" : "초기화 칩의 표시 여부와 배경을 선택해 필터 바를 구성합니다.\n- Parameters:\n- filters: 적용된 필터를 표시 순서대로 전달합니다.\n- backgroundColor: 필터 바 배경입니다. 생략하면 Neutral/50을 사용합니다.\n- showRefresh: Figma의 Show Refresh입니다. `false`이면 초기화 칩을 숨깁니다.\n- refreshBackgroundColor: 초기화 칩 배경입니다. 생략하면 바 배경에 맞춘 색을 사용합니다.\n- refresh: 초기화 칩을 누르면 실행합니다.\n- remove: 삭제 아이콘을 누른 필터의 `id`를 전달합니다.",
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+          "kind" : "initializer",
+          "name" : "init",
+          "parameters" : [
+            {
+              "label" : "filters",
+              "name" : "filters",
+              "type" : "[Filter]"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "backgroundColor",
+              "name" : "backgroundColor",
+              "type" : "Color?"
+            },
+            {
+              "label" : "showRefresh",
+              "name" : "showRefresh",
+              "type" : "Bool"
+            },
+            {
+              "defaultValue" : "nil",
+              "label" : "refreshBackgroundColor",
+              "name" : "refreshBackgroundColor",
+              "type" : "ChipBackground?"
+            },
+            {
+              "label" : "refresh",
+              "name" : "refresh",
+              "type" : "@escaping () -> Void"
+            },
+            {
+              "label" : "remove",
+              "name" : "remove",
+              "type" : "@escaping (String) -> Void"
+            }
+          ],
+          "signature" : "init(filters: [Filter], backgroundColor: Color? = nil, showRefresh: Bool, refreshBackgroundColor: ChipBackground? = nil, refresh: @escaping () -> Void, remove: @escaping (String) -> Void)"
         }
       ],
       "isView" : true,
@@ -14162,6 +14297,7 @@
       ],
       "name" : "SDGNaviFilterChip",
       "nestedTypes" : [
+        "SDGNaviFilterChip.ChipBackground",
         "SDGNaviFilterChip.Filter"
       ],
       "properties" : [
@@ -14180,6 +14316,18 @@
         {
           "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
           "kind" : "property",
+          "name" : "showRefresh",
+          "signature" : "let showRefresh: Bool"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+          "kind" : "property",
+          "name" : "refreshBackgroundColor",
+          "signature" : "let refreshBackgroundColor: ChipBackground?"
+        },
+        {
+          "file" : "Sources/ShoplDesignGuide/Component/FilterChip/SDGNaviFilterChip.swift",
+          "kind" : "property",
           "name" : "refresh",
           "signature" : "var refresh: () -> Void"
         },
@@ -14189,7 +14337,8 @@
           "name" : "remove",
           "signature" : "var remove: (String) -> Void"
         }
-      ]
+      ],
+      "version" : "2.4.63"
     },
     {
       "cases" : [
